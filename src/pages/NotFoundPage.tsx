@@ -10,7 +10,7 @@ export function NotFoundPage() {
       </h1>
       <p className="body">Nothing is recorded at this address.</p>
       <p>
-        <Link className="fg-btn fg-btn--text" to="/guide">
+        <Link className="fg-btn fg-btn--text" to="/">
           View all cards
         </Link>
       </p>

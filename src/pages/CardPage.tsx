@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router';
 import { DetailPlate } from '../components/fg/DetailPlate';
 import { FieldNotes } from '../components/fg/FieldNotes';
 import { usePageTitle } from '../components/usePageTitle';
-import { findEntry } from '../guide/data';
+import { findEntry, findSeries } from '../guide/data';
 
 export function CardPage() {
   const { slug = '' } = useParams();
@@ -18,7 +18,7 @@ export function CardPage() {
         </h1>
         <p className="body">No card in the guide is filed under “{slug}”.</p>
         <p>
-          <Link className="fg-btn fg-btn--text" to="/guide">
+          <Link className="fg-btn fg-btn--text" to="/">
             View all cards
           </Link>
         </p>
@@ -33,7 +33,9 @@ export function CardPage() {
   if (entry.editionSize) {
     notes.push(['Edition', <span className="fg-value">{entry.editionSize.toLocaleString('en-US')} printed</span>]);
   }
-  if (entry.description) notes.push(['Description', entry.description]);
+  // Cards without their own description get a generic one from their series.
+  const series = findSeries(entry.series);
+  notes.push(['Description', entry.description ?? (series ? `One of the ${series.name}.` : 'An ORCA card design.')]);
   if (entry.sourceUrl) {
     notes.push([
       'Source',
@@ -48,7 +50,7 @@ export function CardPage() {
   return (
     <>
       <p className="card-nav">
-        <Link className="fg-btn fg-btn--text" to="/guide">
+        <Link className="fg-btn fg-btn--text" to="/">
           View all cards
         </Link>
       </p>
@@ -57,11 +59,7 @@ export function CardPage() {
           <DetailPlate entry={entry} />
         </div>
         <div className="open-book__right">
-          {notes.length > 0 ? (
-            <FieldNotes rows={notes} />
-          ) : (
-            <p className="specimen-name muted">Field notes to come.</p>
-          )}
+          <FieldNotes rows={notes} />
         </div>
       </div>
     </>

@@ -49,8 +49,8 @@ Browser    <-> user's PDS                    (sign-in, inventory, wishlist)
 |---|---|
 | Home `/` | Explains the site and offers sign-in. Signed-in users go to their own page. |
 | Collector `/u/[handle]` | Inventory and Wishlist tabs. Public, and editable by its owner. |
-| Field Guide `/guide` | A gallery of every known card design |
-| Card `/guide/[slug]` | Details and source, with "I have this" and "I want this" buttons |
+| Field Guide `/` | A gallery of every known card design. The home page for now; `/guide` redirects here |
+| Card `/cards/[slug]` | Details and source, with "I have this" and "I want this" buttons |
 | Privacy `/privacy` | Explains that lists are public and other services may keep copies |
 
 Behavior:

@@ -2,8 +2,7 @@
   "series": [
     {
       "id": "standard",
-      "name": "Standard Issue",
-      "description": "The everyday card, in two generations."
+      "name": "Standard Issue Cards"
     },
     {
       "id": "link-extension",
@@ -12,7 +11,7 @@
     },
     {
       "id": "special-events",
-      "name": "Special Events",
+      "name": "Special Event Cards",
       "description": "Issued for sporting and community events."
     },
     {
@@ -22,7 +21,7 @@
     },
     {
       "id": "rapidride",
-      "name": "RapidRide Limited Edition",
+      "name": "RapidRide Launch Cards",
       "description": "Designed by youth artists for three RapidRide lines."
     },
     {
@@ -206,7 +205,7 @@
       "slug": "rapidride-g-line",
       "plate": 21,
       "series": "rapidride",
-      "name": "RapidRide G Line limited edition",
+      "name": "RapidRide G Line",
       "year": 2023,
       "artist": "Yasiman Ahsani",
       "description": "Made for the G Line, which connects Madison Valley, First Hill, and downtown Seattle. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
@@ -218,7 +217,7 @@
       "slug": "rapidride-h-line",
       "plate": 22,
       "series": "rapidride",
-      "name": "RapidRide H Line limited edition",
+      "name": "RapidRide H Line",
       "year": 2023,
       "artist": "Jovita Mercado",
       "description": "Made for the H Line, which connects Delridge, White Center, and Burien. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
@@ -230,7 +229,7 @@
       "slug": "rapidride-i-line",
       "plate": 23,
       "series": "rapidride",
-      "name": "RapidRide I Line limited edition",
+      "name": "RapidRide I Line",
       "year": 2023,
       "artist": "Rey Daoed",
       "description": "Drawn from sketches and pictures of passengers made on the bus, in RapidRide's colors, with the image flipped vertically. One of three youth-artist designs; about 9,000 cards were distributed across all three.",

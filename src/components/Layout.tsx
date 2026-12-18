@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 import { guide } from '../guide/data';
 import { EDITION } from './fg/format';
 
@@ -20,9 +20,8 @@ export function Layout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  const isHome = pathname === '/';
   // On the home page the masthead is the page's title.
-  const Title = isHome ? 'h1' : 'p';
+  const Title = pathname === '/' ? 'h1' : 'p';
 
   return (
     <>
@@ -41,15 +40,10 @@ export function Layout() {
             <p className="data-small">
               VOL. {EDITION.volume} · {EDITION.year} · {guide.length} CARDS
             </p>
-            <nav aria-label="Main">
-              <NavLink to="/guide" className="label">
-                Field Guide
-              </NavLink>
-            </nav>
           </div>
         </div>
       </header>
-      <main id="main" ref={mainRef} tabIndex={-1} className={isHome ? undefined : 'wrap site-main'}>
+      <main id="main" ref={mainRef} tabIndex={-1} className="wrap site-main">
         <Outlet />
       </main>
       <footer className="site-footer">

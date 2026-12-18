@@ -11,7 +11,7 @@ import { Stamp, type Status } from './Stamp';
 export function SpecimenPlate({ entry, status }: { entry: GuideEntry; status?: Status }) {
   const years = yearsInCirculation(entry);
   return (
-    <Link className="fg-plate" to={`/guide/${entry.slug}`}>
+    <Link className="fg-plate" to={`/cards/${entry.slug}`}>
       <div className="fg-plate__head">
         <span className="fg-label">Card</span>
         <span className="fg-value">{plateNo(entry.plate)}</span>
