@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { existsSync, readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -34,8 +34,33 @@ function fieldGuideCheck(): Plugin {
   };
 }
 
+// Static hosts like GitHub Pages can't send every address to index.html.
+// After a build, give each card its own copy of index.html so direct links
+// work, and use it as 404.html so any other address still loads the app.
+function staticRoutes(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'saddlepatch-static-routes',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      const index = `${outDir}/index.html`;
+      const { designs } = JSON.parse(readFileSync(GUIDE_PATH, 'utf8')) as { designs: { slug: string }[] };
+      for (const { slug } of designs) {
+        mkdirSync(`${outDir}/cards/${slug}`, { recursive: true });
+        copyFileSync(index, `${outDir}/cards/${slug}/index.html`);
+      }
+      copyFileSync(index, `${outDir}/404.html`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [fieldGuideCheck(), react()],
+  // Set BASE_PATH (e.g. "/saddlepatch/") when the site isn't at the root of its domain.
+  base: process.env.BASE_PATH ?? '/',
+  plugins: [fieldGuideCheck(), react(), staticRoutes()],
   test: {
     include: ['src/**/*.test.ts'],
   },

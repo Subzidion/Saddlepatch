@@ -8,7 +8,7 @@ export function CardPhoto({ entry, eager = false }: { entry: GuideEntry; eager?:
     return (
       <img
         className="fg-photo"
-        src={entry.photo}
+        src={import.meta.env.BASE_URL + entry.photo.slice(1)}
         alt={entry.photoAlt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
