@@ -26,7 +26,7 @@ export interface GuideEntry {
   editionSize?: number;
   description?: string;
   sourceUrl?: string;
-  photo?: string; // path under public/, e.g. "/ORCA_ST_U_Link_Front.png"; fronts only
+  photo?: string; // path under public/, e.g. "/u-link.webp"; fronts only
   photoAlt?: string; // required with photo: describe it like a field mark
 }
 
