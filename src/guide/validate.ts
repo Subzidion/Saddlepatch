@@ -1,0 +1,202 @@
+// Field Guide schema check. Runs at build time (see vite.config.ts) and in
+// unit tests, so an invalid entry or a duplicate slug fails the build.
+//
+// Users' records refer to a design only by its slug, so a slug must never be
+// renamed, reused, or removed after launch. Plate numbers are permanent too
+// (design/components/SpecimenPlate): new designs get new numbers, and
+// existing ones are never renumbered. Every other field can be added or
+// edited at any time.
+
+export interface Series {
+  id: string;
+  name: string;
+  description?: string;
+}
+
+export interface GuideEntry {
+  slug: string;
+  plate: number;
+  name: string;
+  series?: string; // a Series id
+  latin?: string; // the italic specimen line; write these by hand (design README §9)
+  abundance?: 1 | 2 | 3 | 4; // 1 = common … 4 = accidental
+  year?: number; // issued
+  retired?: number;
+  artist?: string;
+  editionSize?: number;
+  description?: string;
+  sourceUrl?: string;
+  photo?: string; // path under public/, e.g. "/ORCA_ST_U_Link_Front.png"; fronts only
+  photoAlt?: string; // required with photo: describe it like a field mark
+}
+
+export interface FieldGuide {
+  series: Series[];
+  designs: GuideEntry[];
+}
+
+// Lowercase letters, digits, and single hyphens between words.
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const SLUG_MAX_LENGTH = 64;
+
+const FIRST_YEAR = 2009; // ORCA launched in 2009.
+
+const DESIGN_KEYS = new Set([
+  'slug',
+  'plate',
+  'name',
+  'series',
+  'latin',
+  'abundance',
+  'year',
+  'retired',
+  'artist',
+  'editionSize',
+  'description',
+  'sourceUrl',
+  'photo',
+  'photoAlt',
+]);
+const SERIES_KEYS = new Set(['id', 'name', 'description']);
+
+// Safety rule 3: reduced-fare and personalized cards stay out of the guide,
+// because listing one publicly could reveal income, age, or disability.
+const RESTRICTED_NAME =
+  /\b(lift|reduced[\s-]?fare|rrfp|senior|youth|disabilit\w*|personali[sz]ed|permit)\b/i;
+
+const isObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
+const nonEmptyString = (v: unknown): v is string =>
+  typeof v === 'string' && v.trim().length > 0;
+
+const isYear = (v: unknown, max: number) =>
+  Number.isInteger(v) && (v as number) >= FIRST_YEAR && (v as number) <= max;
+
+const PHOTO_PATTERN = /^\/[A-Za-z0-9_\-./]+\.(png|jpe?g|webp)$/;
+
+export interface ValidateOptions {
+  // Checks that a photo path exists under public/. Omitted in the browser.
+  photoExists?: (path: string) => boolean;
+}
+
+export function validateFieldGuide(data: unknown, options: ValidateOptions = {}): string[] {
+  const errors: string[] = [];
+  if (!isObject(data)) return ['Field Guide must be an object with "series" and "designs" arrays.'];
+  for (const key of Object.keys(data)) {
+    if (key !== 'series' && key !== 'designs') errors.push(`Unknown top-level field "${key}".`);
+  }
+  const { series, designs } = data;
+  if (!Array.isArray(series)) errors.push('"series" must be an array.');
+  if (!Array.isArray(designs)) errors.push('"designs" must be an array.');
+  if (errors.length) return errors;
+
+  // Series
+  const seriesIds = new Set<string>();
+  (series as unknown[]).forEach((s, i) => {
+    const at = (msg: string) => errors.push(`Series ${i}: ${msg}`);
+    if (!isObject(s)) return at('must be an object.');
+    for (const key of Object.keys(s)) if (!SERIES_KEYS.has(key)) at(`unknown field "${key}".`);
+    if (typeof s.id !== 'string' || !SLUG_PATTERN.test(s.id)) {
+      at('id must use lowercase letters, digits, and single hyphens.');
+    } else if (seriesIds.has(s.id)) {
+      at(`duplicate id "${s.id}".`);
+    } else {
+      seriesIds.add(s.id);
+    }
+    if (!nonEmptyString(s.name)) at('name is required.');
+    if (s.description !== undefined && !nonEmptyString(s.description)) {
+      at('description must be a non-empty string if present.');
+    }
+  });
+
+  // Designs
+  const maxYear = new Date().getFullYear() + 1;
+  const seen = new Map<string, number>();
+  const seenPlates = new Map<number, number>();
+
+  (designs as unknown[]).forEach((entry, i) => {
+    const at = (msg: string) => {
+      const slug = isObject(entry) && typeof entry.slug === 'string' ? ` (${entry.slug})` : '';
+      errors.push(`Entry ${i}${slug}: ${msg}`);
+    };
+
+    if (!isObject(entry)) return at('must be an object.');
+
+    for (const key of Object.keys(entry)) {
+      if (!DESIGN_KEYS.has(key)) at(`unknown field "${key}".`);
+    }
+
+    const e = entry;
+
+    if (typeof e.slug !== 'string' || !SLUG_PATTERN.test(e.slug)) {
+      at('slug must use lowercase letters, digits, and single hyphens.');
+    } else if (e.slug.length > SLUG_MAX_LENGTH) {
+      at(`slug must be at most ${SLUG_MAX_LENGTH} characters.`);
+    } else if (seen.has(e.slug)) {
+      at(`duplicate slug, also used by entry ${seen.get(e.slug)}.`);
+    } else {
+      seen.set(e.slug, i);
+    }
+
+    if (!Number.isInteger(e.plate) || (e.plate as number) < 1 || (e.plate as number) > 9999) {
+      at('plate must be a whole number from 1 to 9999.');
+    } else if (seenPlates.has(e.plate as number)) {
+      at(`duplicate plate number, also used by entry ${seenPlates.get(e.plate as number)}.`);
+    } else {
+      seenPlates.set(e.plate as number, i);
+    }
+
+    if (!nonEmptyString(e.name)) at('name is required.');
+    else if (RESTRICTED_NAME.test(e.name)) {
+      at('reduced-fare and personalized cards must not be listed (safety rule 3).');
+    }
+
+    if (e.series !== undefined && (typeof e.series !== 'string' || !seriesIds.has(e.series))) {
+      at('series must be the id of an entry in "series".');
+    }
+    if (e.abundance !== undefined && ![1, 2, 3, 4].includes(e.abundance as number)) {
+      at('abundance must be 1 (common), 2, 3, or 4 (accidental).');
+    }
+    if (e.year !== undefined && !isYear(e.year, maxYear)) {
+      at(`year must be a whole number from ${FIRST_YEAR} to ${maxYear}.`);
+    }
+    if (e.retired !== undefined) {
+      if (!isYear(e.retired, maxYear)) {
+        at(`retired must be a whole number from ${FIRST_YEAR} to ${maxYear}.`);
+      } else if (isYear(e.year, maxYear) && (e.retired as number) < (e.year as number)) {
+        at('retired must not be before year.');
+      }
+    }
+    for (const key of ['latin', 'artist', 'description'] as const) {
+      if (e[key] !== undefined && !nonEmptyString(e[key])) {
+        at(`${key} must be a non-empty string if present.`);
+      }
+    }
+    if (e.editionSize !== undefined && (!Number.isInteger(e.editionSize) || (e.editionSize as number) < 1)) {
+      at('editionSize must be a positive whole number.');
+    }
+    if (e.photo !== undefined) {
+      if (typeof e.photo !== 'string' || !PHOTO_PATTERN.test(e.photo) || e.photo.includes('..')) {
+        at('photo must be a path under public/ ending in .png, .jpg, or .webp, e.g. "/card.png".');
+      } else if (options.photoExists && !options.photoExists(e.photo)) {
+        at(`photo "${e.photo}" was not found in public/.`);
+      }
+      if (!nonEmptyString(e.photoAlt)) at('photoAlt is required when photo is set.');
+    } else if (e.photoAlt !== undefined) {
+      at('photoAlt is set but photo is not.');
+    }
+    if (e.sourceUrl !== undefined) {
+      if (typeof e.sourceUrl !== 'string') at('sourceUrl must be a string if present.');
+      else {
+        try {
+          if (new URL(e.sourceUrl).protocol !== 'https:') at('sourceUrl must use https.');
+        } catch {
+          at('sourceUrl must be a valid URL.');
+        }
+      }
+    }
+  });
+
+  return errors;
+}

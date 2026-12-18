@@ -1,0 +1,286 @@
+{
+  "series": [
+    {
+      "id": "standard",
+      "name": "Standard Issue",
+      "description": "The everyday card, in two generations."
+    },
+    {
+      "id": "link-extension",
+      "name": "Link Extension Cards",
+      "description": "Issued for the openings of Link light rail extensions."
+    },
+    {
+      "id": "special-events",
+      "name": "Special Events",
+      "description": "Issued for sporting and community events."
+    },
+    {
+      "id": "anniversary",
+      "name": "Anniversary Cards",
+      "description": "Marking anniversaries of the region's transit agencies and services."
+    },
+    {
+      "id": "rapidride",
+      "name": "RapidRide Limited Edition",
+      "description": "Designed by youth artists for three RapidRide lines."
+    },
+    {
+      "id": "boop",
+      "name": "Boop Cards",
+      "description": "Featuring Boop, the ORCA mascot."
+    },
+    {
+      "id": "swift",
+      "name": "Swift Line Launch Cards",
+      "description": "Issued for the launches of Community Transit's Swift lines."
+    },
+    {
+      "id": "transit-agencies",
+      "name": "Transit Agency Cards",
+      "description": "Issued by individual transit agencies and services."
+    },
+    {
+      "id": "miscellaneous",
+      "name": "Miscellaneous Cards",
+      "description": "Cards that belong to no other series."
+    }
+  ],
+  "designs": [
+    {
+      "slug": "original-orca-card",
+      "plate": 1,
+      "series": "standard",
+      "name": "Original ORCA card",
+      "year": 2009,
+      "description": "The first ORCA card design, issued when the system launched in April 2009.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card"
+    },
+    {
+      "slug": "current-orca-card",
+      "plate": 2,
+      "series": "standard",
+      "name": "Current ORCA card",
+      "year": 2022,
+      "description": "The black card introduced with the next-generation ORCA system in 2022.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card"
+    },
+    {
+      "slug": "u-link",
+      "plate": 3,
+      "series": "link-extension",
+      "name": "U-Link",
+      "year": 2016,
+      "description": "Issued for the opening of the University Link Extension.",
+      "photo": "/ORCA_ST_U_Link_Front.png",
+      "photoAlt": "The U-Link card: navy face, “step up into the future” in light blue beside a white arrow, a Link train on a curving track, “U Link Launch 2016” at lower left."
+    },
+    {
+      "slug": "2-line",
+      "plate": 4,
+      "series": "link-extension",
+      "name": "2 Line"
+    },
+    {
+      "slug": "amazon-2-line",
+      "plate": 5,
+      "series": "link-extension",
+      "name": "2 Line (Amazon branded)"
+    },
+    {
+      "slug": "federal-way",
+      "plate": 6,
+      "series": "link-extension",
+      "name": "Federal Way"
+    },
+    {
+      "slug": "lynnwood-amazon",
+      "plate": 7,
+      "series": "link-extension",
+      "name": "Lynnwood (Amazon branded)"
+    },
+    {
+      "slug": "dtre-microsoft",
+      "plate": 8,
+      "series": "link-extension",
+      "name": "Downtown Redmond (Microsoft branded)"
+    },
+    {
+      "slug": "dtre-rtc",
+      "plate": 9,
+      "series": "link-extension",
+      "name": "Downtown Redmond (Redmond Town Center branded)"
+    },
+    {
+      "slug": "crosslake-connect",
+      "plate": 10,
+      "series": "link-extension",
+      "name": "Crosslake Connect (Microsoft branded)"
+    },
+    {
+      "slug": "special-olympics",
+      "plate": 11,
+      "series": "special-events",
+      "name": "Special Olympics"
+    },
+    {
+      "slug": "storm",
+      "plate": 12,
+      "series": "special-events",
+      "name": "Storm"
+    },
+    {
+      "slug": "mariners",
+      "plate": 13,
+      "series": "special-events",
+      "name": "Mariners"
+    },
+    {
+      "slug": "sea26-world-cup",
+      "plate": 14,
+      "series": "special-events",
+      "name": "SEA26 World Cup",
+      "year": 2026,
+      "artist": "Alison Bremner",
+      "editionSize": 27000,
+      "description": "A blue raven, a green whale-tail pattern inspired by the SEA26 brand, and multicolored soccer balls, woven into the artist's formline design.",
+      "sourceUrl": "https://info.myorca.com/news/sea26-orca-card/"
+    },
+    {
+      "slug": "link-10-years",
+      "plate": 15,
+      "series": "anniversary",
+      "name": "Link 10 Years"
+    },
+    {
+      "slug": "sounder-20-years",
+      "plate": 16,
+      "series": "anniversary",
+      "name": "Sounder 20 Years",
+      "photo": "/ORCA_ST_Sounder_20_Years_Front.png",
+      "photoAlt": "The Sounder 20 Years card: a grid of bright blocks with a clock tower, mountain, bridge, stadium, Ferris wheel and racehorse around “SOUNDER 20 years!”, a Sounder train along the bottom."
+    },
+    {
+      "slug": "kitsap-transit-40-years",
+      "plate": 17,
+      "series": "anniversary",
+      "name": "Kitsap Transit 40 Years"
+    },
+    {
+      "slug": "ct50",
+      "plate": 18,
+      "series": "anniversary",
+      "name": "Community Transit 50th Anniversary"
+    },
+    {
+      "slug": "ct50-aquasox",
+      "plate": 19,
+      "series": "anniversary",
+      "name": "Community Transit 50th Anniversary – AquaSox"
+    },
+    {
+      "slug": "sound-move",
+      "plate": 20,
+      "series": "anniversary",
+      "name": "Sound Move 30th Anniversary",
+      "photo": "/ORCA_ST_Sound_Move_30_Years_Front.png",
+      "photoAlt": "The Sound Move 30th Anniversary card: pale green face, a large “30” filled with a regional transit map and archive photos of a train, a bus and a station, “Sound Move 1996–2026” at upper right."
+    },
+    {
+      "slug": "rapidride-g-line",
+      "plate": 21,
+      "series": "rapidride",
+      "name": "RapidRide G Line limited edition",
+      "year": 2023,
+      "artist": "Yasiman Ahsani",
+      "description": "Made for the G Line, which connects Madison Valley, First Hill, and downtown Seattle. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
+      "sourceUrl": "https://www.4culture.org/public_art/limited-edition-orca-cards/"
+    },
+    {
+      "slug": "rapidride-h-line",
+      "plate": 22,
+      "series": "rapidride",
+      "name": "RapidRide H Line limited edition",
+      "year": 2023,
+      "artist": "Jovita Mercado",
+      "description": "Made for the H Line, which connects Delridge, White Center, and Burien. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
+      "sourceUrl": "https://www.4culture.org/public_art/limited-edition-orca-cards/"
+    },
+    {
+      "slug": "rapidride-i-line",
+      "plate": 23,
+      "series": "rapidride",
+      "name": "RapidRide I Line limited edition",
+      "year": 2023,
+      "artist": "Rey Daoed",
+      "description": "Drawn from sketches and pictures of passengers made on the bus, in RapidRide's colors, with the image flipped vertically. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
+      "sourceUrl": "https://www.4culture.org/public_art/limited-edition-orca-cards/"
+    },
+    {
+      "slug": "wsf-boop",
+      "plate": 24,
+      "series": "boop",
+      "name": "Washington State Ferries Boop"
+    },
+    {
+      "slug": "pierce-boop",
+      "plate": 25,
+      "series": "boop",
+      "name": "Pierce Boop"
+    },
+    {
+      "slug": "swift-green-line",
+      "plate": 26,
+      "series": "swift",
+      "name": "Swift Green Line"
+    },
+    {
+      "slug": "swift-orange",
+      "plate": 27,
+      "series": "swift",
+      "name": "Swift Orange Line"
+    },
+    {
+      "slug": "ct-swift-orange",
+      "plate": 28,
+      "series": "swift",
+      "name": "Swift Orange Line (Staff Version)"
+    },
+    {
+      "slug": "pierce-runner",
+      "plate": 29,
+      "series": "transit-agencies",
+      "name": "Pierce Runner"
+    },
+    {
+      "slug": "king-county-water-taxi",
+      "plate": 30,
+      "series": "transit-agencies",
+      "name": "King County Water Taxi"
+    },
+    {
+      "slug": "zip-shuttle",
+      "plate": 31,
+      "series": "transit-agencies",
+      "name": "Zip Shuttle"
+    },
+    {
+      "slug": "ride-et",
+      "plate": 32,
+      "series": "transit-agencies",
+      "name": "Ride Everett Transit"
+    },
+    {
+      "slug": "olympic-college",
+      "plate": 33,
+      "series": "miscellaneous",
+      "name": "Olympic College"
+    },
+    {
+      "slug": "diversity",
+      "plate": 34,
+      "series": "miscellaneous",
+      "name": "Diversity"
+    }
+  ]
+}
