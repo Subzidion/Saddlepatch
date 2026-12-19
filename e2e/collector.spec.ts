@@ -64,6 +64,9 @@ test('a signed-out visitor can open a collector page by handle', async ({ page }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('@collector.example.test');
   await expect(page.locator('.collector__head .fg-ribbon')).toContainText('1 of');
 
+  // Inventory counts copies (10 + 1); Wishlist counts cards.
+  await expect(page.getByRole('tab', { name: /Inventory/ })).toHaveText('Inventory · 11');
+  await expect(page.getByRole('tab', { name: /Wishlist/ })).toHaveText('Wishlist · 1');
   const rows = page.locator('.life-list__row');
   await expect(rows).toHaveCount(2);
   await expect(rows.first()).toContainText('× 10');

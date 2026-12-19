@@ -69,6 +69,7 @@ export function CollectorPage() {
 
   const owned = collection ? [...collection.inventory.values()].sort(byPlate) : [];
   const wanted = collection ? [...collection.wishlist.values()].sort(byPlate) : [];
+  const copies = owned.reduce((n, item) => n + item.quantity, 0);
   const collected = collection ? guide.filter((e) => collection.inventory.has(e.slug)).length : 0;
 
   return (
@@ -104,7 +105,7 @@ export function CollectorPage() {
             }}
           >
             {t === 'inventory' ? 'Inventory' : 'Wishlist'}
-            {collection && ` · ${t === 'inventory' ? owned.length : wanted.length}`}
+            {collection && ` · ${t === 'inventory' ? copies : wanted.length}`}
           </button>
         ))}
       </div>
