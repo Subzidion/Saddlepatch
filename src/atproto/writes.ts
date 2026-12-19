@@ -2,7 +2,8 @@ import { Client, l, XrpcResponseError } from '@atproto/lex';
 import * as inventoryItem from '../lexicons/app/saddlepatch/inventoryItem';
 import * as wishlistItem from '../lexicons/app/saddlepatch/wishlistItem';
 import { noteProblem } from './notes';
-import type { Owned, Wanted } from './records';
+import { recordKey, type Owned, type Wanted } from './records';
+import { system } from '../guide/data';
 
 // Writes to the signed-in account's repo. Each record's key is the card's
 // slug, so there's one inventory record per design (quantity counts copies)
@@ -25,41 +26,41 @@ const now = () => l.currentDatetimeString();
 export async function addOwned(client: Client, slug: string, quantity = 1, note?: string) {
   await client.create(
     inventoryItem,
-    { design: slug, quantity, ...noteField(note), createdAt: now() },
-    { rkey: slug, validateRequest: true },
+    { system: system.id, design: slug, quantity, ...noteField(note), createdAt: now() },
+    { rkey: recordKey(slug), validateRequest: true },
   );
 }
 
 export async function saveOwned(client: Client, prev: Owned, quantity: number, note: string) {
   await client.put(
     inventoryItem,
-    { design: prev.slug, quantity, ...noteField(note), createdAt: prev.createdAt as l.DatetimeString },
-    { rkey: prev.slug, swapRecord: prev.cid, validateRequest: true },
+    { system: system.id, design: prev.slug, quantity, ...noteField(note), createdAt: prev.createdAt as l.DatetimeString },
+    { rkey: recordKey(prev.slug), swapRecord: prev.cid, validateRequest: true },
   );
 }
 
 export async function removeOwned(client: Client, slug: string) {
-  await client.delete(inventoryItem, { rkey: slug });
+  await client.delete(inventoryItem, { rkey: recordKey(slug) });
 }
 
 export async function addWanted(client: Client, slug: string, note?: string) {
   await client.create(
     wishlistItem,
-    { design: slug, ...noteField(note), createdAt: now() },
-    { rkey: slug, validateRequest: true },
+    { system: system.id, design: slug, ...noteField(note), createdAt: now() },
+    { rkey: recordKey(slug), validateRequest: true },
   );
 }
 
 export async function saveWanted(client: Client, prev: Wanted, note: string) {
   await client.put(
     wishlistItem,
-    { design: prev.slug, ...noteField(note), createdAt: prev.createdAt as l.DatetimeString },
-    { rkey: prev.slug, swapRecord: prev.cid, validateRequest: true },
+    { system: system.id, design: prev.slug, ...noteField(note), createdAt: prev.createdAt as l.DatetimeString },
+    { rkey: recordKey(prev.slug), swapRecord: prev.cid, validateRequest: true },
   );
 }
 
 export async function removeWanted(client: Client, slug: string) {
-  await client.delete(wishlistItem, { rkey: slug });
+  await client.delete(wishlistItem, { rkey: recordKey(slug) });
 }
 
 // "Got it": remove the wishlist record and add `gained` copies to the
@@ -71,17 +72,17 @@ export async function gotIt(client: Client, slug: string, gained: number, note =
   const current = await getOwned(client, slug);
   const quantity = Math.min((current?.quantity ?? 0) + gained, 999);
   await client.applyWrites((op) => [
-    op.delete(wishlistItem, { rkey: slug }),
+    op.delete(wishlistItem, { rkey: recordKey(slug) }),
     current
-      ? op.update(inventoryItem, { ...current, quantity }, { rkey: slug })
-      : op.create(inventoryItem, { design: slug, quantity, ...noteField(note), createdAt: now() }, { rkey: slug }),
+      ? op.update(inventoryItem, { ...current, quantity }, { rkey: recordKey(slug) })
+      : op.create(inventoryItem, { system: system.id, design: slug, quantity, ...noteField(note), createdAt: now() }, { rkey: recordKey(slug) }),
   ]);
   return quantity;
 }
 
 async function getOwned(client: Client, slug: string) {
   try {
-    const { value } = await client.get(inventoryItem, { rkey: slug });
+    const { value } = await client.get(inventoryItem, { rkey: recordKey(slug) });
     const { $type: _, ...rest } = value;
     return rest;
   } catch (e) {

@@ -47,10 +47,13 @@ function staticRoutes(): Plugin {
     },
     closeBundle() {
       const index = `${outDir}/index.html`;
-      const { designs } = JSON.parse(readFileSync(GUIDE_PATH, 'utf8')) as { designs: { slug: string }[] };
+      const { system, designs } = JSON.parse(readFileSync(GUIDE_PATH, 'utf8')) as {
+        system: { id: string };
+        designs: { slug: string }[];
+      };
       for (const { slug } of designs) {
-        mkdirSync(`${outDir}/cards/${slug}`, { recursive: true });
-        copyFileSync(index, `${outDir}/cards/${slug}/index.html`);
+        mkdirSync(`${outDir}/${system.id}/${slug}`, { recursive: true });
+        copyFileSync(index, `${outDir}/${system.id}/${slug}/index.html`);
       }
       copyFileSync(index, `${outDir}/404.html`);
     },

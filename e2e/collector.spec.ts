@@ -10,7 +10,7 @@ const createdAt = '2026-12-19T12:00:00.000Z';
 const rec = (collection: string, rkey: string, value: Record<string, unknown>) => ({
   uri: `at://${DID}/${collection}/${rkey}`,
   cid: CID,
-  value: { $type: collection, ...value },
+  value: { $type: collection, system: 'orca', ...value },
 });
 
 async function stubAccount(page: Page) {
@@ -35,7 +35,7 @@ async function stubAccount(page: Page) {
       if (!url.searchParams.get('cursor')) {
         return r.fulfill({
           json: {
-            records: [rec(inv, 'u-link', { design: 'u-link', quantity: 10, note: 'Spares to trade', createdAt })],
+            records: [rec(inv, 'orca:u-link', { design: 'u-link', quantity: 10, note: 'Spares to trade', createdAt })],
             cursor: 'page2',
           },
         });
@@ -43,16 +43,16 @@ async function stubAccount(page: Page) {
       return r.fulfill({
         json: {
           records: [
-            rec(inv, 'retired-design', { design: 'retired-design', quantity: 1, createdAt }),
+            rec(inv, 'orca:retired-design', { design: 'retired-design', quantity: 1, createdAt }),
             // Invalid: skipped without breaking the page.
-            rec(inv, 'storm', { design: 'storm', quantity: 0, createdAt }),
-            rec(inv, 'wrong-key', { design: 'u-link', quantity: 2, createdAt }),
+            rec(inv, 'orca:storm', { design: 'storm', quantity: 0, createdAt }),
+            rec(inv, 'orca:wrong-key', { design: 'u-link', quantity: 2, createdAt }),
           ],
         },
       });
     }
     return r.fulfill({
-      json: { records: [rec(collection, 'storm', { design: 'storm', createdAt })] },
+      json: { records: [rec(collection, 'orca:storm', { design: 'storm', createdAt })] },
     });
   });
 }
@@ -87,9 +87,9 @@ test('an unknown handle shows a calm error', async ({ page }) => {
 });
 
 test('the sign-in page asks for a handle', async ({ page }) => {
-  await page.goto('/cards/u-link');
+  await page.goto('/orca/u-link');
   await page.getByRole('link', { name: 'Sign in' }).first().click();
-  await expect(page).toHaveURL(/\/signin\?return=%2Fcards%2Fu-link/);
+  await expect(page).toHaveURL(/\/signin\?return=%2Forca%2Fu-link/);
   await page.getByRole('textbox', { name: 'Handle' }).fill('not a handle');
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page.getByRole('alert')).toContainText('Enter a handle');

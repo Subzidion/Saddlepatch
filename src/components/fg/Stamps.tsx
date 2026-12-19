@@ -9,7 +9,7 @@ export function Stamps({ statuses, press }: { statuses: Status[]; press?: boolea
   return (
     <span className="stamps">
       {ordered.map((s) =>
-        s.kind === 'sighted' && s.count && s.count > 1 ? (
+        s.kind === 'sighted' && s.count > 1 ? (
           <StampStack key={s.kind} status={s} press={press} />
         ) : (
           <Stamp key={s.kind} status={s} press={press && s.kind === 'sighted'} />
@@ -24,7 +24,7 @@ export function Stamps({ statuses, press }: { statuses: Status[]; press?: boolea
 // two stamps; three or more show three. Upright and flat: no rotation or
 // shadow. The exact count is in the stamp's label and on the card page.
 function StampStack({ status, press }: { status: Status; press?: boolean }) {
-  const count = status.kind === 'sighted' ? (status.count ?? 1) : 1;
+  const count = status.kind === 'sighted' ? status.count : 1;
   const behind = Math.min(count, 3) - 1;
   return (
     <span className={`stamp-stack stamp-stack--${behind}`}>

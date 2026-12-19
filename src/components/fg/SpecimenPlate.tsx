@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { yearsInCirculation } from '../../guide/data';
+import { cardPath, yearsInCirculation } from '../../guide/data';
 import type { GuideEntry } from '../../guide/validate';
 import { CardPhoto } from './CardPhoto';
 import { plateNo } from './format';
@@ -12,7 +12,7 @@ import { Stamps } from './Stamps';
 export function SpecimenPlate({ entry, statuses = [] }: { entry: GuideEntry; statuses?: Status[] }) {
   const years = yearsInCirculation(entry);
   return (
-    <Link className="fg-plate" to={`/cards/${entry.slug}`}>
+    <Link className="fg-plate" to={cardPath(entry.slug)}>
       <div className="fg-plate__head">
         <span className="fg-label">Card</span>
         <span className="fg-value">{plateNo(entry.plate)}</span>

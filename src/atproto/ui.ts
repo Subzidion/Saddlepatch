@@ -21,10 +21,11 @@ export function saveErrorMessage(e: unknown): string {
 // if both.
 export function statusesFor(slug: string, collection: Collection | undefined): Status[] {
   const statuses: Status[] = [];
-  const owned = collection?.inventory.get(slug);
-  if (owned) statuses.push({ kind: 'sighted', date: new Date(owned.createdAt), count: owned.quantity });
   const entry = findEntry(slug);
-  if (entry && collection?.wishlist.has(slug)) statuses.push({ kind: 'wanted', plate: entry.plate });
+  if (!entry || !collection) return statuses;
+  const owned = collection.inventory.get(slug);
+  if (owned) statuses.push({ kind: 'sighted', plate: entry.plate, count: owned.quantity });
+  if (collection.wishlist.has(slug)) statuses.push({ kind: 'wanted', plate: entry.plate });
   return statuses;
 }
 

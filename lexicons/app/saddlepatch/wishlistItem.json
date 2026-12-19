@@ -4,16 +4,28 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "An ORCA card design this account wants. The record key is the design's Field Guide slug, so a design is wishlisted at most once.",
+      "description": "A fare card design this account wants. The record key is \"<system>:<design>\", e.g. \"orca:u-link\": so a design is wishlisted at most once.",
       "key": "any",
       "record": {
         "type": "object",
-        "required": ["design", "createdAt"],
+        "required": [
+          "system",
+          "design",
+          "createdAt"
+        ],
         "properties": {
+          "system": {
+            "type": "string",
+            "maxLength": 32,
+            "knownValues": [
+              "orca"
+            ],
+            "description": "The fare-card system the design belongs to, e.g. \"orca\". The first part of the record key."
+          },
           "design": {
             "type": "string",
             "maxLength": 64,
-            "description": "Field Guide slug (lowercase letters, digits and hyphens). Must equal the record key."
+            "description": "The design's slug within its system (lowercase letters, digits and hyphens), e.g. \"u-link\". The second part of the record key."
           },
           "note": {
             "type": "string",

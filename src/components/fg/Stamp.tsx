@@ -1,16 +1,20 @@
 import { useId } from 'react';
+import { system } from '../../guide/data';
 import { plateNo } from './format';
 
 // design/components/Stamp: a round sighting stamp, upright, one per plate.
 // Statuses come from the signed-in collector's records (PLAN.md Phase 2).
+// Collected shows the plate number rather than a date: the record's date is
+// when it was added here, not when the card was found. The ring names the
+// guide's region ("Puget Sound", from the system in field-guide.json).
 export type Status =
-  | { kind: 'sighted'; date: Date; count?: number }
+  | { kind: 'sighted'; plate: number; count: number }
   | { kind: 'wanted'; plate: number }
   | { kind: 'trade'; count: number };
 
 const RING = {
-  sighted: 'SIGHTED · PUGET SOUND · SIGHTED ·',
-  wanted: 'WANTED · NOT YET SIGHTED · WANTED ·',
+  sighted: `COLLECTED · ${system.region.toUpperCase()} · COLLECTED ·`,
+  wanted: 'WANTED · WANTED · WANTED ·',
   trade: 'FOR TRADE · DUPLICATE · FOR TRADE ·',
 };
 
@@ -28,18 +32,21 @@ export function Stamp({ status, press = false }: { status: Status; press?: boole
   let label: string;
   let mid: React.ReactNode;
   if (status.kind === 'sighted') {
-    const d = status.date;
-    label = `Collected ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-    if (status.count && status.count > 1) label += `, ${status.count} copies`;
-    mid = (
+    const many = status.count > 1;
+    label = many ? `Collected, ${status.count} copies` : 'Collected';
+    mid = many ? (
       <>
         <text className="mid" x="50" y="49" fontSize="13">
-          {d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase()}
+          No {plateNo(status.plate)}
         </text>
         <text className="mid" x="50" y="63" fontSize="11">
-          {d.getFullYear()}
+          × {status.count}
         </text>
       </>
+    ) : (
+      <text className="mid" x="50" y="53" fontSize="13">
+        No {plateNo(status.plate)}
+      </text>
     );
   } else if (status.kind === 'wanted') {
     label = 'Wanted';

@@ -50,7 +50,7 @@ Browser    <-> user's PDS                    (sign-in, inventory, wishlist)
 | Home `/` | Explains the site and offers sign-in. Signed-in users go to their own page. |
 | Collector `/u/[handle]` | Inventory and Wishlist tabs. Public, and editable by its owner. |
 | Field Guide `/` | A gallery of every known card design. The home page for now; `/guide` redirects here |
-| Card `/cards/[slug]` | Details and source, with "I have this" and "I want this" buttons |
+| Card `/orca/[slug]` | Details and source, with "I have this" and "I want this" buttons |
 | Privacy `/privacy` | Explains that lists are public and other services may keep copies |
 
 Behavior:
@@ -62,20 +62,21 @@ Behavior:
 
 ## Records
 
-Both records use the Field Guide slug as their record key, so each user has one inventory record per design (its `quantity` counts the copies) and at most one wishlist record per design. The Lexicon definitions are in `lexicons/app/saddlepatch/`.
+Both records are keyed `<system>:<slug>`, e.g. `orca:u-link`, so each user has one inventory record per design (its `quantity` counts the copies) and at most one wishlist record per design, and designs from different fare-card systems can never collide. The system (`orca`) comes from the `system` entry in the Field Guide, which also namespaces card URLs (`/orca/<slug>`) and supplies the region printed on the collected stamp. The Lexicon definitions are in `lexicons/app/saddlepatch/`.
 
 After publication, Lexicon changes may only add optional fields (style guide). Never add a required field, make a required field optional, or change a limit; a breaking change needs a new NSID such as `inventoryItemV2`. Descriptions can be reworded.
 
 | Collection | Fields |
 |---|---|
-| `app.saddlepatch.inventoryItem` | `design` (slug), `quantity` (1 to 999), `note?`, `createdAt` |
-| `app.saddlepatch.wishlistItem` | `design` (slug), `note?`, `createdAt` |
+| `app.saddlepatch.inventoryItem` | `system` (e.g. `orca`), `design` (slug), `quantity` (1 to 999), `note?`, `createdAt` |
+| `app.saddlepatch.wishlistItem` | `system`, `design` (slug), `note?`, `createdAt` |
 
 - Notes are limited to 300 graphemes.
 - Slugs use lowercase letters, digits, and hyphens, at most 24 characters. Never rename or reuse one after launch, because users' records depend on it.
 - Slug rule: the shortest name a local would recognise for what the card commemorates (`u-link`, `rapidride-g`, `ct-50-years`). Leave out "orca" and "card" (the build rejects them). Add a sponsor or variant only when two designs share a subject (`2-line`, `2-line-amazon`). The two default designs are `standard-blue` (2009) and `standard-black` (2022).
 - Validate every record on read, since other apps can write to these collections. Skip invalid records without breaking the page.
-- Show an entry with an unknown slug as "Unknown card", and let its owner remove it.
+- Show an entry with an unknown slug as "Unknown card", and let its owner remove it. Skip records for systems the guide doesn't cover.
+- Plate numbers are not in records. They are plain integers in the Field Guide, counted per system, printed with at least three digits (`003`, `003 / 034`; `1234` stays `1234`), and may be renumbered.
 
 ## Reading and signing in
 

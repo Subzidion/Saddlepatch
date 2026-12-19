@@ -47,7 +47,7 @@ function fakePds() {
       return json({ error: 'MethodNotImplemented' }, 501);
     },
   } as never);
-  const get = (c: 'inventoryItem' | 'wishlistItem', k: string) => repo.get(uri(`app.saddlepatch.${c}`, k));
+  const get = (c: 'inventoryItem' | 'wishlistItem', k: string) => repo.get(uri(`app.saddlepatch.${c}`, `orca:${k}`));
   return { client, get };
 }
 
@@ -55,7 +55,7 @@ describe('writes', () => {
   it('adds a card with no note, without an undefined note key', async () => {
     const pds = fakePds();
     await addOwned(pds.client, 'u-link');
-    expect(pds.get('inventoryItem', 'u-link')).toMatchObject({ design: 'u-link', quantity: 1 });
+    expect(pds.get('inventoryItem', 'u-link')).toMatchObject({ system: 'orca', design: 'u-link', quantity: 1 });
     expect(pds.get('inventoryItem', 'u-link')).not.toHaveProperty('note');
   });
 

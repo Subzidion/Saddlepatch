@@ -30,7 +30,16 @@ export interface GuideEntry {
   photoAlt?: string; // required with photo: describe it like a field mark
 }
 
+// The fare-card system the guide covers. `id` namespaces card URLs
+// (/orca/<slug>); `region` is printed on the collected stamp.
+export interface CardSystem {
+  id: string;
+  name: string;
+  region: string;
+}
+
 export interface FieldGuide {
+  system: CardSystem;
   series: Series[];
   designs: GuideEntry[];
 }
@@ -85,9 +94,20 @@ export interface ValidateOptions {
 
 export function validateFieldGuide(data: unknown, options: ValidateOptions = {}): string[] {
   const errors: string[] = [];
-  if (!isObject(data)) return ['Field Guide must be an object with "series" and "designs" arrays.'];
+  if (!isObject(data)) return ['Field Guide must be an object with "system", "series" and "designs".'];
   for (const key of Object.keys(data)) {
-    if (key !== 'series' && key !== 'designs') errors.push(`Unknown top-level field "${key}".`);
+    if (key !== 'system' && key !== 'series' && key !== 'designs') errors.push(`Unknown top-level field "${key}".`);
+  }
+  const { system } = data;
+  if (
+    !isObject(system) ||
+    typeof system.id !== 'string' ||
+    !SLUG_PATTERN.test(system.id) ||
+    !nonEmptyString(system.name) ||
+    !nonEmptyString(system.region) ||
+    Object.keys(system).some((k) => !['id', 'name', 'region'].includes(k))
+  ) {
+    errors.push('"system" must be { id, name, region }, with a slug-style id such as "orca".');
   }
   const { series, designs } = data;
   if (!Array.isArray(series)) errors.push('"series" must be an array.');

@@ -387,6 +387,18 @@ main {
   font-size: 13px;
 }
 
+.account-bar__who {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .account-bar {
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+}
+
 /* An expired sign-in: a plain bordered notice, no colour fill. */
 .notice {
   margin: var(--space-4) 0 0;

@@ -1,6 +1,7 @@
 import { Client, type ListRecordItem } from '@atproto/lex';
 import * as inventoryItem from '../lexicons/app/saddlepatch/inventoryItem';
 import * as wishlistItem from '../lexicons/app/saddlepatch/wishlistItem';
+import { system } from '../guide/data';
 import { looksLikeCardNumber } from './notes';
 
 // A collector's two lists, keyed by Field Guide slug.
@@ -26,15 +27,20 @@ export interface Collection {
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Records are keyed "<system>:<slug>", e.g. "orca:u-link", so designs from
+// different fare-card systems can never collide.
+export const recordKey = (slug: string) => `${system.id}:${slug}`;
+
 const rkeyOf = (uri: string) => uri.slice(uri.lastIndexOf('/') + 1);
 
 // Records that pass the Lexicon schema still have to be keyed by their own
-// slug. Other apps can write to these collections, so anything else is
-// skipped. A note that looks like a card number is hidden rather than shown.
+// system and slug. Other apps can write to these collections, so anything
+// else is skipped, as are records for systems this guide doesn't cover. A
+// note that looks like a card number is hidden rather than shown.
 function common(item: ListRecordItem<inventoryItem.Main> | ListRecordItem<wishlistItem.Main>) {
   if (!item.valid) return undefined;
-  const slug = rkeyOf(item.uri);
-  if (item.value.design !== slug || !SLUG_RE.test(slug)) return undefined;
+  const { system: sys, design: slug } = item.value;
+  if (sys !== system.id || !SLUG_RE.test(slug) || rkeyOf(item.uri) !== `${sys}:${slug}`) return undefined;
   const note = item.value.note && !looksLikeCardNumber(item.value.note) ? item.value.note : undefined;
   return { slug, note, createdAt: item.value.createdAt, cid: item.cid };
 }

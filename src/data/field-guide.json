@@ -1,4 +1,9 @@
 {
+  "system": {
+    "id": "orca",
+    "name": "ORCA",
+    "region": "Puget Sound"
+  },
   "series": [
     {
       "id": "standard",

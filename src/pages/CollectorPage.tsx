@@ -10,7 +10,7 @@ import { Ribbon } from '../components/fg/Ribbon';
 import { plateNo } from '../components/fg/format';
 import { RemoveButton } from '../components/RemoveButton';
 import { usePageTitle } from '../components/usePageTitle';
-import { findEntry, guide } from '../guide/data';
+import { cardPath, findEntry, guide } from '../guide/data';
 
 type Loaded = { identity: Identity; collection: Collection };
 
@@ -152,7 +152,7 @@ function CardName({ slug }: { slug: string }) {
     <>
       <span className="serial life-list__plate">{plateNo(entry.plate)}</span>
       <span className="life-list__name">
-        <Link className="plate-title" to={`/cards/${slug}`}>
+        <Link className="plate-title" to={cardPath(slug)}>
           {entry.name}
         </Link>
       </span>
@@ -191,7 +191,7 @@ function OwnedRow({ entry, isOwner }: { entry: Owned; isOwner: boolean }) {
       {isOwner && (
         <div className="life-list__actions">
           {findEntry(entry.slug) && (
-            <Link className="fg-btn fg-btn--text" to={`/cards/${entry.slug}`}>
+            <Link className="fg-btn fg-btn--text" to={cardPath(entry.slug)}>
               Edit
             </Link>
           )}
@@ -219,7 +219,7 @@ function WantedRow({ entry, isOwner }: { entry: Wanted; isOwner: boolean }) {
         <div className="life-list__actions">
           {known && (
             // Opens the card's Got it form; nothing is saved until Save.
-            <Link className="fg-btn fg-btn--quiet" to={`/cards/${entry.slug}?gotit`}>
+            <Link className="fg-btn fg-btn--quiet" to={`${cardPath(entry.slug)}?gotit`}>
               Got it
             </Link>
           )}

@@ -5,7 +5,8 @@ import { validateFieldGuide } from './validate';
 
 const ok = { slug: 'test-design', plate: 1, name: 'Test card' };
 const fam = { id: 'fam', name: 'Family' };
-const errorsFor = (...designs: unknown[]) => validateFieldGuide({ series: [fam], designs });
+const sys = { id: 'orca', name: 'ORCA', region: 'Puget Sound' };
+const errorsFor = (...designs: unknown[]) => validateFieldGuide({ system: sys, series: [fam], designs });
 
 describe('validateFieldGuide', () => {
   it('accepts the real Field Guide', () => {
@@ -33,8 +34,10 @@ describe('validateFieldGuide', () => {
 
   it('rejects the wrong top-level shape', () => {
     expect(validateFieldGuide([])).toHaveLength(1);
-    expect(validateFieldGuide({ designs: [] })).toHaveLength(1);
-    expect(validateFieldGuide({ series: [], designs: [], extra: 1 })).toHaveLength(1);
+    expect(validateFieldGuide({ system: sys, designs: [] })).toHaveLength(1);
+    expect(validateFieldGuide({ system: sys, series: [], designs: [], extra: 1 })).toHaveLength(1);
+    expect(validateFieldGuide({ series: [], designs: [] })).toHaveLength(1);
+    expect(validateFieldGuide({ system: { ...sys, id: 'ORCA' }, series: [], designs: [] })).toHaveLength(1);
   });
 
   it('rejects duplicate slugs', () => {
@@ -91,7 +94,7 @@ describe('validateFieldGuide', () => {
       expect(errorsFor({ ...ok, ...photo, photo: bad }), bad).toHaveLength(1);
     }
     const missing = validateFieldGuide(
-      { series: [], designs: [{ ...ok, ...photo }] },
+      { system: sys, series: [], designs: [{ ...ok, ...photo }] },
       { photoExists: () => false },
     );
     expect(missing).toEqual([expect.stringContaining('not found in public/')]);
@@ -102,11 +105,11 @@ describe('validateFieldGuide', () => {
   });
 
   it('checks the series list', () => {
-    expect(validateFieldGuide({ series: [fam, fam], designs: [] })).toEqual([
+    expect(validateFieldGuide({ system: sys, series: [fam, fam], designs: [] })).toEqual([
       expect.stringContaining('duplicate id'),
     ]);
-    expect(validateFieldGuide({ series: [{ id: 'Bad Id', name: 'x' }], designs: [] })).toHaveLength(1);
-    expect(validateFieldGuide({ series: [{ id: 'x' }], designs: [] })).toHaveLength(1);
+    expect(validateFieldGuide({ system: sys, series: [{ id: 'Bad Id', name: 'x' }], designs: [] })).toHaveLength(1);
+    expect(validateFieldGuide({ system: sys, series: [{ id: 'x' }], designs: [] })).toHaveLength(1);
   });
 
   it('rejects unknown fields, catching typos', () => {

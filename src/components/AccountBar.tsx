@@ -21,12 +21,14 @@ export function AccountBar() {
   }
   return (
     <p className="account-bar">
-      {me.handle ? (
+      <span className="data-small account-bar__who">
+        <span className="visually-hidden">Signed in as </span>
+        {me.handle ? `@${me.handle}` : me.did}
+      </span>
+      {me.handle && (
         <Link className="fg-btn fg-btn--text label" to={`/u/${me.handle}`}>
           Your collection
         </Link>
-      ) : (
-        <span className="data-small">{me.did}</span>
       )}
       <button type="button" className="fg-btn fg-btn--text label" onClick={() => void signOut()}>
         Sign out

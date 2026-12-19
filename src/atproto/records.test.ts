@@ -4,11 +4,11 @@ import { toOwned, toWanted } from './records';
 
 const did = 'did:plc:abc123';
 const item = (rkey: string, value: Record<string, unknown>, valid = true) =>
-  ({ uri: `at://${did}/app.saddlepatch.inventoryItem/${rkey}`, cid: 'bafycid', valid, value }) as never;
+  ({ uri: `at://${did}/app.saddlepatch.inventoryItem/${rkey}`, cid: 'bafycid', valid, value: { system: 'orca', ...value } }) as never;
 
 describe('reading records', () => {
   it('reads a valid inventory record', () => {
-    expect(toOwned(item('u-link', { design: 'u-link', quantity: 10, createdAt: '2026-12-19T00:00:00Z' }))).toEqual({
+    expect(toOwned(item('orca:u-link', { design: 'u-link', quantity: 10, createdAt: '2026-12-19T00:00:00Z' }))).toEqual({
       slug: 'u-link',
       quantity: 10,
       note: undefined,
@@ -18,16 +18,24 @@ describe('reading records', () => {
   });
 
   it('skips records that failed the Lexicon schema', () => {
-    expect(toOwned(item('u-link', { design: 'u-link', quantity: 0 }, false))).toBeUndefined();
+    expect(toOwned(item('orca:u-link', { design: 'u-link', quantity: 0 }, false))).toBeUndefined();
   });
 
-  it('skips records whose key is not their own slug', () => {
-    expect(toWanted(item('3kabc', { design: 'u-link', createdAt: '2026-12-19T00:00:00Z' }))).toBeUndefined();
-    expect(toWanted(item('U_Link', { design: 'U_Link', createdAt: '2026-12-19T00:00:00Z' }))).toBeUndefined();
+  it('skips records whose key is not their own system and slug', () => {
+    const t = '2026-12-19T00:00:00Z';
+    expect(toWanted(item('3kabc', { design: 'u-link', createdAt: t }))).toBeUndefined();
+    expect(toWanted(item('u-link', { design: 'u-link', createdAt: t }))).toBeUndefined();
+    expect(toWanted(item('orca:storm', { design: 'u-link', createdAt: t }))).toBeUndefined();
+    expect(toWanted(item('orca:U_Link', { design: 'U_Link', createdAt: t }))).toBeUndefined();
+  });
+
+  it('skips records for other fare-card systems', () => {
+    const t = '2026-12-19T00:00:00Z';
+    expect(toWanted(item('clipper:u-link', { system: 'clipper', design: 'u-link', createdAt: t }))).toBeUndefined();
   });
 
   it('hides a note that looks like a card number', () => {
-    const w = toWanted(item('storm', { design: 'storm', note: 'mine is 1234 5678 9012', createdAt: '2026-12-19T00:00:00Z' }));
+    const w = toWanted(item('orca:storm', { design: 'storm', note: 'mine is 1234 5678 9012', createdAt: '2026-12-19T00:00:00Z' }));
     expect(w?.note).toBeUndefined();
   });
 });

@@ -6,6 +6,11 @@ const data = raw as FieldGuide;
 
 export const guide: GuideEntry[] = [...data.designs].sort((a, b) => a.plate - b.plate);
 export const seriesList: Series[] = data.series;
+export const system = data.system;
+
+// A card's page: /orca/<slug>. Namespaced by system in case the guide ever
+// covers other fare cards.
+export const cardPath = (slug: string) => `/${system.id}/${slug}`;
 
 const bySlug = new Map(guide.map((e) => [e.slug, e]));
 const seriesById = new Map(seriesList.map((s) => [s.id, s]));

@@ -14,7 +14,7 @@ test('the index shows every design once, grouped into families', async ({ page }
   const links = await page.locator('.plate-grid a').evaluateAll((as) =>
     as.map((a) => new URL((a as HTMLAnchorElement).href).pathname),
   );
-  expect(links.toSorted()).toEqual(guide.map((e) => `/cards/${e.slug}`).toSorted());
+  expect(links.toSorted()).toEqual(guide.map((e) => `/orca/${e.slug}`).toSorted());
 
   // Each family has a heading, a sound ribbon, and its plates in ascending order.
   for (const s of data.series) {
@@ -53,7 +53,7 @@ test('cards are labelled "Card", not "Plate"', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.fg-plate__head .fg-label').first()).toHaveText('Card');
   await expect(page.getByText(/plate/i)).toHaveCount(0);
-  await page.goto('/cards/u-link');
+  await page.goto('/orca/u-link');
   await expect(page.getByText(/plate/i)).toHaveCount(0);
 });
 
@@ -63,7 +63,7 @@ test('cards with scans show them; the rest show the empty slot', async ({ page }
 
   await page.goto('/');
   for (const e of withPhoto) {
-    const img = page.locator(`a.fg-plate[href="/cards/${e.slug}"] img.fg-photo`);
+    const img = page.locator(`a.fg-plate[href="/orca/${e.slug}"] img.fg-photo`);
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveAttribute('src', e.photo!);
     await expect(img).toHaveAttribute('alt', (e as { photoAlt: string }).photoAlt);
@@ -71,14 +71,14 @@ test('cards with scans show them; the rest show the empty slot', async ({ page }
   }
   await expect(page.locator('.fg-photo--empty')).toHaveCount(TOTAL - withPhoto.length);
 
-  await page.goto(`/cards/${withPhoto[0].slug}`);
+  await page.goto(`/orca/${withPhoto[0].slug}`);
   const detail = page.locator('.fg-plate--large img.fg-photo');
   await expect(detail).toHaveCount(1);
   await expect.poll(() => detail.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 });
 
 test('nothing refers to the back of a card', async ({ page }) => {
-  for (const path of ['/', '/cards/u-link', '/cards/olympic-college']) {
+  for (const path of ['/', '/orca/u-link', '/orca/olympic-college']) {
     await page.goto(path);
     await expect(page.getByText(/\bback\b/i)).toHaveCount(0);
     await expect(page.locator('.fg-plate--large .fg-photo')).toHaveCount(path === '/' ? 0 : 1);
@@ -95,22 +95,22 @@ test('masthead has the title, subtitle, and edition line', async ({ page }) => {
 });
 
 test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
-  await page.goto('/cards/world-cup-2026');
+  await page.goto('/orca/world-cup-2026');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SEA26 World Cup');
-  await expect(page.getByText('0014 / 0034')).toBeVisible();
+  await expect(page.getByText('014 / 034')).toBeVisible();
   await expect(page.getByText('27,000')).toBeVisible();
   await expect(page.getByRole('link', { name: /info\.myorca\.com/ })).toHaveAttribute(
     'href',
     'https://info.myorca.com/news/sea26-orca-card/',
   );
 
-  await page.goto('/cards/rapidride-g');
+  await page.goto('/orca/rapidride-g');
   await expect(page.locator('.fg-plate__running')).toHaveText('RapidRide Launch Cards');
 
-  await page.goto('/cards/mariners');
+  await page.goto('/orca/mariners');
   await expect(page.locator('.fg-plate__running')).toHaveText('Special Event Cards');
 
-  await page.goto('/cards/olympic-college');
+  await page.goto('/orca/olympic-college');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Olympic College');
   // Cards without a description get a generic one from their series.
   await expect(page.getByRole('region', { name: 'Field notes' })).toContainText('One of the Miscellaneous Cards.');
@@ -119,7 +119,7 @@ test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
   await expect(page.locator('.fg-plate__running')).toHaveText('Miscellaneous Cards');
   await expect(page.getByText('—')).toHaveCount(0);
 
-  await page.goto('/cards/not-a-real-card');
+  await page.goto('/orca/not-a-real-card');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Unknown card');
 });
 
@@ -132,12 +132,14 @@ test('the guide is the home page; old /guide links redirect', async ({ page }) =
   await page.goto('/guide');
   await expect(page).toHaveURL(/:\d+\/$/);
   await page.goto('/guide/u-link');
-  await expect(page).toHaveURL(/\/cards\/u-link$/);
+  await expect(page).toHaveURL(/\/orca\/u-link$/);
+  await page.goto('/cards/u-link');
+  await expect(page).toHaveURL(/\/orca\/u-link$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('U-Link');
 });
 
 test('footer disclaimer is on every page', async ({ page }) => {
-  for (const path of ['/', '/cards/standard-black']) {
+  for (const path of ['/', '/orca/standard-black']) {
     await page.goto(path);
     await expect(page.getByText('Not affiliated with ORCA or any transit agency.')).toBeVisible();
   }
@@ -147,7 +149,7 @@ test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop checks');
 
   test('card page opens like a book: plate left, notes right', async ({ page }) => {
-    await page.goto('/cards/world-cup-2026');
+    await page.goto('/orca/world-cup-2026');
     const left = await page.locator('.open-book__left').boundingBox();
     const right = await page.locator('.open-book__right').boundingBox();
     expect(right!.x).toBeGreaterThan(left!.x + left!.width - 1);
@@ -200,7 +202,7 @@ test.describe('desktop', () => {
 test.describe('phone', () => {
   test.skip(({ isMobile }) => !isMobile, 'layout checks run on the phone profile');
 
-  for (const path of ['/', '/cards/world-cup-2026', '/cards/kitsap-40-years']) {
+  for (const path of ['/', '/orca/world-cup-2026', '/orca/kitsap-40-years']) {
     test(`no sideways scrolling on ${path}`, async ({ page }) => {
       await page.goto(path);
       const { scroll, viewport } = await page.evaluate(() => ({
@@ -212,7 +214,7 @@ test.describe('phone', () => {
   }
 
   test('card page stacks: notes below the plate', async ({ page }) => {
-    await page.goto('/cards/world-cup-2026');
+    await page.goto('/orca/world-cup-2026');
     const left = await page.locator('.open-book__left').boundingBox();
     const right = await page.locator('.open-book__right').boundingBox();
     expect(right!.y).toBeGreaterThanOrEqual(left!.y + left!.height);

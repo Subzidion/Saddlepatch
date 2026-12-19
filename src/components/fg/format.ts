@@ -1,9 +1,9 @@
 import { guide } from '../../guide/data';
 
-// Plate numbers as printed: "012". Guide position: "0012 / 0034".
+// Plate numbers are plain integers in the data; printed with at least three
+// digits: 12 -> "012", 1234 -> "1234". Guide position: "012 / 034".
 export const plateNo = (n: number) => String(n).padStart(3, '0');
-export const guidePosition = (n: number) =>
-  `${String(n).padStart(4, '0')} / ${String(guide.length).padStart(4, '0')}`;
+export const guidePosition = (n: number) => `${plateNo(n)} / ${plateNo(guide.length)}`;
 
 // The masthead's edition line.
 export const EDITION = { volume: 'I', year: 2026 };
