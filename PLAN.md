@@ -10,7 +10,7 @@ Instructions for Claude Code:
 
 - Build one phase at a time. Stop at the end of each phase, show that its "Done when" list passes, and wait for review.
 - AT Proto tooling changes quickly. Check the linked docs before using an API. If the docs disagree with this plan, follow the docs and say what changed.
-- Keep the NSID root in one constant. This plan uses `app.saddlepatch` as a **placeholder** until a domain is registered. Don't write records to real accounts under a domain we don't control.
+- Keep the NSID root in one constant. The root is `app.saddlepatch`, from the registered domain `saddlepatch.app`.
 - Don't add a backend, a database, or any trading features.
 
 ## Decisions
@@ -36,7 +36,7 @@ Instructions for Claude Code:
 - `@atproto/oauth-client-browser` for sign-in
 - `@atproto/api`, or its currently recommended replacement, for reading and writing records
 - Vitest for unit tests and Playwright for end-to-end tests
-- Any static host that supports single-page app routing and a custom domain
+- GitHub Pages at `saddlepatch.app`, deployed by `.github/workflows/pages.yml` on every push to `mainline`. Card pages get their own `index.html` at build time; `404.html` loads the app for any other address (such as collector pages).
 
 ```
 Static host -> site files and Field Guide -> browser
@@ -108,12 +108,12 @@ Done when:
 
 ### Phase 3: Launch
 
-Deploy to a static host on the real domain and add the privacy page.
+Launch on `saddlepatch.app` and add the privacy page.
 
 Done when:
 - [ ] Sign-in works in production with accounts on at least two different PDS hosts
 - [ ] Opening a collector or card URL directly works
-- [ ] No placeholder NSIDs remain
+- [ ] Every NSID uses the `app.saddlepatch` root
 
 ### Field Guide content (owner: Carl)
 
@@ -141,4 +141,5 @@ The Field Guide lives in `src/data/field-guide.json`. Each entry has `slug`, `pl
 
 ## Owner to-do
 
-- [ ] Check the name for trademark conflicts and register a domain (before real accounts use the site)
+- [x] Register a domain: `saddlepatch.app`
+- [ ] Check the name for trademark conflicts (before real accounts use the site)
