@@ -21,7 +21,7 @@ describe('validateFieldGuide', () => {
         ...ok,
         series: 'fam',
         abundance: 3,
-        year: 2023,
+        released: '2023-03-20',
         retired: 2024,
         artist: 'Someone',
         editionSize: 100,
@@ -72,16 +72,17 @@ describe('validateFieldGuide', () => {
   });
 
   it('checks optional field types', () => {
-    expect(errorsFor({ ...ok, year: 1999 })).toHaveLength(1);
-    expect(errorsFor({ ...ok, year: '2023' })).toHaveLength(1);
-    expect(errorsFor({ ...ok, year: 2023.5 })).toHaveLength(1);
+    for (const released of ['1999', 2023, '2023-13', '2023-02-30', '2023-2-1', '23-02-01', '2023-02-01T00:00']) {
+      expect(errorsFor({ ...ok, released }), String(released)).toHaveLength(1);
+    }
+    for (const released of ['2023', '2023-02', '2024-02-29']) expect(errorsFor({ ...ok, released })).toEqual([]);
     expect(errorsFor({ ...ok, editionSize: 0 })).toHaveLength(1);
     expect(errorsFor({ ...ok, artist: '' })).toHaveLength(1);
     expect(errorsFor({ ...ok, latin: 'Orcinus transitus' })).toHaveLength(1);
     expect(errorsFor({ ...ok, description: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 0 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 5 })).toHaveLength(1);
-    expect(errorsFor({ ...ok, year: 2022, retired: 2020 })).toHaveLength(1);
+    expect(errorsFor({ ...ok, released: '2022-10-05', retired: 2020 })).toHaveLength(1);
   });
 
   it('checks photos', () => {
@@ -123,4 +124,11 @@ describe('validateFieldGuide', () => {
       expect(errorsFor({ ...ok, name })).toEqual([expect.stringContaining('safety rule 3')]);
     },
   );
+
+  it('requires plates to follow release dates, with undated cards last', () => {
+    const d = (slug: string, plate: number, released?: string) => ({ ...ok, slug, plate, ...(released && { released }) });
+    expect(errorsFor(d('a', 1, '2024-04-27'), d('b', 2, '2024-04-27'), d('c', 3, '2026'), d('e', 4, '2026-05-28'), d('f', 5))).toEqual([]);
+    expect(errorsFor(d('a', 1, '2025-01-01'), d('b', 2, '2024-12-31'))).toEqual([expect.stringMatching(/plates follow release dates/)]);
+    expect(errorsFor(d('a', 1), d('b', 2, '2024'))).toEqual([expect.stringMatching(/undated cards go last/)]);
+  });
 });

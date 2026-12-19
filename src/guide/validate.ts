@@ -19,8 +19,10 @@ export interface GuideEntry {
   name: string;
   series?: string; // a Series id
   abundance?: 1 | 2 | 3 | 4; // 1 = common … 4 = accidental
-  year?: number; // issued
-  retired?: number;
+  // First public release: "2024-04-27", or "2024-05" / "2026" when only the
+  // month or year is known. Plates are numbered in this order.
+  released?: string;
+  retired?: number; // year
   artist?: string;
   editionSize?: number;
   description?: string;
@@ -58,7 +60,7 @@ const DESIGN_KEYS = new Set([
   'name',
   'series',
   'abundance',
-  'year',
+  'released',
   'retired',
   'artist',
   'editionSize',
@@ -79,6 +81,29 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
 
 const nonEmptyString = (v: unknown): v is string =>
   typeof v === 'string' && v.trim().length > 0;
+
+// A real calendar date at day, month or year precision.
+const RELEASED_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
+function isReleased(v: unknown, maxYear: number): v is string {
+  if (typeof v !== 'string') return false;
+  const m = RELEASED_RE.exec(v);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), m[2] && Number(m[2]), m[3] && Number(m[3])];
+  if (y < FIRST_YEAR || y > maxYear) return false;
+  if (mo !== undefined && mo !== '' && (mo < 1 || mo > 12)) return false;
+  if (d) {
+    const date = new Date(Date.UTC(y, (mo as number) - 1, d));
+    if (date.getUTCMonth() !== (mo as number) - 1) return false;
+  }
+  return true;
+}
+
+// Compares two release dates at the precision they share, so "2026" ties
+// with "2026-05-28" and "2024-05" ties with "2024-05-10".
+export function compareReleased(a: string, b: string): number {
+  const n = Math.min(a.length, b.length);
+  return a.slice(0, n).localeCompare(b.slice(0, n));
+}
 
 const isYear = (v: unknown, max: number) =>
   Number.isInteger(v) && (v as number) >= FIRST_YEAR && (v as number) <= max;
@@ -181,14 +206,14 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
     if (e.abundance !== undefined && ![1, 2, 3, 4].includes(e.abundance as number)) {
       at('abundance must be 1 (common), 2, 3, or 4 (accidental).');
     }
-    if (e.year !== undefined && !isYear(e.year, maxYear)) {
-      at(`year must be a whole number from ${FIRST_YEAR} to ${maxYear}.`);
+    if (e.released !== undefined && !isReleased(e.released, maxYear)) {
+      at(`released must be a real date written YYYY-MM-DD, YYYY-MM or YYYY, from ${FIRST_YEAR} to ${maxYear}.`);
     }
     if (e.retired !== undefined) {
       if (!isYear(e.retired, maxYear)) {
         at(`retired must be a whole number from ${FIRST_YEAR} to ${maxYear}.`);
-      } else if (isYear(e.year, maxYear) && (e.retired as number) < (e.year as number)) {
-        at('retired must not be before year.');
+      } else if (isReleased(e.released, maxYear) && (e.retired as number) < Number(e.released.slice(0, 4))) {
+        at('retired must not be before the release year.');
       }
     }
     for (const key of ['artist', 'description'] as const) {
@@ -221,5 +246,24 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
     }
   });
 
+  // Plates are numbered by release date: each dated card's release must not
+  // be before the one on the plate below it, and undated cards come last.
+  if (errors.length === 0) {
+    const byPlate = (designs as GuideEntry[]).toSorted((a, b) => a.plate - b.plate);
+    let prev: GuideEntry | undefined;
+    let undated: GuideEntry | undefined;
+    for (const e of byPlate) {
+      if (e.released === undefined) {
+        undated ??= e;
+        continue;
+      }
+      if (undated) {
+        errors.push(`${e.slug} (plate ${e.plate}) has a release date but comes after undated ${undated.slug} (plate ${undated.plate}); undated cards go last.`);
+      } else if (prev?.released && compareReleased(e.released, prev.released) < 0) {
+        errors.push(`${e.slug} (plate ${e.plate}, released ${e.released}) is numbered after ${prev.slug} (plate ${prev.plate}, released ${prev.released}); plates follow release dates.`);
+      }
+      prev = e;
+    }
+  }
   return errors;
 }

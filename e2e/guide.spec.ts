@@ -41,10 +41,9 @@ test('the index shows every design once, grouped into families', async ({ page }
 test('plates show only the data they have', async ({ page }) => {
   await page.goto('/');
   const original = page.locator('.fg-plate', { hasText: 'Original ORCA card' });
-  await expect(original.locator('.fg-plate__foot')).toContainText('2009–');
-  const bare = page.locator('.fg-plate', { hasText: 'Federal Way' });
-  await expect(bare.locator('.fg-plate__foot')).toHaveCount(0);
-  await expect(bare.getByText('Photo to come')).toBeVisible();
+  await expect(original.locator('.fg-plate__foot')).toContainText('2009');
+  const unphotographed = page.locator('.fg-plate', { hasText: 'Federal Way' });
+  await expect(unphotographed.getByText('Photo to come')).toBeVisible();
 });
 
 test('cards are labelled "Card", not "Plate"', async ({ page }) => {
@@ -95,7 +94,7 @@ test('masthead has the title, subtitle, and edition line', async ({ page }) => {
 test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
   await page.goto('/orca/world-cup-2026');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SEA26 World Cup');
-  await expect(page.getByText('028 / 034')).toBeVisible();
+  await expect(page.getByText('030 / 034')).toBeVisible();
   await expect(page.getByText('27,000')).toBeVisible();
   await expect(page.getByRole('link', { name: /info\.myorca\.com/ })).toHaveAttribute(
     'href',
@@ -113,7 +112,8 @@ test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
   // Cards without a description get a generic one from their series.
   await expect(page.getByRole('region', { name: 'Card details' })).toContainText('One of the Miscellaneous Cards.');
   // Empty data fields are hidden, not shown as "—".
-  await expect(page.locator('.fg-plate__data .fg-label')).toHaveText(['Series']);
+  await expect(page.locator('.fg-plate__data .fg-label')).toHaveText(['Series', 'Released']);
+  await expect(page.locator('.fg-plate__data')).toContainText('Sep 23, 2019');
   await expect(page.locator('.fg-plate__running')).toHaveText('Miscellaneous Cards');
   await expect(page.getByText('—')).toHaveCount(0);
 

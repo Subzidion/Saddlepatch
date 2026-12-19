@@ -125,7 +125,7 @@ Done when:
 Filled in by hand, alongside the other phases. See "Field Guide data" below for the fields.
 
 - Scan the face of each card (straight, cropped to the card edge, no card numbers) and add it to `public/` with `photo` and `photoAlt`.
-- Fill in what's known for each card: `year`, `retired`, `artist`, `editionSize`, `abundance`, `description`, `sourceUrl`.
+- Fill in what's known for each card: `released`, `retired`, `artist`, `editionSize`, `abundance`, `description`, `sourceUrl`.
 - Rewrite the one-line series descriptions in your own voice.
 
 Done when:
@@ -142,7 +142,7 @@ Done when:
 
 ## Field Guide data
 
-The card data lives in `src/data/orca.json`. Each entry has `slug`, `plate` and `name`, and optional `series`, `abundance` (1–4), `year`, `retired`, `artist`, `editionSize`, `description`, `sourceUrl`, `photo` and `photoAlt`. Series (families) are defined in the same file. Slugs are permanent once launched. Plate numbers can change, since no record stores them; every other field can be filled in or corrected later. Leave unknown fields empty. The build checks every entry, including that each `photo` exists in `public/`.
+The card data lives in `src/data/orca.json`. Each entry has `slug`, `plate` and `name`, and optional `series`, `abundance` (1–4), `released` (YYYY, YYYY-MM or YYYY-MM-DD: the public launch date; line-expansion cards use the line opening date), `retired`, `artist`, `editionSize`, `description`, `sourceUrl`, `photo` and `photoAlt`. Series (families) are defined in the same file. Slugs are permanent once launched. Plates follow release dates (the build rejects a card released before the one plated ahead of it; undated cards go last) and can change, since no record stores them; every other field can be filled in or corrected later. Leave unknown fields empty. The build checks every entry, including that each `photo` exists in `public/`.
 
 ## Owner to-do
 
