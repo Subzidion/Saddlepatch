@@ -25,17 +25,20 @@ function clientMetadata() {
   return productionMetadata as ConstructorParameters<typeof BrowserOAuthClient>[0]['clientMetadata'];
 }
 
-// Called when a session can't be refreshed or was revoked.
-const endedListeners = new Set<() => void>();
-export function onSessionEnded(fn: () => void) {
+// Called with the account's DID when a stored session is deleted: it couldn't
+// be refreshed, was revoked, was signed out (here or in another tab), or was
+// replaced by a new sign-in to the same account.
+type EndedListener = (did: string, cause: unknown) => void;
+const endedListeners = new Set<EndedListener>();
+export function onSessionEnded(fn: EndedListener) {
   endedListeners.add(fn);
-  return () => endedListeners.delete(fn);
+  return () => void endedListeners.delete(fn);
 }
 
 export const oauthClient = new BrowserOAuthClient({
   clientMetadata: clientMetadata(),
   handleResolver: HANDLE_RESOLVER,
-  onSessionDeleted: () => endedListeners.forEach((fn) => fn()),
+  onSessionDeleted: (sub, cause) => endedListeners.forEach((fn) => fn(sub, cause)),
 });
 
 // init() must run exactly once per page load (it also finishes a sign-in

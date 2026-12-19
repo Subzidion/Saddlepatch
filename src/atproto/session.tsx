@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Client } from '@atproto/lex';
 import type { OAuthSession } from '@atproto/oauth-client-browser';
@@ -47,6 +47,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<OAuthSession>();
   const [me, setMe] = useState<Me>();
   const [ended, setEnded] = useState(false);
+  // The DID of the session in use. Only its deletion counts as the sign-in
+  // ending: signing in again deletes the account's previous session first,
+  // and that must not flag the new one as expired.
+  const activeDid = useRef<string>(undefined);
+  const markEnded = useCallback((why: string, detail: unknown) => {
+    console.warn(`Sign-in ended (${why}):`, detail);
+    setEnded(true);
+  }, []);
 
   const load = useCallback(async (s: OAuthSession) => {
     // A reload keeps the current lists on screen until the new ones arrive,
@@ -66,35 +74,47 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         loadError: collection.status === 'rejected' ? 'Your lists could not be loaded.' : undefined,
       };
     });
-    if (collection.status === 'rejected' && isSessionEnded(collection.reason)) setEnded(true);
-  }, []);
+    if (collection.status === 'rejected' && isSessionEnded(collection.reason)) markEnded('loading lists failed', collection.reason);
+  }, [markEnded]);
 
+  // init() resolves once per page load. Apply its result once: this effect
+  // must not re-run on navigation, or it would bring back a session the user
+  // has since signed out of.
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
+  const loadRef = useRef(load);
+  loadRef.current = load;
+  const applied = useRef(false);
   useEffect(() => {
-    let cancelled = false;
     initOAuth()
       .then((result) => {
-        if (cancelled) return;
+        if (applied.current) return;
+        applied.current = true;
         if (!result) {
           setStatus('signedOut');
           return;
         }
+        activeDid.current = result.session.did;
         setSession(result.session);
         setStatus('signedIn');
-        setEnded(false);
-        void load(result.session);
+        void loadRef.current(result.session);
         // Back from the sign-in page: return to where the user started.
-        if (result.state) navigate(result.state, { replace: true });
+        if (result.state) navigateRef.current(result.state, { replace: true });
       })
-      .catch(() => !cancelled && setStatus('signedOut'));
+      .catch(() => {
+        if (applied.current) return;
+        applied.current = true;
+        setStatus('signedOut');
+      });
+  }, []);
 
-    const off = onSessionEnded(() => setEnded(true));
-    return () => {
-      cancelled = true;
-      off();
-    };
-  }, [load, navigate]);
+  useEffect(
+    () => onSessionEnded((did, cause) => did === activeDid.current && markEnded('session deleted', cause)),
+    [markEnded],
+  );
 
   const signOut = useCallback(async () => {
+    activeDid.current = undefined;
     try {
       await session?.signOut();
     } catch {
@@ -118,14 +138,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         await action(me.client);
       } catch (e) {
         if (isSessionEnded(e)) {
-          setEnded(true);
+          markEnded('save failed', e);
           throw new SessionEndedError();
         }
         throw e;
       }
       await reload();
     },
-    [me, reload],
+    [me, reload, markEnded],
   );
 
   return (
