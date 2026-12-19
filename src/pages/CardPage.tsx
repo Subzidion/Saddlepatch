@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useNavigationType, useParams } from 'react-router';
 import { useSession } from '../atproto/session';
 import { statusesFor } from '../atproto/ui';
 import { DetailPlate } from '../components/fg/DetailPlate';
@@ -7,6 +7,7 @@ import { FieldNotes } from '../components/fg/FieldNotes';
 import { RecordPanel } from '../components/RecordPanel';
 import { usePageTitle } from '../components/usePageTitle';
 import { findEntry, findSeries } from '../guide/data';
+import { backToFrom } from './backTo';
 
 export function CardPage() {
   const { slug = '' } = useParams();
@@ -61,9 +62,7 @@ export function CardPage() {
   return (
     <>
       <p className="card-nav">
-        <Link className="fg-btn fg-btn--text" to="/">
-          View all cards
-        </Link>
+        <BackLink />
       </p>
       <div className="open-book">
         <div className="open-book__left">
@@ -75,5 +74,35 @@ export function CardPage() {
         </div>
       </div>
     </>
+  );
+}
+
+// Back to the collector page this card was opened from, or to all cards.
+// Straight from that page, it steps back in history, so the list comes back
+// at the same tab and scroll position.
+function BackLink() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const pushedHere = useNavigationType() === 'PUSH';
+  const back = backToFrom(location.state);
+  if (!back) {
+    return (
+      <Link className="fg-btn fg-btn--text" to="/">
+        View all cards
+      </Link>
+    );
+  }
+  return (
+    <Link
+      className="fg-btn fg-btn--text"
+      to={back.path}
+      onClick={(e) => {
+        if (!pushedHere || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        navigate(-1);
+      }}
+    >
+      {back.label}
+    </Link>
   );
 }

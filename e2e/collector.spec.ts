@@ -96,6 +96,20 @@ test('going Back to a collector page shows the list at once', async ({ page }) =
   await expect(page.getByRole('tab', { name: /Inventory/ })).toHaveText('Inventory · 11');
 });
 
+test('a card opened from a collector page links back to it', async ({ page }) => {
+  await stubAccount(page);
+  await page.goto('/u/collector.example.test?tab=wishlist');
+  await page.locator('.life-list__row a').first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Storm');
+  await page.getByRole('link', { name: 'Back to @collector.example.test' }).click();
+  await expect(page).toHaveURL(/\/u\/collector\.example\.test\?tab=wishlist$/);
+  await expect(page.getByRole('tab', { name: /Wishlist/ })).toHaveAttribute('aria-selected', 'true');
+
+  // Opened directly, the card page links to all cards instead.
+  await page.goto('/orca/storm');
+  await expect(page.getByRole('link', { name: 'View all cards' })).toBeVisible();
+});
+
 test('an unknown handle shows a calm error', async ({ page }) => {
   await page.route('https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle*', (r) =>
     r.fulfill({ status: 400, json: { error: 'InvalidRequest', message: 'Unable to resolve handle' } }),

@@ -11,6 +11,7 @@ import { plateNo } from '../components/fg/format';
 import { RemoveButton } from '../components/RemoveButton';
 import { usePageTitle } from '../components/usePageTitle';
 import { cardPath, findEntry, guide } from '../guide/data';
+import { useBackToHere } from './backTo';
 
 type Loaded = { identity: Identity; collection: Collection };
 
@@ -146,6 +147,7 @@ function LifeList<T>({ entries, empty, render }: { entries: T[]; empty: string; 
 
 // Plate number and name, or "Unknown card" for a slug the guide doesn't have.
 function CardName({ slug }: { slug: string }) {
+  const back = useBackToHere();
   const entry = findEntry(slug);
   if (!entry) {
     return (
@@ -161,7 +163,7 @@ function CardName({ slug }: { slug: string }) {
     <>
       <span className="serial life-list__plate">{plateNo(entry.plate)}</span>
       <span className="life-list__name">
-        <Link className="plate-title" to={cardPath(slug)}>
+        <Link className="plate-title" to={cardPath(slug)} state={back}>
           {entry.name}
         </Link>
       </span>
@@ -188,6 +190,7 @@ function useRowAction() {
 }
 
 function OwnedRow({ entry, isOwner }: { entry: Owned; isOwner: boolean }) {
+  const back = useBackToHere();
   const { busy, error, run } = useRowAction();
   const name = findEntry(entry.slug)?.name ?? 'this unknown card';
   return (
@@ -200,7 +203,7 @@ function OwnedRow({ entry, isOwner }: { entry: Owned; isOwner: boolean }) {
       {isOwner && (
         <div className="life-list__actions">
           {findEntry(entry.slug) && (
-            <Link className="fg-btn fg-btn--text" to={cardPath(entry.slug)}>
+            <Link className="fg-btn fg-btn--text" to={cardPath(entry.slug)} state={back}>
               Edit
             </Link>
           )}
@@ -217,6 +220,7 @@ function OwnedRow({ entry, isOwner }: { entry: Owned; isOwner: boolean }) {
 }
 
 function WantedRow({ entry, isOwner }: { entry: Wanted; isOwner: boolean }) {
+  const back = useBackToHere();
   const { busy, error, run } = useRowAction();
   const known = findEntry(entry.slug);
   return (
@@ -228,7 +232,7 @@ function WantedRow({ entry, isOwner }: { entry: Wanted; isOwner: boolean }) {
         <div className="life-list__actions">
           {known && (
             // Opens the card's Got it form; nothing is saved until Save.
-            <Link className="fg-btn fg-btn--quiet" to={`${cardPath(entry.slug)}?gotit`}>
+            <Link className="fg-btn fg-btn--quiet" to={`${cardPath(entry.slug)}?gotit`} state={back}>
               Got it
             </Link>
           )}
