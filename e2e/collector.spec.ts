@@ -81,6 +81,21 @@ test('a signed-out visitor can open a collector page by handle', async ({ page }
   await expect(page.getByRole('button', { name: 'Got it' })).toHaveCount(0);
 });
 
+test('going Back to a collector page shows the list at once', async ({ page }) => {
+  await stubAccount(page);
+  await page.goto('/u/collector.example.test');
+  await expect(page.locator('.life-list__row')).toHaveCount(2);
+
+  await page.locator('.life-list__row a').first().click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('U-Link');
+
+  // The PDS stops answering: the list still comes back from this page load.
+  await page.route(`${PDS}/**`, () => {});
+  await page.goBack();
+  await expect(page.locator('.life-list__row')).toHaveCount(2);
+  await expect(page.getByRole('tab', { name: /Inventory/ })).toHaveText('Inventory · 11');
+});
+
 test('an unknown handle shows a calm error', async ({ page }) => {
   await page.route('https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle*', (r) =>
     r.fulfill({ status: 400, json: { error: 'InvalidRequest', message: 'Unable to resolve handle' } }),

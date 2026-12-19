@@ -14,19 +14,27 @@ import { cardPath, findEntry, guide } from '../guide/data';
 
 type Loaded = { identity: Identity; collection: Collection };
 
-// Anyone's lists, read straight from their PDS. No sign-in needed.
+// Anyone's lists, read straight from their PDS. No sign-in needed. The last
+// result per handle is kept for this page load, so coming back (e.g. with the
+// browser's Back button) shows it at once while a fresh copy loads.
+const cache = new Map<string, Loaded>();
+
 function usePublicCollection(handle: string) {
-  const [state, setState] = useState<{ loaded?: Loaded; error?: string }>({});
+  const [state, setState] = useState<{ loaded?: Loaded; error?: string }>(() => ({ loaded: cache.get(handle) }));
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const ctrl = new AbortController();
-    setState({});
+    setState({ loaded: cache.get(handle) });
     (async () => {
       const identity = await resolveIdentity(handle, ctrl.signal);
       const collection = await loadCollection(new Client(identity.pds), identity.did);
-      if (!ctrl.signal.aborted) setState({ loaded: { identity, collection } });
+      if (ctrl.signal.aborted) return;
+      cache.set(handle, { identity, collection });
+      setState({ loaded: { identity, collection } });
     })().catch((e) => {
       if (ctrl.signal.aborted) return;
+      // Keep showing the cached copy if there is one.
+      if (cache.has(handle)) return;
       setState({ error: e instanceof IdentityError ? e.message : 'This collection could not be loaded.' });
     });
     return () => ctrl.abort();
