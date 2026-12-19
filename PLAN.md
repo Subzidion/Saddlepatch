@@ -34,7 +34,7 @@ Instructions for Claude Code:
 
 - TypeScript, React, and Vite, built to static files
 - `@atproto/oauth-client-browser` for sign-in
-- `@atproto/api`, or its currently recommended replacement, for reading and writing records
+- `@atproto/lex` for reading and writing records (the recommended replacement for `@atproto/api`). `npm run lexicons` (`lex build`) generates typed validators in `src/lexicons/` from the Lexicon JSON in `lexicons/`; the output is not committed, and dev, build and test regenerate it
 - Vitest for unit tests and Playwright for end-to-end tests
 - GitHub Pages at `saddlepatch.app`, deployed by `.github/workflows/pages.yml` on every push to `mainline`. Card pages get their own `index.html` at build time; `404.html` loads the app for any other address (such as collector pages).
 
@@ -62,7 +62,9 @@ Behavior:
 
 ## Records
 
-Both records use the Field Guide slug as their record key, so each user has at most one of each per design.
+Both records use the Field Guide slug as their record key, so each user has one inventory record per design (its `quantity` counts the copies) and at most one wishlist record per design. The Lexicon definitions are in `lexicons/app/saddlepatch/`.
+
+After publication, Lexicon changes may only add optional fields (style guide). Never add a required field, make a required field optional, or change a limit; a breaking change needs a new NSID such as `inventoryItemV2`. Descriptions can be reworded.
 
 | Collection | Fields |
 |---|---|
@@ -70,15 +72,17 @@ Both records use the Field Guide slug as their record key, so each user has at m
 | `app.saddlepatch.wishlistItem` | `design` (slug), `note?`, `createdAt` |
 
 - Notes are limited to 300 graphemes.
-- Slugs use lowercase letters, digits, and hyphens. Never rename or reuse one after launch, because users' records depend on it.
+- Slugs use lowercase letters, digits, and hyphens, at most 24 characters. Never rename or reuse one after launch, because users' records depend on it.
+- Slug rule: the shortest name a local would recognise for what the card commemorates (`u-link`, `rapidride-g`, `ct-50-years`). Leave out "orca" and "card" (the build rejects them). Add a sponsor or variant only when two designs share a subject (`2-line`, `2-line-amazon`). The two default designs are `standard-blue` (2009) and `standard-black` (2022).
 - Validate every record on read, since other apps can write to these collections. Skip invalid records without breaking the page.
 - Show an entry with an unknown slug as "Unknown card", and let its owner remove it.
 
 ## Reading and signing in
 
+- Browsers can't look up DNS, so handles are resolved by `public.api.bsky.app` (`com.atproto.identity.resolveHandle`). This sends the handle and the visitor's IP address to Bluesky; the privacy page must say so.
 - To show a collector's page, resolve the handle to a DID, find that account's PDS from its DID document, and call `com.atproto.repo.listRecords` for both collections. Follow pagination. No sign-in is needed.
 - Request only `atproto` plus a `repo` scope for the two collections. Never request `transition:generic`.
-- Serve the OAuth client metadata as a static JSON file on the site's domain. Use the documented localhost client for development.
+- Serve the OAuth client metadata as a static JSON file on the site's domain (`public/client-metadata.json`). Use the documented localhost client for development; the dev server runs on `http://127.0.0.1:5173`, since that client only redirects to loopback IPs.
 - Handle an expired session by asking the user to sign in again without losing what they typed.
 
 Docs: [OAuth](https://atproto.com/guides/oauth), [permissions](https://atproto.com/specs/permission).
@@ -125,7 +129,7 @@ Filled in by hand, alongside the other phases. See "Field Guide data" below for 
 
 Done when:
 - [ ] Every card has a scan
-- [ ] Slugs and plate numbers are final (before Phase 3, since they can't change after launch)
+- [x] Slugs are final (aligned 2026-12-19; they can't change after launch)
 
 ### Later
 
@@ -137,7 +141,7 @@ Done when:
 
 ## Field Guide data
 
-The Field Guide lives in `src/data/field-guide.json`. Each entry has `slug`, `plate` and `name`, and optional `series`, `latin`, `abundance` (1–4), `year`, `retired`, `artist`, `editionSize`, `description`, `sourceUrl`, `photo` and `photoAlt`. Series (families) are defined in the same file. Slugs and plate numbers are permanent once launched; every other field can be filled in or corrected later. Leave unknown fields empty. The build checks every entry, including that each `photo` exists in `public/`.
+The Field Guide lives in `src/data/field-guide.json`. Each entry has `slug`, `plate` and `name`, and optional `series`, `latin`, `abundance` (1–4), `year`, `retired`, `artist`, `editionSize`, `description`, `sourceUrl`, `photo` and `photoAlt`. Series (families) are defined in the same file. Slugs are permanent once launched. Plate numbers can change, since no record stores them; every other field can be filled in or corrected later. Leave unknown fields empty. The build checks every entry, including that each `photo` exists in `public/`.
 
 ## Owner to-do
 

@@ -4,11 +4,12 @@ import type { GuideEntry } from '../../guide/validate';
 import { CardPhoto } from './CardPhoto';
 import { plateNo } from './format';
 import { Punch } from './Punch';
-import { Stamp, type Status } from './Stamp';
+import type { Status } from './Stamp';
+import { Stamps } from './Stamps';
 
 // design/components/SpecimenPlate. The specimen line, abundance, years and
 // stamp each appear only when there's data for them: never invent facts.
-export function SpecimenPlate({ entry, status }: { entry: GuideEntry; status?: Status }) {
+export function SpecimenPlate({ entry, statuses = [] }: { entry: GuideEntry; statuses?: Status[] }) {
   const years = yearsInCirculation(entry);
   return (
     <Link className="fg-plate" to={`/cards/${entry.slug}`}>
@@ -18,7 +19,7 @@ export function SpecimenPlate({ entry, status }: { entry: GuideEntry; status?: S
       </div>
       <div className="fg-plate__mat">
         <CardPhoto entry={entry} />
-        {status && <Stamp status={status} />}
+        <Stamps statuses={statuses} />
       </div>
       <h3 className="fg-plate__title">{entry.name}</h3>
       {entry.latin && <p className="fg-latin fg-plate__latin">{entry.latin}</p>}

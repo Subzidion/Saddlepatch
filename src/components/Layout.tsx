@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { guide } from '../guide/data';
+import { AccountBar, SessionEndedNotice } from './AccountBar';
 import { EDITION } from './fg/format';
 
 export function Layout() {
@@ -40,9 +41,11 @@ export function Layout() {
             <p className="data-small">
               VOL. {EDITION.volume} · {EDITION.year} · {guide.length} CARDS
             </p>
+            <AccountBar />
           </div>
         </div>
       </header>
+      <SessionEndedNotice />
       <main id="main" ref={mainRef} tabIndex={-1} className="wrap site-main">
         <Outlet />
       </main>

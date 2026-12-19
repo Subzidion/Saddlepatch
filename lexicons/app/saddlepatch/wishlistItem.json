@@ -1,0 +1,32 @@
+{
+  "lexicon": 1,
+  "id": "app.saddlepatch.wishlistItem",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "An ORCA card design this account wants. The record key is the design's Field Guide slug, so a design is wishlisted at most once.",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": ["design", "createdAt"],
+        "properties": {
+          "design": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Field Guide slug (lowercase letters, digits and hyphens). Must equal the record key."
+          },
+          "note": {
+            "type": "string",
+            "maxGraphemes": 300,
+            "maxLength": 3000,
+            "description": "Public free-text note. Must never contain a card's serial number or security code."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import guide from '../data/field-guide.json';
 import { validateFieldGuide } from './validate';
 
-const ok = { slug: 'test-card', plate: 1, name: 'Test card' };
+const ok = { slug: 'test-design', plate: 1, name: 'Test card' };
 const fam = { id: 'fam', name: 'Family' };
 const errorsFor = (...designs: unknown[]) => validateFieldGuide({ series: [fam], designs });
 
@@ -39,7 +39,7 @@ describe('validateFieldGuide', () => {
 
   it('rejects duplicate slugs', () => {
     const errors = errorsFor(ok, { ...ok, plate: 2, name: 'Other' });
-    expect(errors).toEqual([expect.stringMatching(/Entry 1 \(test-card\): duplicate slug/)]);
+    expect(errors).toEqual([expect.stringMatching(/Entry 1 \(test-design\): duplicate slug/)]);
   });
 
   it('rejects duplicate and invalid plate numbers', () => {
@@ -51,7 +51,7 @@ describe('validateFieldGuide', () => {
     }
   });
 
-  it.each(['Test-Card', 'test_card', 'test--card', '-test', 'test-', '', 'a'.repeat(65)])(
+  it.each(['Test-Design', 'test_design', 'test--design', '-test', 'test-', '', 'a'.repeat(25), 'orca-test', 'test-card'])(
     'rejects bad slug %j',
     (slug) => {
       expect(errorsFor({ ...ok, slug })).toHaveLength(1);

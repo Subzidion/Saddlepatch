@@ -4,7 +4,7 @@ import { plateNo } from './format';
 // design/components/Stamp: a round sighting stamp, upright, one per plate.
 // Statuses come from the signed-in collector's records (PLAN.md Phase 2).
 export type Status =
-  | { kind: 'sighted'; date: Date }
+  | { kind: 'sighted'; date: Date; count?: number }
   | { kind: 'wanted'; plate: number }
   | { kind: 'trade'; count: number };
 
@@ -30,6 +30,7 @@ export function Stamp({ status, press = false }: { status: Status; press?: boole
   if (status.kind === 'sighted') {
     const d = status.date;
     label = `Collected ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    if (status.count && status.count > 1) label += `, ${status.count} copies`;
     mid = (
       <>
         <text className="mid" x="50" y="49" fontSize="13">

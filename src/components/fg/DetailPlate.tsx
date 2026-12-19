@@ -4,12 +4,21 @@ import type { GuideEntry } from '../../guide/validate';
 import { CardPhoto } from './CardPhoto';
 import { guidePosition, plateNo } from './format';
 import { Punch } from './Punch';
-import { Stamp, type Status } from './Stamp';
+import type { Status } from './Stamp';
+import { Stamps } from './Stamps';
 
 // design/components/DetailPlate. Data-row columns keep their fixed order
 // (Series, Fare, Issued, Retired, Abundance); empty ones are left out.
 // There's no fare field: the guide only lists standard-fare cards.
-export function DetailPlate({ entry, status }: { entry: GuideEntry; status?: Status }) {
+export function DetailPlate({
+  entry,
+  statuses = [],
+  press,
+}: {
+  entry: GuideEntry;
+  statuses?: Status[];
+  press?: boolean;
+}) {
   const family = findSeries(entry.series);
   const data: [string, ReactNode][] = [];
   if (family) data.push(['Series', <span className="fg-value">{family.name}</span>]);
@@ -28,7 +37,7 @@ export function DetailPlate({ entry, status }: { entry: GuideEntry; status?: Sta
       </div>
       <div className="fg-plate__pair">
         <CardPhoto entry={entry} eager />
-        {status && <Stamp status={status} />}
+        <Stamps statuses={statuses} press={press} />
       </div>
       <h1 className="fg-plate__title" id="plate-title" tabIndex={-1}>
         {entry.name}

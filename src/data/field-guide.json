@@ -47,7 +47,7 @@
   ],
   "designs": [
     {
-      "slug": "original-orca-card",
+      "slug": "standard-blue",
       "plate": 1,
       "series": "standard",
       "name": "Original ORCA card",
@@ -56,7 +56,7 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card"
     },
     {
-      "slug": "current-orca-card",
+      "slug": "standard-black",
       "plate": 2,
       "series": "standard",
       "name": "Current ORCA card",
@@ -81,7 +81,7 @@
       "name": "2 Line"
     },
     {
-      "slug": "amazon-2-line",
+      "slug": "2-line-amazon",
       "plate": 5,
       "series": "link-extension",
       "name": "2 Line (Amazon branded)"
@@ -93,19 +93,19 @@
       "name": "Federal Way"
     },
     {
-      "slug": "lynnwood-amazon",
+      "slug": "lynnwood",
       "plate": 7,
       "series": "link-extension",
       "name": "Lynnwood (Amazon branded)"
     },
     {
-      "slug": "dtre-microsoft",
+      "slug": "redmond-microsoft",
       "plate": 8,
       "series": "link-extension",
       "name": "Downtown Redmond (Microsoft branded)"
     },
     {
-      "slug": "dtre-rtc",
+      "slug": "redmond-rtc",
       "plate": 9,
       "series": "link-extension",
       "name": "Downtown Redmond (Redmond Town Center branded)"
@@ -143,7 +143,7 @@
       "photoAlt": "The Mariners card: a white home jersey with “MARINERS” in navy and teal across the buttons and a compass-rose logo, above a navy band reading “Take me out to the ballgame!”."
     },
     {
-      "slug": "sea26-world-cup",
+      "slug": "world-cup-2026",
       "plate": 14,
       "series": "special-events",
       "name": "SEA26 World Cup",
@@ -152,7 +152,7 @@
       "editionSize": 27000,
       "description": "A blue raven, a green whale-tail pattern inspired by the SEA26 brand, and multicolored soccer balls, woven into the artist's formline design.",
       "sourceUrl": "https://info.myorca.com/news/sea26-orca-card/",
-      "photo": "/sea26-world-cup.webp",
+      "photo": "/world-cup-2026.webp",
       "photoAlt": "The SEA26 World Cup card: a blue formline raven over green concentric whale-tail lines, scattered with multicolored soccer balls, “orca SEA26” in a white box at lower right."
     },
     {
@@ -172,37 +172,37 @@
       "photoAlt": "The Sounder 20 Years card: a grid of bright blocks with a clock tower, mountain, bridge, stadium, Ferris wheel and racehorse around “SOUNDER 20 years!”, a Sounder train along the bottom."
     },
     {
-      "slug": "kitsap-transit-40-years",
+      "slug": "kitsap-40-years",
       "plate": 17,
       "series": "anniversary",
       "name": "Kitsap Transit 40 Years"
     },
     {
-      "slug": "ct50",
+      "slug": "ct-50-years",
       "plate": 18,
       "series": "anniversary",
       "name": "Community Transit 50th Anniversary",
-      "photo": "/ct50.webp",
+      "photo": "/ct-50-years.webp",
       "photoAlt": "The Community Transit 50th Anniversary card: a blue-toned waterfront town with mountains behind, a train along the shore, a blue bus at a crosswalk, the white “50 ct” logo at upper right."
     },
     {
-      "slug": "ct50-aquasox",
+      "slug": "ct-50-years-aquasox",
       "plate": 19,
       "series": "anniversary",
       "name": "Community Transit 50th Anniversary – AquaSox",
-      "photo": "/ct50-aquasox.webp",
+      "photo": "/ct-50-years-aquasox.webp",
       "photoAlt": "The Community Transit 50th Anniversary – AquaSox card: a ballpark at dusk under mountains and light towers, crowds and balloons outside, a “PLAY BALL!” sign and a blue bus at lower right, the white “50 ct” logo at upper left."
     },
     {
-      "slug": "sound-move",
+      "slug": "sound-move-30-years",
       "plate": 20,
       "series": "anniversary",
       "name": "Sound Move 30th Anniversary",
-      "photo": "/sound-move.webp",
+      "photo": "/sound-move-30-years.webp",
       "photoAlt": "The Sound Move 30th Anniversary card: pale green face, a large “30” filled with a regional transit map and archive photos of a train, a bus and a station, “Sound Move 1996–2026” at upper right."
     },
     {
-      "slug": "rapidride-g-line",
+      "slug": "rapidride-g",
       "plate": 21,
       "series": "rapidride",
       "name": "RapidRide G Line",
@@ -210,11 +210,11 @@
       "artist": "Yasiman Ahsani",
       "description": "Made for the G Line, which connects Madison Valley, First Hill, and downtown Seattle. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
       "sourceUrl": "https://www.4culture.org/public_art/limited-edition-orca-cards/",
-      "photo": "/rapidride-g-line.webp",
+      "photo": "/rapidride-g.webp",
       "photoAlt": "The RapidRide G Line card: six panels inside a patterned green-and-red border, with smiling cherries, a sun, the ORCA logo, a grinning face, red hills and a pomegranate, in bold red, yellow, pink and blue."
     },
     {
-      "slug": "rapidride-h-line",
+      "slug": "rapidride-h",
       "plate": 22,
       "series": "rapidride",
       "name": "RapidRide H Line",
@@ -222,11 +222,11 @@
       "artist": "Jovita Mercado",
       "description": "Made for the H Line, which connects Delridge, White Center, and Burien. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
       "sourceUrl": "https://www.4culture.org/public_art/limited-edition-orca-cards/",
-      "photo": "/rapidride-h-line.webp",
+      "photo": "/rapidride-h.webp",
       "photoAlt": "The RapidRide H Line card: a bright street of pink, green and yellow shopfronts under a blue sky, “GENTE SÍ!” painted on a brick wall at left, a bus ahead, a scooter rider, a roller skater and a pride flag, the ORCA logo on a yellow sun."
     },
     {
-      "slug": "rapidride-i-line",
+      "slug": "rapidride-i",
       "plate": 23,
       "series": "rapidride",
       "name": "RapidRide I Line",
@@ -234,7 +234,7 @@
       "artist": "Rey Daoed",
       "description": "Drawn from sketches and pictures of passengers made on the bus, in RapidRide's colors, with the image flipped vertically. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
       "sourceUrl": "https://www.4culture.org/public_art/limited-edition-orca-cards/",
-      "photo": "/rapidride-i-line.webp",
+      "photo": "/rapidride-i.webp",
       "photoAlt": "The RapidRide I Line card: a loose painting of passengers inside a bus, turned on its side, in greys and blues against a large red panel, with a white ORCA logo at upper right."
     },
     {
@@ -254,11 +254,11 @@
       "photoAlt": "The Pierce Boop card: a round, winking black-and-white orca beside “Your Ride To Summer” in white script with a starburst, over a blue pattern of transit icons, “PierceTransit” at lower left."
     },
     {
-      "slug": "swift-green-line",
+      "slug": "swift-green",
       "plate": 26,
       "series": "swift",
       "name": "Swift Green Line",
-      "photo": "/swift-green-line.webp",
+      "photo": "/swift-green.webp",
       "photoAlt": "The Swift Green Line card: pale blue mountains behind a Swift Green Line station sign, a cyclist, a family and a commuter on the platform, and the front of a white Swift bus with a blue swoosh at right."
     },
     {
@@ -268,11 +268,11 @@
       "name": "Swift Orange Line"
     },
     {
-      "slug": "ct-swift-orange",
+      "slug": "swift-orange-staff",
       "plate": 28,
       "series": "swift",
       "name": "Swift Orange Line (Staff Version)",
-      "photo": "/ct-swift-orange.webp",
+      "photo": "/swift-orange-staff.webp",
       "photoAlt": "The Swift Orange Line (Staff Version) card: pale blue face with a smiling white Swift bus with a blue swoosh, a smiling umbrella in the rain, a sun, a rainbow, a cyclist, winding blue roads and a person on a bench at a stop, and a white ORCA logo at upper right."
     },
     {
@@ -284,7 +284,7 @@
       "photoAlt": "The Pierce Runner card: bright green face covered in pale green transit icons — vans, buses, bikes, trees, houses, whales and map pins — with the PierceTransit wordmark at center and a white ORCA logo at lower right."
     },
     {
-      "slug": "king-county-water-taxi",
+      "slug": "water-taxi",
       "plate": 30,
       "series": "transit-agencies",
       "name": "King County Water Taxi"
@@ -298,11 +298,11 @@
       "photoAlt": "The Zip Shuttle card: a small white “ZIP” van driving over striped green hills under a yellow sun, with stylized trees, purple and blue hills in the foreground and a dark ORCA logo at lower left."
     },
     {
-      "slug": "ride-et",
+      "slug": "everett-transit",
       "plate": 32,
       "series": "transit-agencies",
       "name": "Ride Everett Transit",
-      "photo": "/ride-et.webp",
+      "photo": "/everett-transit.webp",
       "photoAlt": "The Ride Everett Transit card: the front of a red Everett Transit bus with “RIDE ET!” on its sign and a red bike on the rack, beside “Connecting people to life.” and the winged ET logo, on a pale teal skyline."
     },
     {

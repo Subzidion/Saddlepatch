@@ -1,0 +1,240 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router';
+import { Client } from '@atproto/lex';
+import { IdentityError, normalizeHandle, resolveIdentity, type Identity } from '../atproto/identity';
+import { loadCollection, type Collection, type Owned, type Wanted } from '../atproto/records';
+import { useSession } from '../atproto/session';
+import { saveErrorMessage } from '../atproto/ui';
+import { removeOwned, removeWanted } from '../atproto/writes';
+import { Ribbon } from '../components/fg/Ribbon';
+import { plateNo } from '../components/fg/format';
+import { RemoveButton } from '../components/RemoveButton';
+import { usePageTitle } from '../components/usePageTitle';
+import { findEntry, guide } from '../guide/data';
+
+type Loaded = { identity: Identity; collection: Collection };
+
+// Anyone's lists, read straight from their PDS. No sign-in needed.
+function usePublicCollection(handle: string) {
+  const [state, setState] = useState<{ loaded?: Loaded; error?: string }>({});
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    setState({});
+    (async () => {
+      const identity = await resolveIdentity(handle, ctrl.signal);
+      const collection = await loadCollection(new Client(identity.pds), identity.did);
+      if (!ctrl.signal.aborted) setState({ loaded: { identity, collection } });
+    })().catch((e) => {
+      if (ctrl.signal.aborted) return;
+      setState({ error: e instanceof IdentityError ? e.message : 'This collection could not be loaded.' });
+    });
+    return () => ctrl.abort();
+  }, [handle, attempt]);
+  return { ...state, retry: () => setAttempt((n) => n + 1) };
+}
+
+const byPlate = <T extends { slug: string }>(a: T, b: T) =>
+  (findEntry(a.slug)?.plate ?? Infinity) - (findEntry(b.slug)?.plate ?? Infinity) || a.slug.localeCompare(b.slug);
+
+export function CollectorPage() {
+  const handle = normalizeHandle(useParams().handle ?? '');
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') === 'wishlist' ? 'wishlist' : 'inventory';
+  usePageTitle(`@${handle}`);
+
+  const { me } = useSession();
+  const pub = usePublicCollection(handle);
+  // The owner sees their own live lists, which update after each change.
+  const isOwner = !!me && !!pub.loaded && me.did === pub.loaded.identity.did;
+  const collection = isOwner && me.collection ? me.collection : pub.loaded?.collection;
+
+  if (pub.error) {
+    return (
+      <section className="prose">
+        <h1 className="page-title" tabIndex={-1}>
+          @{handle}
+        </h1>
+        <p className="body" role="alert">
+          {pub.error}
+        </p>
+        <p>
+          <button type="button" className="fg-btn fg-btn--quiet" onClick={pub.retry}>
+            Try again
+          </button>
+        </p>
+      </section>
+    );
+  }
+
+  const owned = collection ? [...collection.inventory.values()].sort(byPlate) : [];
+  const wanted = collection ? [...collection.wishlist.values()].sort(byPlate) : [];
+  const collected = collection ? guide.filter((e) => collection.inventory.has(e.slug)).length : 0;
+
+  return (
+    <section aria-labelledby="collector-title">
+      <header className="collector__head">
+        <h1 className="page-title" id="collector-title" tabIndex={-1}>
+          @{handle}
+        </h1>
+        {collection && (
+          <Ribbon>
+            {collected} of {guide.length} collected
+          </Ribbon>
+        )}
+      </header>
+
+      <div className="tabs" role="tablist" aria-label="Lists">
+        {(['inventory', 'wishlist'] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            role="tab"
+            id={`tab-${t}`}
+            aria-selected={tab === t}
+            aria-controls={`panel-${t}`}
+            tabIndex={tab === t ? 0 : -1}
+            className={tab === t ? 'fg-btn tabs__tab' : 'fg-btn fg-btn--quiet tabs__tab'}
+            onClick={() => setParams(t === 'wishlist' ? { tab: t } : {}, { replace: true })}
+            onKeyDown={(e) => {
+              if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+              const next = t === 'inventory' ? 'wishlist' : 'inventory';
+              setParams(next === 'wishlist' ? { tab: next } : {}, { replace: true });
+              document.getElementById(`tab-${next}`)?.focus();
+            }}
+          >
+            {t === 'inventory' ? 'Inventory' : 'Wishlist'}
+            {collection && ` · ${t === 'inventory' ? owned.length : wanted.length}`}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
+        {!collection ? (
+          <p className="body muted">Loading.</p>
+        ) : tab === 'inventory' ? (
+          <LifeList
+            entries={owned}
+            empty={isOwner ? 'Nothing in your inventory yet. Mark cards from the guide.' : 'No cards recorded.'}
+            render={(e) => <OwnedRow key={e.slug} entry={e} isOwner={isOwner} />}
+          />
+        ) : (
+          <LifeList
+            entries={wanted}
+            empty={isOwner ? 'Your wishlist is empty.' : 'No cards wanted.'}
+            render={(e) => <WantedRow key={e.slug} entry={e} isOwner={isOwner} />}
+          />
+        )}
+      </div>
+    </section>
+  );
+}
+
+function LifeList<T>({ entries, empty, render }: { entries: T[]; empty: string; render: (e: T) => React.ReactNode }) {
+  if (entries.length === 0) return <p className="body muted">{empty}</p>;
+  return <ul className="life-list">{entries.map(render)}</ul>;
+}
+
+// Plate number and name, or "Unknown card" for a slug the guide doesn't have.
+function CardName({ slug }: { slug: string }) {
+  const entry = findEntry(slug);
+  if (!entry) {
+    return (
+      <>
+        <span className="serial life-list__plate">—</span>
+        <span className="life-list__name">
+          <span className="plate-title">Unknown card</span> <span className="data-small muted">{slug}</span>
+        </span>
+      </>
+    );
+  }
+  return (
+    <>
+      <span className="serial life-list__plate">{plateNo(entry.plate)}</span>
+      <span className="life-list__name">
+        <Link className="plate-title" to={`/cards/${slug}`}>
+          {entry.name}
+        </Link>
+      </span>
+    </>
+  );
+}
+
+function useRowAction() {
+  const { write } = useSession();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  const run = async (action: Parameters<typeof write>[0]) => {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await write(action);
+    } catch (e) {
+      setError(saveErrorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return { busy, error, run };
+}
+
+function OwnedRow({ entry, isOwner }: { entry: Owned; isOwner: boolean }) {
+  const { busy, error, run } = useRowAction();
+  const name = findEntry(entry.slug)?.name ?? 'this unknown card';
+  return (
+    <li className="life-list__row">
+      <CardName slug={entry.slug} />
+      <span className="serial life-list__count" aria-label={`${entry.quantity} ${entry.quantity === 1 ? 'copy' : 'copies'}`}>
+        × {entry.quantity}
+      </span>
+      {entry.note && <p className="body-small life-list__note">{entry.note}</p>}
+      {isOwner && (
+        <div className="life-list__actions">
+          {findEntry(entry.slug) && (
+            <Link className="fg-btn fg-btn--text" to={`/cards/${entry.slug}`}>
+              Edit
+            </Link>
+          )}
+          <RemoveButton what={`${name} from your inventory`} disabled={busy} onRemove={() => run((c) => removeOwned(c, entry.slug))} />
+        </div>
+      )}
+      {error && (
+        <p className="body-small field__error life-list__note" role="alert">
+          {error}
+        </p>
+      )}
+    </li>
+  );
+}
+
+function WantedRow({ entry, isOwner }: { entry: Wanted; isOwner: boolean }) {
+  const { busy, error, run } = useRowAction();
+  const known = findEntry(entry.slug);
+  return (
+    <li className="life-list__row">
+      <CardName slug={entry.slug} />
+      <span className="life-list__count" />
+      {entry.note && <p className="body-small life-list__note">{entry.note}</p>}
+      {isOwner && (
+        <div className="life-list__actions">
+          {known && (
+            // Opens the card's Got it form; nothing is saved until Save.
+            <Link className="fg-btn fg-btn--quiet" to={`/cards/${entry.slug}?gotit`}>
+              Got it
+            </Link>
+          )}
+          <RemoveButton
+            what={`${known?.name ?? 'this unknown card'} from your wishlist`}
+            disabled={busy}
+            onRemove={() => run((c) => removeWanted(c, entry.slug))}
+          />
+        </div>
+      )}
+      {error && (
+        <p className="body-small field__error life-list__note" role="alert">
+          {error}
+        </p>
+      )}
+    </li>
+  );
+}

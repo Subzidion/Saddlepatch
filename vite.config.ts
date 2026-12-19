@@ -61,6 +61,9 @@ export default defineConfig({
   // Set BASE_PATH (e.g. "/saddlepatch/") when the site isn't at the root of its domain.
   base: process.env.BASE_PATH ?? '/',
   plugins: [fieldGuideCheck(), react(), staticRoutes()],
+  // AT Proto's development OAuth client only accepts a 127.0.0.1 redirect.
+  server: { host: '127.0.0.1' },
+  preview: { host: '127.0.0.1' },
   test: {
     include: ['src/**/*.test.ts'],
   },

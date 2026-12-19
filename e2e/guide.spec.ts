@@ -95,7 +95,7 @@ test('masthead has the title, subtitle, and edition line', async ({ page }) => {
 });
 
 test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
-  await page.goto('/cards/sea26-world-cup');
+  await page.goto('/cards/world-cup-2026');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SEA26 World Cup');
   await expect(page.getByText('0014 / 0034')).toBeVisible();
   await expect(page.getByText('27,000')).toBeVisible();
@@ -104,7 +104,7 @@ test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
     'https://info.myorca.com/news/sea26-orca-card/',
   );
 
-  await page.goto('/cards/rapidride-g-line');
+  await page.goto('/cards/rapidride-g');
   await expect(page.locator('.fg-plate__running')).toHaveText('RapidRide Launch Cards');
 
   await page.goto('/cards/mariners');
@@ -130,14 +130,14 @@ test('the guide is the home page; old /guide links redirect', async ({ page }) =
   await expect(page.locator('svg.saddle-pattern')).toHaveCount(0);
 
   await page.goto('/guide');
-  await expect(page).toHaveURL(/localhost:\d+\/$/);
+  await expect(page).toHaveURL(/:\d+\/$/);
   await page.goto('/guide/u-link');
   await expect(page).toHaveURL(/\/cards\/u-link$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('U-Link');
 });
 
 test('footer disclaimer is on every page', async ({ page }) => {
-  for (const path of ['/', '/cards/current-orca-card']) {
+  for (const path of ['/', '/cards/standard-black']) {
     await page.goto(path);
     await expect(page.getByText('Not affiliated with ORCA or any transit agency.')).toBeVisible();
   }
@@ -147,7 +147,7 @@ test.describe('desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop checks');
 
   test('card page opens like a book: plate left, notes right', async ({ page }) => {
-    await page.goto('/cards/sea26-world-cup');
+    await page.goto('/cards/world-cup-2026');
     const left = await page.locator('.open-book__left').boundingBox();
     const right = await page.locator('.open-book__right').boundingBox();
     expect(right!.x).toBeGreaterThan(left!.x + left!.width - 1);
@@ -200,7 +200,7 @@ test.describe('desktop', () => {
 test.describe('phone', () => {
   test.skip(({ isMobile }) => !isMobile, 'layout checks run on the phone profile');
 
-  for (const path of ['/', '/cards/sea26-world-cup', '/cards/kitsap-transit-40-years']) {
+  for (const path of ['/', '/cards/world-cup-2026', '/cards/kitsap-40-years']) {
     test(`no sideways scrolling on ${path}`, async ({ page }) => {
       await page.goto(path);
       const { scroll, viewport } = await page.evaluate(() => ({
@@ -212,7 +212,7 @@ test.describe('phone', () => {
   }
 
   test('card page stacks: notes below the plate', async ({ page }) => {
-    await page.goto('/cards/sea26-world-cup');
+    await page.goto('/cards/world-cup-2026');
     const left = await page.locator('.open-book__left').boundingBox();
     const right = await page.locator('.open-book__right').boundingBox();
     expect(right!.y).toBeGreaterThanOrEqual(left!.y + left!.height);

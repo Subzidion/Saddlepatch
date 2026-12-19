@@ -4,18 +4,24 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "lexicons": "lex build --clear --import-ext .ts",
+    "predev": "npm run lexicons",
     "dev": "vite",
+    "prebuild": "npm run lexicons",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "pretest": "npm run lexicons",
     "test": "vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@atproto/oauth-client-browser": "^0.6.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5"
   },
   "devDependencies": {
+    "@atproto/lex": "^0.8.4",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

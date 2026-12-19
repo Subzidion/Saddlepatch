@@ -295,11 +295,34 @@ main {
   position: relative;
 }
 
-.plate-grid .fg-plate .fg-stamp {
+.plate-grid .fg-plate .stamps {
   top: auto;
   right: calc(-1 * var(--space-3));
   /* Less than the title's space-4 top margin, so a stamp never covers it. */
   bottom: calc(-1 * var(--space-3));
+}
+
+/* Stamps sit in a row where the bundle places a single stamp: the
+   positioning moves from each stamp to the row. */
+.stamps {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.fg-plate .stamps {
+  position: absolute;
+  right: 8px;
+  top: 128px;
+}
+
+.fg-plate__pair .stamps {
+  right: 6px;
+  top: auto;
+  bottom: 22px;
+}
+
+.fg-plate .stamps .fg-stamp {
+  position: static;
 }
 
 /* Card page: an open book. The plate on the left page (about 58%), the
@@ -350,4 +373,268 @@ main {
     border-top: 0;
     padding-top: 0;
   }
+}
+
+/* Account links on the masthead's edition line. */
+.account-bar {
+  min-height: 24px;
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.account-bar .fg-btn--text {
+  font-size: 13px;
+}
+
+/* An expired sign-in: a plain bordered notice, no colour fill. */
+.notice {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: var(--stroke-ink) solid var(--ink);
+  background: var(--paper-plate);
+}
+
+/* Form fields: printed-form style. A label over the value, a 2px ink box,
+   square corners, no shadow. */
+.form-panel {
+  margin-top: var(--space-6);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.field__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.field__public {
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.field__input {
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--space-3);
+  border: var(--stroke-ink) solid var(--ink);
+  border-radius: var(--radius-none);
+  background: var(--paper-plate);
+  color: var(--ink);
+}
+
+.field__input--note {
+  resize: vertical;
+  max-width: none;
+}
+
+.field--quantity .field__input {
+  max-width: 8rem;
+}
+
+.field__input[aria-invalid='true'] {
+  border-color: var(--ferry);
+}
+
+.field__count {
+  margin: 0;
+  text-align: right;
+}
+
+.field__error {
+  margin: 0;
+  color: var(--ferry);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.fg-btn:disabled {
+  cursor: default;
+  background: var(--fog);
+  color: var(--ink);
+}
+
+.fg-btn--text:disabled {
+  background: none;
+  color: var(--ink-muted);
+}
+
+.confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Card page: the reader's own entries, under the field notes. */
+.record-panel {
+  margin-top: var(--space-6);
+}
+
+.record-panel h2 {
+  margin: 0 0 var(--space-4);
+}
+
+.record-panel__part + .record-panel__part {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--stroke-hair) solid var(--rule);
+}
+
+.record-panel__part > .label,
+.record-panel__part > .body-small {
+  margin: 0 0 var(--space-4);
+}
+
+/* Collector page. */
+.collector__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 3px double var(--ink);
+}
+
+.collector__head h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+/* The life list: one compact row per card, in plate order (README §8). */
+.life-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--stroke-ink) solid var(--ink);
+  border-bottom: var(--stroke-ink) solid var(--ink);
+}
+
+.life-list__row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) 0;
+}
+
+.life-list__row + .life-list__row {
+  border-top: var(--stroke-hair) solid var(--rule);
+}
+
+.life-list__name a {
+  color: var(--ink);
+}
+
+.life-list__name a:hover {
+  color: var(--harbor);
+}
+
+.life-list__note,
+.life-list__actions {
+  grid-column: 2 / -1;
+  margin: 0;
+}
+
+.life-list__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+/* After a save: what changed, in one line. Empty (but present, so screen
+   readers announce it) the rest of the time. */
+.record-panel__notice {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-3);
+  border-left: var(--stroke-ink) solid var(--ink);
+  color: var(--ink);
+}
+
+.record-panel__notice:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.record-panel__count {
+  margin: 0 0 var(--space-3);
+}
+
+.field__hint {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Several copies: stamp discs stacked behind the sighted stamp, each 6px up
+   and left of the one in front. The margin keeps the pile clear of a wanted
+   stamp beside it. */
+.stamp-stack {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.stamp-stack--1 {
+  margin-left: 6px;
+}
+
+.stamp-stack--2 {
+  margin-left: 12px;
+}
+
+.fg-plate .stamps .stamp-stack > .fg-stamp,
+.stamp-stack > .fg-stamp {
+  position: relative;
+  /* The bundle's corner offsets are for an absolute stamp; clear them. */
+  inset: auto;
+}
+
+.stamp-stack__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ferry);
+}
+
+.stamp-stack__back--1 {
+  transform: translate(-6px, -6px);
+}
+
+.stamp-stack__back--2 {
+  transform: translate(-12px, -12px);
+}
+
+.stamp-stack__back .disc {
+  fill: var(--paper-plate);
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.stamp-stack__back .inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
 }

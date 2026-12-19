@@ -1,7 +1,10 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
+import { useSession } from '../atproto/session';
+import { statusesFor } from '../atproto/ui';
 import { DetailPlate } from '../components/fg/DetailPlate';
 import { FieldNotes } from '../components/fg/FieldNotes';
+import { RecordPanel } from '../components/RecordPanel';
 import { usePageTitle } from '../components/usePageTitle';
 import { findEntry, findSeries } from '../guide/data';
 
@@ -9,6 +12,14 @@ export function CardPage() {
   const { slug = '' } = useParams();
   const entry = findEntry(slug);
   usePageTitle(entry?.name ?? 'Unknown card');
+  const { me } = useSession();
+  // The stamp presses in once when the card is marked collected here.
+  const [pressed, setPressed] = useState(false);
+  // Cleared after the 260ms animation, so nothing later replays it.
+  const pressOnce = () => {
+    setPressed(true);
+    window.setTimeout(() => setPressed(false), 400);
+  };
 
   if (!entry) {
     return (
@@ -56,10 +67,11 @@ export function CardPage() {
       </p>
       <div className="open-book">
         <div className="open-book__left">
-          <DetailPlate entry={entry} />
+          <DetailPlate entry={entry} statuses={statusesFor(entry.slug, me?.collection)} press={pressed} />
         </div>
         <div className="open-book__right">
           <FieldNotes rows={notes} />
+          <RecordPanel key={entry.slug} slug={entry.slug} name={entry.name} onCollected={pressOnce} />
         </div>
       </div>
     </>

@@ -37,7 +37,10 @@ export interface FieldGuide {
 
 // Lowercase letters, digits, and single hyphens between words.
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const SLUG_MAX_LENGTH = 64;
+// The Lexicon allows 64; the guide keeps slugs short (PLAN.md slug rule).
+export const SLUG_MAX_LENGTH = 24;
+// Every design is an ORCA card, so these words add nothing to a slug.
+const SLUG_BANNED_WORDS = ['orca', 'card'];
 
 const FIRST_YEAR = 2009; // ORCA launched in 2009.
 
@@ -133,6 +136,8 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
       at('slug must use lowercase letters, digits, and single hyphens.');
     } else if (e.slug.length > SLUG_MAX_LENGTH) {
       at(`slug must be at most ${SLUG_MAX_LENGTH} characters.`);
+    } else if (e.slug.split('-').some((w) => SLUG_BANNED_WORDS.includes(w))) {
+      at(`slug must not contain the words ${SLUG_BANNED_WORDS.map((w) => `"${w}"`).join(' or ')}.`);
     } else if (seen.has(e.slug)) {
       at(`duplicate slug, also used by entry ${seen.get(e.slug)}.`);
     } else {
