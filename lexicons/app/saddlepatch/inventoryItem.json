@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "A fare card design this account owns, with how many copies. The record key is \"<system>:<design>\", e.g. \"orca:u-link\": one record per design, and quantity counts the copies.",
+      "description": "A collectible design this account owns, with how many copies. The record key is \"<system>:<design>\", e.g. \"orca:u-link\": one record per design, and quantity counts the copies.",
       "key": "any",
       "record": {
         "type": "object",
@@ -21,7 +21,7 @@
             "knownValues": [
               "orca"
             ],
-            "description": "The fare-card system the design belongs to, e.g. \"orca\". The first part of the record key."
+            "description": "The collection the design belongs to, e.g. \"orca\". The first part of the record key."
           },
           "design": {
             "type": "string",
@@ -38,7 +38,7 @@
             "type": "string",
             "maxGraphemes": 300,
             "maxLength": 3000,
-            "description": "Public free-text note. Must never contain a card's serial number or security code."
+            "description": "Public free-text note. Must never contain an item's serial number, security code or other private identifier."
           },
           "createdAt": {
             "type": "string",

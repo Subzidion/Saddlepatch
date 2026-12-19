@@ -115,7 +115,7 @@ export function CollectorPage() {
         ) : tab === 'inventory' ? (
           <LifeList
             entries={owned}
-            empty={isOwner ? 'Nothing in your inventory yet. Mark cards from the guide.' : 'No cards recorded.'}
+            empty={isOwner ? 'Nothing in your inventory yet. Add cards from their pages.' : 'No cards recorded.'}
             render={(e) => <OwnedRow key={e.slug} entry={e} isOwner={isOwner} />}
           />
         ) : (

@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
-import { guide } from '../guide/data';
 import { AccountBar, SessionEndedNotice } from './AccountBar';
-import { EDITION } from './fg/format';
+import { UPDATED } from './fg/format';
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -35,11 +34,11 @@ export function Layout() {
             <Link to="/">Saddlepatch</Link>
           </Title>
           <p className="masthead__subtitle specimen-name">
-            A Field Guide to the Fare Cards of Puget Sound
+            Collecting the ORCA cards of Puget Sound
           </p>
           <div className="masthead__edition">
             <p className="data-small">
-              VOL. {EDITION.volume} · {EDITION.year} · {guide.length} CARDS
+              Updated {UPDATED}.
             </p>
             <AccountBar />
           </div>

@@ -18,7 +18,6 @@ export interface GuideEntry {
   plate: number;
   name: string;
   series?: string; // a Series id
-  latin?: string; // the italic specimen line; write these by hand (design README §9)
   abundance?: 1 | 2 | 3 | 4; // 1 = common … 4 = accidental
   year?: number; // issued
   retired?: number;
@@ -58,7 +57,6 @@ const DESIGN_KEYS = new Set([
   'plate',
   'name',
   'series',
-  'latin',
   'abundance',
   'year',
   'retired',
@@ -193,7 +191,7 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
         at('retired must not be before year.');
       }
     }
-    for (const key of ['latin', 'artist', 'description'] as const) {
+    for (const key of ['artist', 'description'] as const) {
       if (e[key] !== undefined && !nonEmptyString(e[key])) {
         at(`${key} must be a non-empty string if present.`);
       }

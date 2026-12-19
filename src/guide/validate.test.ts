@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import guide from '../data/field-guide.json';
+import guide from '../data/orca.json';
 import { validateFieldGuide } from './validate';
 
 const ok = { slug: 'test-design', plate: 1, name: 'Test card' };
@@ -20,7 +20,6 @@ describe('validateFieldGuide', () => {
       errorsFor({
         ...ok,
         series: 'fam',
-        latin: 'Orcinus transitus',
         abundance: 3,
         year: 2023,
         retired: 2024,
@@ -78,7 +77,7 @@ describe('validateFieldGuide', () => {
     expect(errorsFor({ ...ok, year: 2023.5 })).toHaveLength(1);
     expect(errorsFor({ ...ok, editionSize: 0 })).toHaveLength(1);
     expect(errorsFor({ ...ok, artist: '' })).toHaveLength(1);
-    expect(errorsFor({ ...ok, latin: '' })).toHaveLength(1);
+    expect(errorsFor({ ...ok, latin: 'Orcinus transitus' })).toHaveLength(1);
     expect(errorsFor({ ...ok, description: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 0 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 5 })).toHaveLength(1);

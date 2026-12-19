@@ -207,7 +207,7 @@ export function RecordPanel({ slug, name, onCollected }: { slug: string; name: s
 
       {mode === 'idle' && !owned && !wanted && (
         <div className="record-panel__part">
-          <p className="body-small muted">Not yet sighted.</p>
+          <p className="body-small muted">Not in your collection.</p>
           <div className="actions">
             <button type="button" className="fg-btn" onClick={() => open('have')}>
               I have this

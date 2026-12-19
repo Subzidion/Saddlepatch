@@ -62,7 +62,7 @@
     },
     {
       "slug": "standard-black",
-      "plate": 2,
+      "plate": 9,
       "series": "standard",
       "name": "Current ORCA card",
       "year": 2022,
@@ -71,7 +71,7 @@
     },
     {
       "slug": "u-link",
-      "plate": 3,
+      "plate": 2,
       "series": "link-extension",
       "name": "U-Link",
       "year": 2016,
@@ -81,43 +81,43 @@
     },
     {
       "slug": "2-line",
-      "plate": 4,
+      "plate": 17,
       "series": "link-extension",
       "name": "2 Line"
     },
     {
       "slug": "2-line-amazon",
-      "plate": 5,
+      "plate": 20,
       "series": "link-extension",
       "name": "2 Line (Amazon branded)"
     },
     {
       "slug": "federal-way",
-      "plate": 6,
+      "plate": 26,
       "series": "link-extension",
       "name": "Federal Way"
     },
     {
       "slug": "lynnwood",
-      "plate": 7,
+      "plate": 21,
       "series": "link-extension",
       "name": "Lynnwood (Amazon branded)"
     },
     {
       "slug": "redmond-microsoft",
-      "plate": 8,
+      "plate": 23,
       "series": "link-extension",
       "name": "Downtown Redmond (Microsoft branded)"
     },
     {
       "slug": "redmond-rtc",
-      "plate": 9,
+      "plate": 24,
       "series": "link-extension",
       "name": "Downtown Redmond (Redmond Town Center branded)"
     },
     {
       "slug": "crosslake-connect",
-      "plate": 10,
+      "plate": 27,
       "series": "link-extension",
       "name": "Crosslake Connect (Microsoft branded)",
       "photo": "/crosslake-connect.webp",
@@ -125,7 +125,7 @@
     },
     {
       "slug": "special-olympics",
-      "plate": 11,
+      "plate": 3,
       "series": "special-events",
       "name": "Special Olympics",
       "photo": "/special-olympics.webp",
@@ -133,7 +133,7 @@
     },
     {
       "slug": "storm",
-      "plate": 12,
+      "plate": 6,
       "series": "special-events",
       "name": "Storm",
       "photo": "/storm.webp",
@@ -141,7 +141,7 @@
     },
     {
       "slug": "mariners",
-      "plate": 13,
+      "plate": 4,
       "series": "special-events",
       "name": "Mariners",
       "photo": "/mariners.webp",
@@ -149,7 +149,7 @@
     },
     {
       "slug": "world-cup-2026",
-      "plate": 14,
+      "plate": 28,
       "series": "special-events",
       "name": "SEA26 World Cup",
       "year": 2026,
@@ -162,7 +162,7 @@
     },
     {
       "slug": "link-10-years",
-      "plate": 15,
+      "plate": 7,
       "series": "anniversary",
       "name": "Link 10 Years",
       "photo": "/link-10-years.webp",
@@ -170,7 +170,7 @@
     },
     {
       "slug": "sounder-20-years",
-      "plate": 16,
+      "plate": 10,
       "series": "anniversary",
       "name": "Sounder 20 Years",
       "photo": "/sounder-20-years.webp",
@@ -178,13 +178,13 @@
     },
     {
       "slug": "kitsap-40-years",
-      "plate": 17,
+      "plate": 12,
       "series": "anniversary",
       "name": "Kitsap Transit 40 Years"
     },
     {
       "slug": "ct-50-years",
-      "plate": 18,
+      "plate": 29,
       "series": "anniversary",
       "name": "Community Transit 50th Anniversary",
       "photo": "/ct-50-years.webp",
@@ -192,7 +192,7 @@
     },
     {
       "slug": "ct-50-years-aquasox",
-      "plate": 19,
+      "plate": 30,
       "series": "anniversary",
       "name": "Community Transit 50th Anniversary – AquaSox",
       "photo": "/ct-50-years-aquasox.webp",
@@ -200,7 +200,7 @@
     },
     {
       "slug": "sound-move-30-years",
-      "plate": 20,
+      "plate": 31,
       "series": "anniversary",
       "name": "Sound Move 30th Anniversary",
       "photo": "/sound-move-30-years.webp",
@@ -208,7 +208,7 @@
     },
     {
       "slug": "rapidride-g",
-      "plate": 21,
+      "plate": 13,
       "series": "rapidride",
       "name": "RapidRide G Line",
       "year": 2023,
@@ -220,7 +220,7 @@
     },
     {
       "slug": "rapidride-h",
-      "plate": 22,
+      "plate": 11,
       "series": "rapidride",
       "name": "RapidRide H Line",
       "year": 2023,
@@ -232,7 +232,7 @@
     },
     {
       "slug": "rapidride-i",
-      "plate": 23,
+      "plate": 14,
       "series": "rapidride",
       "name": "RapidRide I Line",
       "year": 2023,
@@ -244,7 +244,7 @@
     },
     {
       "slug": "wsf-boop",
-      "plate": 24,
+      "plate": 25,
       "series": "boop",
       "name": "Washington State Ferries Boop",
       "photo": "/wsf-boop.webp",
@@ -252,7 +252,7 @@
     },
     {
       "slug": "pierce-boop",
-      "plate": 25,
+      "plate": 32,
       "series": "boop",
       "name": "Pierce Boop",
       "photo": "/pierce-boop.webp",
@@ -260,7 +260,7 @@
     },
     {
       "slug": "swift-green",
-      "plate": 26,
+      "plate": 5,
       "series": "swift",
       "name": "Swift Green Line",
       "photo": "/swift-green.webp",
@@ -268,13 +268,13 @@
     },
     {
       "slug": "swift-orange",
-      "plate": 27,
+      "plate": 15,
       "series": "swift",
       "name": "Swift Orange Line"
     },
     {
       "slug": "swift-orange-staff",
-      "plate": 28,
+      "plate": 16,
       "series": "swift",
       "name": "Swift Orange Line (Staff Version)",
       "photo": "/swift-orange-staff.webp",
@@ -282,7 +282,7 @@
     },
     {
       "slug": "pierce-runner",
-      "plate": 29,
+      "plate": 18,
       "series": "transit-agencies",
       "name": "Pierce Runner",
       "photo": "/pierce-runner.webp",
@@ -290,13 +290,13 @@
     },
     {
       "slug": "water-taxi",
-      "plate": 30,
+      "plate": 19,
       "series": "transit-agencies",
       "name": "King County Water Taxi"
     },
     {
       "slug": "zip-shuttle",
-      "plate": 31,
+      "plate": 22,
       "series": "transit-agencies",
       "name": "Zip Shuttle",
       "photo": "/zip-shuttle.webp",
@@ -304,7 +304,7 @@
     },
     {
       "slug": "everett-transit",
-      "plate": 32,
+      "plate": 33,
       "series": "transit-agencies",
       "name": "Ride Everett Transit",
       "photo": "/everett-transit.webp",
@@ -312,7 +312,7 @@
     },
     {
       "slug": "olympic-college",
-      "plate": 33,
+      "plate": 8,
       "series": "miscellaneous",
       "name": "Olympic College",
       "photo": "/olympic-college.webp",

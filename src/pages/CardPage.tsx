@@ -27,7 +27,7 @@ export function CardPage() {
         <h1 className="page-title" tabIndex={-1}>
           Unknown card
         </h1>
-        <p className="body">No card in the guide is filed under “{slug}”.</p>
+        <p className="body">There’s no card called “{slug}”.</p>
         <p>
           <Link className="fg-btn fg-btn--text" to="/">
             View all cards

@@ -6,7 +6,7 @@ import { plateNo } from './format';
 // Statuses come from the signed-in collector's records (PLAN.md Phase 2).
 // Collected shows the plate number rather than a date: the record's date is
 // when it was added here, not when the card was found. The ring names the
-// guide's region ("Puget Sound", from the system in field-guide.json).
+// guide's region ("Puget Sound", from the system in src/data/orca.json).
 export type Status =
   | { kind: 'sighted'; plate: number; count: number }
   | { kind: 'wanted'; plate: number }

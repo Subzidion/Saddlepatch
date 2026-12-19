@@ -42,7 +42,6 @@ export function DetailPlate({
       <h1 className="fg-plate__title" id="plate-title" tabIndex={-1}>
         {entry.name}
       </h1>
-      {entry.latin && <p className="fg-latin fg-plate__latin">{entry.latin}</p>}
       {data.length > 0 && (
         <div className="fg-plate__data">
           {data.map(([label, value]) => (

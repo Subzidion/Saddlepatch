@@ -1,4 +1,4 @@
-import raw from '../data/field-guide.json';
+import raw from '../data/orca.json';
 import type { FieldGuide, GuideEntry, Series } from './validate';
 
 // The JSON is validated at build time by the plugin in vite.config.ts.

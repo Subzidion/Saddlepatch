@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { validateFieldGuide } from './src/guide/validate.ts';
 
-const GUIDE_PATH = fileURLToPath(new URL('./src/data/field-guide.json', import.meta.url));
+const GUIDE_PATH = fileURLToPath(new URL('./src/data/orca.json', import.meta.url));
 const PUBLIC_DIR = fileURLToPath(new URL('./public', import.meta.url));
 const photoExists = (path: string) => existsSync(PUBLIC_DIR + path);
 
@@ -21,7 +21,7 @@ function fieldGuideCheck(): Plugin {
     return validateFieldGuide(data, { photoExists });
   };
   return {
-    name: 'saddlepatch-field-guide-check',
+    name: 'saddlepatch-card-data-check',
     buildStart() {
       const errors = check();
       if (errors.length) this.error(`Field Guide is invalid:\n  ${errors.join('\n  ')}`);
@@ -60,9 +60,13 @@ function staticRoutes(): Plugin {
   };
 }
 
+// The masthead's "Updated December 2026.": the month the site was built.
+const UPDATED = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
 export default defineConfig({
   // Set BASE_PATH (e.g. "/saddlepatch/") when the site isn't at the root of its domain.
   base: process.env.BASE_PATH ?? '/',
+  define: { __UPDATED__: JSON.stringify(UPDATED) },
   plugins: [fieldGuideCheck(), react(), staticRoutes()],
   // AT Proto's development OAuth client only accepts a 127.0.0.1 redirect.
   server: { host: '127.0.0.1' },

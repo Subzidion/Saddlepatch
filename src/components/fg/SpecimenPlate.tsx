@@ -7,7 +7,7 @@ import { Punch } from './Punch';
 import type { Status } from './Stamp';
 import { Stamps } from './Stamps';
 
-// design/components/SpecimenPlate. The specimen line, abundance, years and
+// design/components/SpecimenPlate. Abundance, years and
 // stamp each appear only when there's data for them: never invent facts.
 export function SpecimenPlate({ entry, statuses = [] }: { entry: GuideEntry; statuses?: Status[] }) {
   const years = yearsInCirculation(entry);
@@ -22,7 +22,6 @@ export function SpecimenPlate({ entry, statuses = [] }: { entry: GuideEntry; sta
         <Stamps statuses={statuses} />
       </div>
       <h3 className="fg-plate__title">{entry.name}</h3>
-      {entry.latin && <p className="fg-latin fg-plate__latin">{entry.latin}</p>}
       {(entry.abundance || years) && (
         <div className="fg-plate__foot">
           {entry.abundance ? <Punch level={entry.abundance} /> : <span />}

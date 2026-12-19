@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from 'react';
 export function FieldNotes({ rows }: { rows: [string, ReactNode][] }) {
   if (rows.length === 0) return null;
   return (
-    <section className="fg-notes" aria-label="Field notes">
+    <section className="fg-notes" aria-label="Card details">
       <dl>
         {rows.map(([label, body]) => (
           <Fragment key={label}>

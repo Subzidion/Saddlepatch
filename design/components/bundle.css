@@ -1,5 +1,5 @@
 
-/* Fare Card Field Guide: shared component styles. Prefix: fg- */
+/* Saddlepatch: shared component styles. Prefix: fg- */
 
 body {
   margin: 0;
@@ -21,7 +21,6 @@ body {
 .fg-label { font-family: var(--font-label); font-weight: 600; font-size: 13px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
 .fg-value { font-family: var(--font-mono); font-weight: 500; font-size: 15px; line-height: 1.3; color: var(--ink); }
 .fg-small { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-muted); }
-.fg-latin { font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 1.3; color: var(--ink-muted); }
 
 /* ---------- card photo ---------- */
 .fg-photo {
@@ -48,7 +47,7 @@ body {
   font-family: var(--font-label); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
 }
 
-/* ---------- specimen plate ---------- */
+/* ---------- plate (SpecimenPlate) ---------- */
 .fg-plate {
   position: relative;
   width: 260px;
@@ -68,7 +67,6 @@ a.fg-plate:focus-visible { outline: 3px solid var(--harbor); outline-offset: 4px
 .fg-plate__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-4); }
 .fg-plate__mat { background: var(--sound); padding: var(--space-4); }
 .fg-plate__title { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.15; margin: var(--space-4) 0 var(--space-1); }
-.fg-plate__latin { margin: 0 0 var(--space-3); font-size: 15px; }
 .fg-plate__foot { display: flex; justify-content: space-between; align-items: center; border-top: var(--stroke-hair) solid var(--rule); padding-top: var(--space-3); }
 .fg-plate .fg-stamp { position: absolute; right: 8px; top: 128px; width: 84px; height: 84px; }
 
@@ -131,7 +129,6 @@ a.fg-plate:focus-visible { outline: 3px solid var(--harbor); outline-offset: 4px
 .fg-plate__pair { background: var(--sound); padding: var(--space-5); position: relative; }
 .fg-plate__pair .fg-stamp { position: absolute; right: 6px; top: auto; bottom: 22px; width: 104px; height: 104px; }
 .fg-plate--large .fg-plate__title { font-size: 44px; line-height: 1; font-weight: 700; margin: var(--space-6) 0 var(--space-2); }
-.fg-plate--large .fg-plate__latin { font-size: 17px; margin: 0 0 var(--space-5); }
 .fg-plate__data { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: var(--space-3) var(--space-5); border-top: var(--stroke-hair) solid var(--rule); padding-top: var(--space-4); }
 .fg-plate__data > div { display: grid; gap: var(--space-1); white-space: nowrap; }
 @media (max-width: 640px) {
@@ -140,7 +137,7 @@ a.fg-plate:focus-visible { outline: 3px solid var(--harbor); outline-offset: 4px
   .fg-plate__data { grid-template-columns: repeat(2, auto); justify-content: start; }
 }
 
-/* ---------- field notes ---------- */
+/* ---------- card details (FieldNotes) ---------- */
 .fg-notes { width: 640px; max-width: 100%; background-color: var(--paper-plate); border-top: 3px double var(--ink); border-bottom: 3px double var(--ink); padding: var(--space-5) 0; }
 .fg-notes dl { margin: 0; display: grid; grid-template-columns: 150px 1fr; }
 .fg-notes dt { padding: 19px var(--space-4) var(--space-3); border-top: var(--stroke-hair) solid var(--rule); }

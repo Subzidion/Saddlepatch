@@ -5,5 +5,6 @@ import { guide } from '../../guide/data';
 export const plateNo = (n: number) => String(n).padStart(3, '0');
 export const guidePosition = (n: number) => `${plateNo(n)} / ${plateNo(guide.length)}`;
 
-// The masthead's edition line.
-export const EDITION = { volume: 'I', year: 2026 };
+// The masthead's edition line: the month the site was built (vite.config.ts).
+declare const __UPDATED__: string;
+export const UPDATED = __UPDATED__;
