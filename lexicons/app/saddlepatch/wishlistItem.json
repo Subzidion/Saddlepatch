@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "A collectible design this account wants. The record key is \"<system>:<design>\", e.g. \"orca:u-link\", so a design is wishlisted at most once.",
+      "description": "A collectible design this account wants. The record key is \"<system>:<design>\", e.g. \"orca:u-link\", so a design is wishlisted at most once. Records whose key doesn't match system and design are ignored. Variants (a sponsor edition, a staff card) are separate designs with their own slug.",
       "key": "any",
       "record": {
         "type": "object",
