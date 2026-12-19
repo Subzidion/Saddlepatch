@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "pretest": "npm run lexicons",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "users": "node scripts/users.ts"
   },
   "dependencies": {
     "@atproto/oauth-client-browser": "^0.6.1",
