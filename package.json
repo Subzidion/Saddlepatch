@@ -1,7 +1,7 @@
 {
   "name": "saddlepatch",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "lexicons": "lex build --clear --import-ext .ts",
