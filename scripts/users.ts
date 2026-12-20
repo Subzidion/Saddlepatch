@@ -1,5 +1,5 @@
 // Lists every account with Saddlepatch records, using the Bluesky relay's
-// collection index. Reads only public data; nothing is stored.
+// collection index and then each account's own PDS. Reads only public data; nothing is stored.
 // Run with: npm run users
 
 const RELAY = 'https://relay1.us-east.bsky.network';
@@ -82,6 +82,11 @@ const rows = await Promise.all(
   }),
 );
 
-rows.sort((a, b) => a.handle.localeCompare(b.handle));
-console.table(rows);
-console.log(`${rows.length} account${rows.length === 1 ? '' : 's'}.`);
+// The relay's index keeps accounts that have since deleted every record, so
+// leave out those whose PDS now has none.
+const active = rows.filter((r) => Number.isNaN(r.owned) || r.owned + r.wanted > 0);
+const emptied = rows.length - active.length;
+active.sort((a, b) => a.handle.localeCompare(b.handle));
+console.table(active);
+const plural = (n: number) => `${n} account${n === 1 ? '' : 's'}`;
+console.log(`${plural(active.length)}.${emptied ? ` ${plural(emptied)} with no records left not shown.` : ''}`);
