@@ -43,14 +43,21 @@ async function handles(dids: string[]): Promise<Map<string, string>> {
 }
 
 async function pdsOf(did: string): Promise<string> {
-  const doc = await json<{ service?: { id: string; serviceEndpoint: string }[] }>(
+  const doc = await json<{ service?: { id: string; serviceEndpoint: unknown }[] }>(
     did.startsWith('did:web:')
       ? `https://${did.slice('did:web:'.length)}/.well-known/did.json`
       : `https://plc.directory/${did}`,
   );
   const pds = doc.service?.find((s) => s.id.endsWith('#atproto_pds'));
   if (!pds) throw new Error('no PDS in DID document');
-  return pds.serviceEndpoint;
+  // The account controls this address: only visit an HTTPS origin, never
+  // something on this machine's local network.
+  const endpoint = pds.serviceEndpoint;
+  const url = typeof endpoint === 'string' && URL.canParse(endpoint) ? new URL(endpoint) : undefined;
+  if (!url || url.protocol !== 'https:' || url.username || url.password || url.origin !== String(endpoint).replace(/\/$/, '')) {
+    throw new Error('PDS address is not an HTTPS origin');
+  }
+  return url.origin;
 }
 
 async function records(pds: string, did: string, collection: string): Promise<Rec[]> {

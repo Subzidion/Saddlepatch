@@ -50,6 +50,26 @@ describe('identityFromDocument', () => {
     expect(identityFromDocument(did, doc)).toEqual({ did, handle: 'alice.example.com', pds: 'https://pds.example.com' });
   });
 
+  it('accepts only an HTTPS origin as the PDS', () => {
+    const withPds = (serviceEndpoint: unknown) => ({
+      id: did,
+      service: [{ id: '#atproto_pds', type: 'AtprotoPersonalDataServer', serviceEndpoint }],
+    });
+    expect(identityFromDocument(did, withPds('https://pds.example.com/')).pds).toBe('https://pds.example.com/');
+    for (const bad of [
+      'http://192.168.1.1',
+      'http://localhost:8080',
+      'https://user:pass@pds.example.com',
+      'https://pds.example.com/admin',
+      'https://pds.example.com?x=1',
+      'javascript:alert(1)',
+      'not a url',
+      { uri: 'https://pds.example.com' },
+    ]) {
+      expect(() => identityFromDocument(did, withPds(bad)), String(bad)).toThrow(/isn’t valid/);
+    }
+  });
+
   it('rejects a document for a different DID', () => {
     expect(() => identityFromDocument(did, { id: 'did:plc:other' })).toThrow();
   });

@@ -34,7 +34,7 @@ export async function resolveHandle(handle: string, signal?: AbortSignal): Promi
 interface DidDocument {
   id: string;
   alsoKnownAs?: string[];
-  service?: { id: string; type: string; serviceEndpoint: string }[];
+  service?: { id: string; type: string; serviceEndpoint: unknown }[];
 }
 
 export async function resolveDid(did: string, signal?: AbortSignal): Promise<Identity> {
@@ -48,12 +48,21 @@ export async function resolveDid(did: string, signal?: AbortSignal): Promise<Ide
   return identityFromDocument(did, (await res.json()) as DidDocument);
 }
 
+function isPdsUrl(value: unknown): value is string {
+  if (typeof value !== 'string' || !URL.canParse(value)) return false;
+  const url = new URL(value);
+  return url.protocol === 'https:' && !url.username && !url.password && url.origin === value.replace(/\/$/, '');
+}
+
 export function identityFromDocument(did: string, doc: DidDocument): Identity {
   if (doc.id !== did) throw new IdentityError('This account’s identity document doesn’t match.');
   const pds = doc.service?.find(
     (s) => (s.id === '#atproto_pds' || s.id === `${did}#atproto_pds`) && s.type === 'AtprotoPersonalDataServer',
   )?.serviceEndpoint;
   if (!pds) throw new IdentityError('This account has no data server.');
+  // The account controls this address and visitors' browsers will request it,
+  // so accept only what a real PDS looks like: an HTTPS origin.
+  if (!isPdsUrl(pds)) throw new IdentityError('This account’s data server address isn’t valid.');
   const handle = doc.alsoKnownAs?.find((a) => a.startsWith('at://'))?.slice('at://'.length);
   return { did, handle, pds };
 }
