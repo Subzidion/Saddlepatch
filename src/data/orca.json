@@ -58,7 +58,9 @@
       "series": "standard",
       "released": "2009-04-20",
       "description": "The first ORCA card design, issued when the system launched in April 2009.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card"
+      "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card",
+      "photo": "/standard-blue.webp",
+      "photoAlt": "The original ORCA card: a deep blue card with the white ORCA logo, an orca fin arcing over the word “orca”, at upper right, and thin red, blue, green and yellow lines sweeping across the lower half and fading to white as they flow right."
     },
     {
       "slug": "standard-black",
@@ -67,7 +69,9 @@
       "series": "standard",
       "released": "2022-10-05",
       "description": "The black card introduced with the next-generation ORCA system in 2022.",
-      "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card"
+      "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card",
+      "photo": "/standard-black.webp",
+      "photoAlt": "The current ORCA card: a black card with the white ORCA logo at upper right and a burst of rounded diagonal stripes in slate blue, teal, cream, orange and yellow rising from the lower left corner."
     },
     {
       "slug": "u-link",
@@ -84,42 +88,54 @@
       "plate": 17,
       "name": "2 Line",
       "series": "link-extension",
-      "released": "2024-04-27"
+      "released": "2024-04-27",
+      "photo": "/2-line.webp",
+      "photoAlt": "The 2 Line card: a strip of colourful flat illustrations across the top (city towers, a snowy mountain with shopping bags, tall striped sculptures, a park bench, a station canopy) beside an ORCA logo, and a navy lower half with “discover!” in white, its O a blue ring with a Link train bursting through, and “the new 2 Line”."
     },
     {
       "slug": "2-line-amazon",
       "plate": 18,
       "name": "2 Line (Amazon branded)",
       "series": "link-extension",
-      "released": "2024-04-27"
+      "released": "2024-04-27",
+      "photo": "/2-line-amazon.webp",
+      "photoAlt": "The 2 Line (Amazon branded) card: a strip of colourful flat illustrations across the top (city towers, a snowy mountain with shopping bags, tall striped sculptures, a park bench, a station canopy) beside an ORCA logo, a navy lower half with “discover!” in white, its O a blue ring with a Link train bursting through, “the new 2 Line”, and “Enjoy your first ride, provided by amazon” at lower right."
     },
     {
       "slug": "federal-way",
       "plate": 28,
       "name": "Federal Way",
       "series": "link-extension",
-      "released": "2025-12-06"
+      "released": "2025-12-06",
+      "photo": "/federal-way.webp",
+      "photoAlt": "The Federal Way card: a strip of colourful flat illustrations across the top (a snowy mountain over evergreens, a waterslide, a salmon, a Link train, a plane and control tower, an elevated station) beside an ORCA logo, and a navy lower half with “discover!” in white, its O a green ring with a Link train bursting through, and “South King County 1 Line”."
     },
     {
       "slug": "lynnwood",
       "plate": 21,
       "name": "Lynnwood (Amazon branded)",
       "series": "link-extension",
-      "released": "2024-08-30"
+      "released": "2024-08-30",
+      "photo": "/lynnwood.webp",
+      "photoAlt": "The Lynnwood (Amazon branded) card: a strip of colourful flat illustrations across the top (a Sounder train, a ferry, a bicycle, a bus, a snowy mountain, a Link train) beside an ORCA logo, a navy lower half with “choices!” in white, its O a green ring with a Link train bursting through, “1 Line offers more”, and “Enjoy your first ride, provided by amazon” at lower right."
     },
     {
       "slug": "redmond-microsoft",
       "plate": 23,
       "name": "Downtown Redmond (Microsoft branded)",
       "series": "link-extension",
-      "released": "2025-05-10"
+      "released": "2025-05-10",
+      "photo": "/redmond-microsoft.webp",
+      "photoAlt": "The Downtown Redmond (Microsoft branded) card: a strip of colourful flat illustrations across the top (a patio umbrella, a streetcar, a salmon, a windmill, a bicycle with a dog, white tent roofs) beside an ORCA logo, a navy lower half with “hellooo!” in white, one O a blue ring with a Link train bursting through, “welcome 2 redmond!”, and “Enjoy your first ride, provided by Microsoft” with the Microsoft logo at lower right."
     },
     {
       "slug": "redmond-rtc",
       "plate": 24,
       "name": "Downtown Redmond (Redmond Town Center branded)",
       "series": "link-extension",
-      "released": "2025-05-10"
+      "released": "2025-05-10",
+      "photo": "/redmond-rtc.webp",
+      "photoAlt": "The Downtown Redmond (Redmond Town Center branded) card: a strip of colourful flat illustrations across the top (a patio umbrella, a streetcar, a salmon, a windmill, a bicycle with a dog, white tent roofs) beside an ORCA logo, a navy lower half with “hellooo!” in white, one O a blue ring with a Link train bursting through, “welcome 2 redmond!”, and “Enjoy your first ride, provided by Redmond Town Center” with the RTC logo at lower right."
     },
     {
       "slug": "crosslake-connect",
@@ -193,7 +209,9 @@
       "plate": 12,
       "name": "Kitsap Transit 40 Years",
       "series": "anniversary",
-      "released": "2023-10-25"
+      "released": "2023-10-25",
+      "photo": "/kitsap-40-years.webp",
+      "photoAlt": "The Kitsap Transit 40 Years card: a dark green panel at left with a white ORCA logo, a round white badge reading “Connecting Communities 40 Years 1983–2023 Kitsap Transit” with a bus and a fast ferry, and black-and-white photos at right of people shaking hands beside an old bus above a passenger ferry on the water."
     },
     {
       "slug": "ct-50-years",
@@ -290,7 +308,9 @@
       "plate": 15,
       "name": "Swift Orange Line",
       "series": "swift",
-      "released": "2024-03-30"
+      "released": "2024-03-30",
+      "photo": "/swift-orange.webp",
+      "photoAlt": "The Swift Orange Line card: a pale blue patchwork of geometric tiles in blue, lime green and orange (arcs, stripes, leaves and triangles), with a white “OR” on an orange square at left and a blue ORCA logo at upper right."
     },
     {
       "slug": "swift-orange-staff",
@@ -315,7 +335,9 @@
       "plate": 20,
       "name": "King County Water Taxi",
       "series": "transit-agencies",
-      "released": "2024-06-10"
+      "released": "2024-06-10",
+      "photo": "/water-taxi.webp",
+      "photoAlt": "The King County Water Taxi card: a white catamaran water taxi glowing in low golden sunlight on dark water, with the Seattle skyline and Space Needle behind it, the King County Water Taxi logo at lower left and a white ORCA logo at lower right."
     },
     {
       "slug": "zip-shuttle",
