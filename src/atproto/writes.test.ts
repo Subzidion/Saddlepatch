@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Client } from '@atproto/lex';
-import { addOwned, addWanted, gotIt, NoteError, removeOwned, saveOwned } from './writes';
+import { addOwned, addWanted, ChangedElsewhereError, gotIt, NoteError, removeOwned, saveOwned } from './writes';
 
 // A tiny in-memory PDS: enough of createRecord, putRecord, deleteRecord,
 // getRecord and applyWrites to run the real Client against.
@@ -48,7 +48,10 @@ function fakePds() {
     },
   } as never);
   const get = (c: 'inventoryItem' | 'wishlistItem', k: string) => repo.get(uri(`app.saddlepatch.${c}`, `orca:${k}`));
-  return { client, get };
+  // Plants a record as another app might have written it.
+  const plant = (c: 'inventoryItem' | 'wishlistItem', k: string, value: Record<string, unknown>) =>
+    repo.set(uri(`app.saddlepatch.${c}`, `orca:${k}`), { $type: `app.saddlepatch.${c}`, ...value });
+  return { client, get, plant };
 }
 
 describe('writes', () => {
@@ -92,5 +95,45 @@ describe('writes', () => {
     expect(await gotIt(pds.client, 'storm', 1, 'ignored')).toBe(3);
     expect(pds.get('wishlistItem', 'storm')).toBeUndefined();
     expect(pds.get('inventoryItem', 'storm')).toMatchObject({ quantity: 3, note: 'First two from Westlake', createdAt });
+  });
+
+  describe('records another app wrote badly', () => {
+    const createdAt = '2026-12-01T00:00:00.000Z';
+    const bad = {
+      'a string quantity': { system: 'orca', design: 'u-link', quantity: '5', createdAt },
+      'no createdAt': { system: 'orca', design: 'u-link', quantity: 5 },
+      'the wrong design for its key': { system: 'orca', design: 'storm', quantity: 5, createdAt },
+    };
+    for (const [what, value] of Object.entries(bad)) {
+      it(`"I have this" replaces one with ${what}`, async () => {
+        const pds = fakePds();
+        pds.plant('inventoryItem', 'u-link', value);
+        await addOwned(pds.client, 'u-link', 2);
+        expect(pds.get('inventoryItem', 'u-link')).toMatchObject({ system: 'orca', design: 'u-link', quantity: 2 });
+      });
+
+      it(`"Got it" replaces one with ${what}, counting only the new copies`, async () => {
+        const pds = fakePds();
+        pds.plant('inventoryItem', 'u-link', value);
+        await addWanted(pds.client, 'u-link');
+        expect(await gotIt(pds.client, 'u-link', 1)).toBe(1);
+        expect(pds.get('wishlistItem', 'u-link')).toBeUndefined();
+        expect(pds.get('inventoryItem', 'u-link')).toMatchObject({ system: 'orca', design: 'u-link', quantity: 1 });
+      });
+    }
+
+    it('"I want this" replaces an unreadable wishlist record', async () => {
+      const pds = fakePds();
+      pds.plant('wishlistItem', 'u-link', { system: 'orca', design: 'u-link' });
+      await addWanted(pds.client, 'u-link', 'For the set');
+      expect(pds.get('wishlistItem', 'u-link')).toMatchObject({ design: 'u-link', note: 'For the set' });
+    });
+
+    it('a readable record the page did not know about is left alone', async () => {
+      const pds = fakePds();
+      pds.plant('inventoryItem', 'u-link', { system: 'orca', design: 'u-link', quantity: 7, createdAt });
+      await expect(addOwned(pds.client, 'u-link', 1)).rejects.toBeInstanceOf(ChangedElsewhereError);
+      expect(pds.get('inventoryItem', 'u-link')).toMatchObject({ quantity: 7 });
+    });
   });
 });

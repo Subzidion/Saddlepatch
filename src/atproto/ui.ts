@@ -4,12 +4,12 @@ import type { Status } from '../components/fg/Stamp';
 import { findEntry } from '../guide/data';
 import type { Collection } from './records';
 import { SessionEndedError } from './session';
-import { NoteError } from './writes';
+import { ChangedElsewhereError, NoteError } from './writes';
 
 // A readable message for a failed save.
 export function saveErrorMessage(e: unknown): string {
   console.error('Save failed:', e);
-  if (e instanceof NoteError || e instanceof SessionEndedError) return e.message;
+  if (e instanceof NoteError || e instanceof SessionEndedError || e instanceof ChangedElsewhereError) return e.message;
   if (e instanceof XrpcResponseError) {
     if (e.error === 'InvalidSwap') return 'This entry was changed somewhere else. Reload the page and try again.';
     return `The save was refused (${e.error}). Try again.`;
