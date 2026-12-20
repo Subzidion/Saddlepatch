@@ -106,7 +106,7 @@ Done when:
 - [x] A test account can sign in, and the consent screen asks only for the two Saddlepatch collections
 - [x] Changes appear in the user's repo and survive a page reload
 - [x] A signed-out visitor can open someone's page by handle
-- [ ] "Got it" works whether or not the card is already owned
+- [x] "Got it" works whether or not the card is already owned
 
 ### Phase 3: Launch
 
