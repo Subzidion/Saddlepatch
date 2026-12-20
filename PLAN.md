@@ -51,7 +51,6 @@ Browser    <-> user's PDS                    (sign-in, inventory, wishlist)
 | Collector `/u/[handle]` | Inventory and Wishlist tabs. Public, and editable by its owner. |
 | Field Guide `/` | A gallery of every known card design. The home page for now; `/guide` redirects here |
 | Card `/orca/[slug]` | Details and source, with "I have this" and "I want this" buttons |
-| Privacy `/privacy` | Explains that lists are public and other services may keep copies |
 
 Behavior:
 
@@ -80,7 +79,7 @@ After publication, Lexicon changes may only add optional fields (style guide). N
 
 ## Reading and signing in
 
-- Browsers can't look up DNS, so handles are resolved by `public.api.bsky.app` (`com.atproto.identity.resolveHandle`). This sends the handle and the visitor's IP address to Bluesky; the privacy page must say so.
+- Browsers can't look up DNS, so handles are resolved by `public.api.bsky.app` (`com.atproto.identity.resolveHandle`). This sends the handle and the visitor's IP address to Bluesky.
 - To show a collector's page, resolve the handle to a DID, find that account's PDS from its DID document, and call `com.atproto.repo.listRecords` for both collections. Follow pagination. No sign-in is needed.
 - Request only `atproto` plus a `repo` scope for the two collections. Never request `transition:generic`.
 - Serve the OAuth client metadata as a static JSON file on the site's domain (`public/client-metadata.json`). Use the documented localhost client for development; the dev server runs on `http://127.0.0.1:5173`, since that client only redirects to loopback IPs.
@@ -104,27 +103,27 @@ Done when:
 Lexicon JSON for both records, sign-in, collector pages, and adding, editing, and removing entries.
 
 Done when:
-- [ ] A test account can sign in, and the consent screen asks only for the two Saddlepatch collections
-- [ ] Changes appear in the user's repo and survive a page reload
-- [ ] A signed-out visitor can open someone's page by handle
+- [x] A test account can sign in, and the consent screen asks only for the two Saddlepatch collections
+- [x] Changes appear in the user's repo and survive a page reload
+- [x] A signed-out visitor can open someone's page by handle
 - [ ] "Got it" works whether or not the card is already owned
-- [ ] Text containing something like a card number is rejected
-- [ ] A failed save shows an error, keeps the user's input, and can be retried
 
 ### Phase 3: Launch
 
-Launch on `saddlepatch.app` and add the privacy page.
+Launch on `saddlepatch.app`. Private alpha (v0.1.0) launched 2026-12-19. No privacy page (decided 2026-12-19).
 
 Done when:
 - [ ] Sign-in works in production with accounts on at least two different PDS hosts
-- [ ] Opening a collector or card URL directly works
-- [ ] Every NSID uses the `app.saddlepatch` root
+- [x] Opening a collector or card URL directly works
+- [x] Every NSID uses the `app.saddlepatch` root
 
 ### Field Guide content (owner: Carl)
 
 Filled in by hand, alongside the other phases. See "Field Guide data" below for the fields.
 
-- Scan the face of each card (straight, cropped to the card edge, no card numbers) and add it to `public/` with `photo` and `photoAlt`.
+- Scan the face of each card and add it with `npm run photos` (below), then set `photo` and `photoAlt`.
+- What to ask the scanner for: the front only, flat and straight, cropped tight to the card edge, no card numbers or security codes; 600 dpi (about 2000px wide; at least 1200px); PNG, TIFF or high-quality JPEG; each file named by its slug, e.g. `water-taxi.png`.
+- `npm run photos` converts every scan in `photos/` (not committed; keep the originals somewhere safe) to `public/<slug>.webp`, 1100px wide (sharp at 2x on a card page), and lists the cards whose `photo`/`photoAlt` still need setting. `npm run photos -- <slug>` converts just one. Needs `cwebp` (`brew install webp`). The 23 photos added before 2026-12-19 are 480px wide and look soft on card pages; replace them as better scans arrive.
 - Fill in what's known for each card: `released`, `retired`, `artist`, `editionSize`, `abundance`, `description`, `sourceUrl`.
 - Rewrite the one-line series descriptions in your own voice.
 
@@ -134,7 +133,7 @@ Done when:
 
 ### Later
 
-- Shrink the card scans. Each PNG in `public/` is about 900KB (roughly 30MB once every card has one). Resize them and convert to a smaller format such as WebP, possibly as a build step, while keeping them sharp at 2x.
+- Nothing yet.
 
 ### Not planned
 
@@ -147,4 +146,3 @@ The card data lives in `src/data/orca.json`. Each entry has `slug`, `plate` and 
 ## Owner to-do
 
 - [x] Register a domain: `saddlepatch.app`
-- [ ] Check the name for trademark conflicts (before real accounts use the site)

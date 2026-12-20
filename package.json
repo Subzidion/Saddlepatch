@@ -13,7 +13,8 @@
     "pretest": "npm run lexicons",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "users": "node scripts/users.ts"
+    "users": "node scripts/users.ts",
+    "photos": "node scripts/photos.ts"
   },
   "dependencies": {
     "@atproto/oauth-client-browser": "^0.6.1",
