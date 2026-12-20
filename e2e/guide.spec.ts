@@ -87,7 +87,7 @@ test('masthead has the title, subtitle, and edition line', async ({ page }) => {
   const masthead = page.getByRole('banner');
   await expect(masthead.getByRole('link', { name: 'Saddlepatch' })).toBeVisible();
   await expect(masthead.getByText('Collecting the ORCA cards of Puget Sound')).toBeVisible();
-  await expect(masthead.getByText(/^Updated [A-Z][a-z]+ \d{4}\.$/)).toBeVisible();
+  await expect(masthead.getByText(/^34 cards tracked\. Updated [A-Z][a-z]+ \d{4}\.$/)).toBeVisible();
   await expect(masthead.getByRole('navigation')).toHaveCount(0);
 });
 

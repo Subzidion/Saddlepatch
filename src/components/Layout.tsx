@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router';
 import { AccountBar, SessionEndedNotice } from './AccountBar';
 import { UPDATED } from './fg/format';
+import { guide } from '../guide/data';
 
 // Scroll positions by history entry, so Back returns to where the reader was.
 const scrollPositions = new Map<string, number>();
@@ -82,7 +83,7 @@ export function Layout() {
           </p>
           <div className="masthead__edition">
             <p className="data-small">
-              Updated {UPDATED}.
+              {guide.length} cards tracked. Updated {UPDATED}.
             </p>
             <AccountBar />
           </div>
