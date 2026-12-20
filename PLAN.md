@@ -113,7 +113,7 @@ Done when:
 Launch on `saddlepatch.app`. Private alpha (v0.1.0) launched 2026-12-19. No privacy page (decided 2026-12-19).
 
 Done when:
-- [ ] Sign-in works in production with accounts on at least two different PDS hosts
+- [x] Sign-in works in production with accounts on at least two different PDS hosts
 - [x] Opening a collector or card URL directly works
 - [x] Every NSID uses the `app.saddlepatch` root
 
