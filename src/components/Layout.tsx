@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, Outlet, useLocation, useNavigationType } from 'react-router';
 import { AccountBar, SessionEndedNotice } from './AccountBar';
+import { ArrangeToggle } from './ArrangeToggle';
 import { UPDATED } from './fg/format';
 import { guide } from '../guide/data';
 
@@ -85,6 +86,7 @@ export function Layout() {
             <p className="data-small">
               {guide.length} cards tracked. Updated {UPDATED}.
             </p>
+            {pathname === '/' && <ArrangeToggle />}
             <AccountBar />
           </div>
         </div>

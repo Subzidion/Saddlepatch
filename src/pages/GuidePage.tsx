@@ -3,15 +3,16 @@ import { statusesFor } from '../atproto/ui';
 import { Ribbon } from '../components/fg/Ribbon';
 import { SpecimenPlate } from '../components/fg/SpecimenPlate';
 import { usePageTitle } from '../components/usePageTitle';
-import { families } from '../guide/data';
+import { useArrangement } from '../components/ArrangeToggle';
 
 export function GuidePage() {
   usePageTitle('');
   const { me } = useSession();
   const collection = me?.collection;
+  const current = useArrangement();
   return (
     <>
-      {families().map((f) => (
+      {current.families().map((f) => (
         <section key={f.id} className="family" aria-labelledby={`family-${f.id}`}>
           <header className="family__head">
             <h2 className="section" id={`family-${f.id}`}>

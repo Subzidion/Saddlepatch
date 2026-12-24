@@ -25,6 +25,14 @@ export interface Family {
   plates: GuideEntry[];
 }
 
+// One way to arrange the index into sections. To add another (rarity, say),
+// add an entry to `arrangements`; the index page picks it up.
+export interface Arrangement {
+  id: string;
+  label: string;
+  families: () => Family[];
+}
+
 // Families for the index, in plate order: each family's plates ascend, and
 // families are ordered by their lowest plate. Designs with no series yet are
 // grouped last.
@@ -49,7 +57,39 @@ export function families(): Family[] {
   return unclassified.plates.length ? [...ordered, unclassified] : ordered;
 }
 
-const releasedYear = (e: GuideEntry) => (e.released ? Number(e.released.slice(0, 4)) : undefined);
+// One section per release year, oldest first. Plates follow release dates,
+// so plate order is date order within each year. Undated cards go last.
+export function years(): Family[] {
+  const groups = new Map<number, Family>();
+  const undated: Family = {
+    id: 'undated',
+    name: 'Release date not yet known',
+    plates: [],
+  };
+  for (const e of guide) {
+    const year = releasedYear(e);
+    if (year === undefined) {
+      undated.plates.push(e);
+      continue;
+    }
+    if (!groups.has(year)) groups.set(year, { id: `year-${year}`, name: String(year), plates: [] });
+    groups.get(year)!.plates.push(e);
+  }
+  const ordered = [...groups.entries()].sort(([a], [b]) => a - b).map(([, f]) => f);
+  return undated.plates.length ? [...ordered, undated] : ordered;
+}
+
+// The first is the default.
+export const arrangements: Arrangement[] = [
+  { id: 'series', label: 'Series', families },
+  { id: 'date', label: 'Date', families: years },
+];
+
+export const findArrangement = (id: string | null) => arrangements.find((a) => a.id === id) ?? arrangements[0];
+
+function releasedYear(e: GuideEntry): number | undefined {
+  return e.released ? Number(e.released.slice(0, 4)) : undefined;
+}
 
 // "2009–2022" once retired, otherwise the release year ("2016"), or
 // undefined if unknown.

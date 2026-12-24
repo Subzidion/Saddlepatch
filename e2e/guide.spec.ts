@@ -38,6 +38,31 @@ test('the index shows every design once, grouped into families', async ({ page }
   expect((await plateNumbers(page)).toSorted((a, b) => a - b)).toEqual(guide.map((e) => e.plate));
 });
 
+test('the index can be arranged by date, and the choice stays in the address', async ({ page }) => {
+  await page.goto('/');
+  const arrange = page.getByRole('group', { name: 'Arrange by' });
+  await expect(arrange.getByRole('button', { name: 'Series' })).toHaveAttribute('aria-pressed', 'true');
+
+  await arrange.getByRole('button', { name: 'Date' }).click();
+  await expect(page).toHaveURL(/\?by=date$/);
+  await expect(arrange.getByRole('button', { name: 'Date' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(plates(page)).toHaveCount(TOTAL);
+
+  // One section per release year, oldest first; all plates in ascending order.
+  const years = [...new Set(guide.filter((e) => e.released).map((e) => e.released!.slice(0, 4)))].toSorted();
+  const headings = await page.locator('section.family h2').allTextContents();
+  expect(headings.slice(0, years.length)).toEqual(years);
+  const nums = await plateNumbers(page);
+  expect(nums).toEqual(nums.toSorted((a, b) => a - b));
+
+  await page.reload();
+  await expect(page.locator('section.family h2').first()).toHaveText(years[0]);
+
+  await arrange.getByRole('button', { name: 'Series' }).click();
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page.getByRole('region', { name: data.series[0].name })).toBeVisible();
+});
+
 test('plates show only the data they have', async ({ page }) => {
   await page.goto('/');
   const original = page.locator('.fg-plate', { hasText: 'Original ORCA card' });

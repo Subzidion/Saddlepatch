@@ -128,7 +128,6 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2) var(--space-5);
   border-top: 3px double var(--ink);
   border-bottom: var(--stroke-hair) solid var(--rule);
@@ -137,6 +136,30 @@ main {
 
 .masthead__edition p {
   margin: 0;
+}
+
+/* The account links keep to the right end of whichever row they land on.
+   On a phone the count fills the first row; the toggle and "Sign in" share
+   the second. */
+.masthead__edition .account-bar {
+  margin-left: auto;
+}
+
+/* The home page's "Arrange by" toggle: text buttons like the account links;
+   the chosen one is set in ink without the underline. */
+.arrange {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.arrange .fg-btn--text {
+  font-size: 13px;
+}
+
+.arrange .fg-btn--text[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: none;
 }
 
 @media (max-width: 640px) {
