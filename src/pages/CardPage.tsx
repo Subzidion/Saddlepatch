@@ -51,6 +51,10 @@ export function CardPage() {
     notes.push(['Population', <span className="fg-value">{entry.distributed.toLocaleString('en-US')} handed out</span>]);
   }
   if (entry.generation) notes.push(['Generation', `Gen ${entry.generation}`]);
+  if (entry.available !== undefined) {
+    notes.push(['Availability', entry.available ? 'Still distributed' : 'No longer distributed']);
+  }
+  if (entry.distribution) notes.push(['Distribution', entry.distribution]);
   // Cards without their own description get a generic one from their series.
   const series = findSeries(entry.series);
   notes.push(['Description', entry.description ?? (series ? `One of the ${series.name}.` : 'An ORCA card design.')]);

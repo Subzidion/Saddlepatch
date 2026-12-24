@@ -34,6 +34,8 @@ export interface GuideEntry {
   distributed?: number; // cards handed out, when fewer than were printed
   // ORCA card generation: 1 up to the black standard card (Oct 2022), 2 from it on.
   generation?: Generation;
+  available?: boolean; // still being distributed? Omit if unknown.
+  distribution?: string; // where or how you could get it, e.g. "In person at Metro's Pass Sales Office"
   description?: string;
   sourceUrl?: string;
   photo?: string; // path under public/, e.g. "/u-link.webp"; fronts only
@@ -76,6 +78,8 @@ const DESIGN_KEYS = new Set([
   'editionSize',
   'distributed',
   'generation',
+  'available',
+  'distribution',
   'description',
   'sourceUrl',
   'photo',
@@ -228,7 +232,7 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
         at('retired must not be before the release year.');
       }
     }
-    for (const key of ['agency', 'artist', 'description'] as const) {
+    for (const key of ['agency', 'artist', 'distribution', 'description'] as const) {
       if (e[key] !== undefined && !nonEmptyString(e[key])) {
         at(`${key} must be a non-empty string if present.`);
       }
@@ -245,6 +249,9 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
     }
     if (e.generation !== undefined && e.generation !== 1 && e.generation !== 2) {
       at('generation must be 1 or 2.');
+    }
+    if (e.available !== undefined && typeof e.available !== 'boolean') {
+      at('available must be true or false if present.');
     }
     if (e.photo !== undefined) {
       if (typeof e.photo !== 'string' || !PHOTO_PATTERN.test(e.photo) || e.photo.includes('..')) {

@@ -28,6 +28,8 @@ describe('validateFieldGuide', () => {
         editionSize: 100,
         distributed: 40,
         generation: 1,
+        available: false,
+        distribution: 'By mail',
         description: 'Words.',
         sourceUrl: 'https://example.org/card',
       }),
@@ -85,6 +87,8 @@ describe('validateFieldGuide', () => {
     expect(errorsFor({ ...ok, distributed: 0 })).toHaveLength(1);
     expect(errorsFor({ ...ok, editionSize: 100, distributed: 101 })).toHaveLength(1);
     expect(errorsFor({ ...ok, generation: 3 })).toHaveLength(1);
+    expect(errorsFor({ ...ok, distribution: '' })).toHaveLength(1);
+    expect(errorsFor({ ...ok, available: 'yes' })).toHaveLength(1);
     expect(errorsFor({ ...ok, latin: 'Orcinus transitus' })).toHaveLength(1);
     expect(errorsFor({ ...ok, description: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 0 })).toHaveLength(1);
