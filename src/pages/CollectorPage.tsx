@@ -50,6 +50,8 @@ export function CollectorPage() {
   const handle = normalizeHandle(useParams().handle ?? '');
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'wishlist' ? 'wishlist' : 'inventory';
+  // Inventory only: ?show=extras keeps just the cards with spare copies.
+  const extras = tab === 'inventory' && params.get('show') === 'extras';
   usePageTitle(`@${handle}`);
 
   const { me } = useSession();
@@ -123,11 +125,39 @@ export function CollectorPage() {
         {!collection ? (
           <p className="body muted">Loading.</p>
         ) : tab === 'inventory' ? (
-          <LifeList
-            entries={owned}
-            empty={isOwner ? 'Nothing in your inventory yet. Add cards from their pages.' : 'No cards recorded.'}
-            render={(e) => <OwnedRow key={e.slug} entry={e} isOwner={isOwner} />}
-          />
+          <>
+            {owned.length > 0 && (
+              <div className="arrange collector__show" role="group" aria-labelledby="show-label">
+                <span className="data-small" id="show-label">
+                  Show
+                </span>
+                {([false, true] as const).map((x) => (
+                  <button
+                    key={String(x)}
+                    type="button"
+                    aria-pressed={x === extras}
+                    className="fg-btn fg-btn--text label"
+                    onClick={() => setParams(x ? { show: 'extras' } : {}, { replace: true })}
+                  >
+                    {x ? 'Extras' : 'All'}
+                  </button>
+                ))}
+              </div>
+            )}
+            <LifeList
+              entries={extras ? owned.filter((e) => e.quantity > 1) : owned}
+              empty={
+                owned.length > 0
+                  ? isOwner
+                    ? 'You have no spare copies. Cards you own more than one of appear here.'
+                    : 'No spare copies recorded.'
+                  : isOwner
+                    ? 'Nothing in your inventory yet. Add cards from their pages.'
+                    : 'No cards recorded.'
+              }
+              render={(e) => <OwnedRow key={e.slug} entry={e} isOwner={isOwner} />}
+            />
+          </>
         ) : (
           <LifeList
             entries={wanted}

@@ -145,8 +145,9 @@ main {
   margin-left: auto;
 }
 
-/* The home page's "Arrange by" toggle: text buttons like the account links;
-   the chosen one is set in ink without the underline. */
+/* The home page's "Arrange by" toggle, and the collector page's "Show"
+   toggle: text buttons like the account links; the chosen one is set in ink
+   without the underline. */
 .arrange {
   display: flex;
   align-items: center;
@@ -553,6 +554,10 @@ main {
   display: flex;
   gap: var(--space-3);
   margin-bottom: var(--space-5);
+}
+
+.collector__show {
+  margin-bottom: var(--space-4);
 }
 
 /* The life list: one compact row per card, in plate order (README §8). */
