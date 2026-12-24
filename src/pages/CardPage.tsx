@@ -58,15 +58,7 @@ export function CardPage() {
   // Cards without their own description get a generic one from their series.
   const series = findSeries(entry.series);
   notes.push(['Description', entry.description ?? (series ? `One of the ${series.name}.` : 'An ORCA card design.')]);
-  if (entry.sourceUrl) {
-    notes.push([
-      'Source',
-      <a className="fg-btn fg-btn--text" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
-        {new URL(entry.sourceUrl).hostname.replace(/^www\./, '')}
-        <span className="visually-hidden"> (opens in a new tab)</span>
-      </a>,
-    ]);
-  }
+  // Sources are not shown for now; they're kept in sourceUrl and RESEARCH.md.
 
   // An open book: the plate on the left page, the notes on the right.
   return (

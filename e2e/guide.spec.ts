@@ -129,10 +129,8 @@ test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('SEA26 World Cup');
   await expect(page.getByText('030 / 034')).toBeVisible();
   await expect(page.getByText('27,000')).toBeVisible();
-  await expect(page.getByRole('link', { name: /info\.myorca\.com/ })).toHaveAttribute(
-    'href',
-    'https://info.myorca.com/news/sea26-orca-card/',
-  );
+  // Sources are kept in RESEARCH.md, not shown on card pages.
+  await expect(page.getByRole('link', { name: /info\.myorca\.com/ })).toHaveCount(0);
 
   await page.goto('/orca/rapidride-g');
   await expect(page.locator('.fg-plate__running')).toHaveText('RapidRide Launch Cards');
