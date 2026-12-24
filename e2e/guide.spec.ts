@@ -140,8 +140,9 @@ test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
 
   await page.goto('/orca/olympic-college');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Olympic College');
-  // Cards without a description get a generic one from their series.
-  await expect(page.getByRole('region', { name: 'Card details' })).toContainText('One of the Miscellaneous Cards.');
+  // Every card now has its own description; cards added without one fall back
+  // to a generic line from their series ("One of the Miscellaneous Cards.").
+  await expect(page.getByRole('region', { name: 'Card details' })).toContainText('Ride Transit Challenge at Olympic College');
   // Empty data fields are hidden, not shown as "—".
   await expect(page.locator('.fg-plate__data .fg-label')).toHaveText(['Series', 'Released', 'Rarity']);
   await expect(page.locator('.fg-plate__data')).toContainText('Sep 23, 2019');
