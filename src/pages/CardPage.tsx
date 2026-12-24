@@ -41,10 +41,16 @@ export function CardPage() {
   // The current schema's fields. The guide's own headings (field marks,
   // range, season, similar species) need data we don't have yet.
   const notes: [string, ReactNode][] = [];
+  if (entry.agency) notes.push(['Agency', entry.agency]);
   if (entry.artist) notes.push(['Artist', entry.artist]);
   if (entry.editionSize) {
-    notes.push(['Edition', <span className="fg-value">{entry.editionSize.toLocaleString('en-US')} printed</span>]);
+    const printed = `${entry.editionSize.toLocaleString('en-US')} printed`;
+    const handedOut = entry.distributed ? `, ${entry.distributed.toLocaleString('en-US')} handed out` : '';
+    notes.push(['Population', <span className="fg-value">{printed + handedOut}</span>]);
+  } else if (entry.distributed) {
+    notes.push(['Population', <span className="fg-value">{entry.distributed.toLocaleString('en-US')} handed out</span>]);
   }
+  if (entry.generation) notes.push(['Generation', `Gen ${entry.generation}`]);
   // Cards without their own description get a generic one from their series.
   const series = findSeries(entry.series);
   notes.push(['Description', entry.description ?? (series ? `One of the ${series.name}.` : 'An ORCA card design.')]);

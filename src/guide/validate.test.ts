@@ -23,8 +23,11 @@ describe('validateFieldGuide', () => {
         abundance: 3,
         released: '2023-03-20',
         retired: 2024,
+        agency: 'Sound Transit',
         artist: 'Someone',
         editionSize: 100,
+        distributed: 40,
+        generation: 1,
         description: 'Words.',
         sourceUrl: 'https://example.org/card',
       }),
@@ -78,6 +81,10 @@ describe('validateFieldGuide', () => {
     for (const released of ['2023', '2023-02', '2024-02-29']) expect(errorsFor({ ...ok, released })).toEqual([]);
     expect(errorsFor({ ...ok, editionSize: 0 })).toHaveLength(1);
     expect(errorsFor({ ...ok, artist: '' })).toHaveLength(1);
+    expect(errorsFor({ ...ok, agency: '' })).toHaveLength(1);
+    expect(errorsFor({ ...ok, distributed: 0 })).toHaveLength(1);
+    expect(errorsFor({ ...ok, editionSize: 100, distributed: 101 })).toHaveLength(1);
+    expect(errorsFor({ ...ok, generation: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, latin: 'Orcinus transitus' })).toHaveLength(1);
     expect(errorsFor({ ...ok, description: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 0 })).toHaveLength(1);

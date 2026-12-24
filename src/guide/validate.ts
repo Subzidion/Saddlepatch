@@ -10,6 +10,7 @@
 // Abundance levels, 1 = abundant … 6 = unobtanium.
 export const ABUNDANCE = ['Abundant', 'Common', 'Uncommon', 'Scarce', 'Rare', 'Unobtanium'] as const;
 export type Abundance = 1 | 2 | 3 | 4 | 5 | 6;
+export type Generation = 1 | 2;
 
 export interface Series {
   id: string;
@@ -27,8 +28,12 @@ export interface GuideEntry {
   // month or year is known. Plates are numbered in this order.
   released?: string;
   retired?: number; // year
+  agency?: string; // who issued it, e.g. "Sound Transit"; joint issues as "A & B"
   artist?: string;
-  editionSize?: number;
+  editionSize?: number; // cards printed
+  distributed?: number; // cards handed out, when fewer than were printed
+  // ORCA card generation: 1 up to the black standard card (Oct 2022), 2 from it on.
+  generation?: Generation;
   description?: string;
   sourceUrl?: string;
   photo?: string; // path under public/, e.g. "/u-link.webp"; fronts only
@@ -66,8 +71,11 @@ const DESIGN_KEYS = new Set([
   'abundance',
   'released',
   'retired',
+  'agency',
   'artist',
   'editionSize',
+  'distributed',
+  'generation',
   'description',
   'sourceUrl',
   'photo',
@@ -220,13 +228,23 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
         at('retired must not be before the release year.');
       }
     }
-    for (const key of ['artist', 'description'] as const) {
+    for (const key of ['agency', 'artist', 'description'] as const) {
       if (e[key] !== undefined && !nonEmptyString(e[key])) {
         at(`${key} must be a non-empty string if present.`);
       }
     }
     if (e.editionSize !== undefined && (!Number.isInteger(e.editionSize) || (e.editionSize as number) < 1)) {
       at('editionSize must be a positive whole number.');
+    }
+    if (e.distributed !== undefined) {
+      if (!Number.isInteger(e.distributed) || (e.distributed as number) < 1) {
+        at('distributed must be a positive whole number.');
+      } else if (Number.isInteger(e.editionSize) && (e.distributed as number) > (e.editionSize as number)) {
+        at('distributed must not be more than editionSize.');
+      }
+    }
+    if (e.generation !== undefined && e.generation !== 1 && e.generation !== 2) {
+      at('generation must be 1 or 2.');
     }
     if (e.photo !== undefined) {
       if (typeof e.photo !== 'string' || !PHOTO_PATTERN.test(e.photo) || e.photo.includes('..')) {
