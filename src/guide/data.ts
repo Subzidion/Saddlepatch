@@ -1,5 +1,5 @@
 import raw from '../data/orca.json';
-import type { FieldGuide, GuideEntry, Series } from './validate';
+import { ABUNDANCE, type FieldGuide, type GuideEntry, type Series } from './validate';
 
 // The JSON is validated at build time by the plugin in vite.config.ts.
 const data = raw as FieldGuide;
@@ -25,7 +25,7 @@ export interface Family {
   plates: GuideEntry[];
 }
 
-// One way to arrange the index into sections. To add another (rarity, say),
+// One way to arrange the index into sections. To add another (by artist, say),
 // add an entry to `arrangements`; the index page picks it up.
 export interface Arrangement {
   id: string;
@@ -79,10 +79,27 @@ export function years(): Family[] {
   return undated.plates.length ? [...ordered, undated] : ordered;
 }
 
+// One section per abundance level, rarest first. Unrated cards go last.
+export function rarities(): Family[] {
+  const levels = ABUNDANCE.map((name, i) => ({ level: i + 1, id: `abundance-${i + 1}`, name }));
+  const sections: Family[] = levels.toReversed().map(({ level, id, name }) => ({
+    id,
+    name,
+    plates: guide.filter((e) => e.abundance === level),
+  }));
+  const unrated: Family = {
+    id: 'unrated',
+    name: 'Abundance not yet rated',
+    plates: guide.filter((e) => !e.abundance),
+  };
+  return [...sections, unrated].filter((f) => f.plates.length);
+}
+
 // The first is the default.
 export const arrangements: Arrangement[] = [
   { id: 'series', label: 'Series', families },
   { id: 'date', label: 'Date', families: years },
+  { id: 'rarity', label: 'Rarity', families: rarities },
 ];
 
 export const findArrangement = (id: string | null) => arrangements.find((a) => a.id === id) ?? arrangements[0];

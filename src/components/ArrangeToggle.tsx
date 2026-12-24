@@ -8,7 +8,7 @@ export function useArrangement() {
   return findArrangement(params.get('by'));
 }
 
-// "Arrange by Series · Date" on the masthead's edition line, home page only.
+// "Arrange by Series · Date · Rarity" on the masthead's edition line, home page only.
 export function ArrangeToggle() {
   const [, setParams] = useSearchParams();
   const current = useArrangement();

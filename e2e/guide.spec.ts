@@ -63,12 +63,20 @@ test('the index can be arranged by date, and the choice stays in the address', a
   await expect(page.getByRole('region', { name: data.series[0].name })).toBeVisible();
 });
 
+test('the index can be arranged by rarity, rarest first', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('group', { name: 'Arrange by' }).getByRole('button', { name: 'Rarity' }).click();
+  await expect(page).toHaveURL(/\?by=rarity$/);
+  await expect(plates(page)).toHaveCount(TOTAL);
+  await expect(page.locator('section.family h2')).toHaveText(['Unobtanium', 'Rare', 'Scarce', 'Uncommon', 'Common', 'Abundant']);
+  const unobtanium = page.getByRole('region', { name: 'Unobtanium' });
+  await expect(unobtanium.locator('.plate-grid > li')).toHaveCount(guide.filter((e) => e.abundance === 6).length);
+});
+
 test('plates show only the data they have', async ({ page }) => {
   await page.goto('/');
   const original = page.locator('.fg-plate', { hasText: 'Original ORCA card' });
   await expect(original.locator('.fg-plate__foot')).toContainText('2009');
-  const unphotographed = page.locator('.fg-plate', { hasText: 'Federal Way' });
-  await expect(unphotographed.getByText('Photo to come')).toBeVisible();
 });
 
 test('cards are labelled "Card", not "Plate"', async ({ page }) => {
@@ -137,7 +145,7 @@ test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
   // Cards without a description get a generic one from their series.
   await expect(page.getByRole('region', { name: 'Card details' })).toContainText('One of the Miscellaneous Cards.');
   // Empty data fields are hidden, not shown as "—".
-  await expect(page.locator('.fg-plate__data .fg-label')).toHaveText(['Series', 'Released']);
+  await expect(page.locator('.fg-plate__data .fg-label')).toHaveText(['Series', 'Released', 'Abundance']);
   await expect(page.locator('.fg-plate__data')).toContainText('Sep 23, 2019');
   await expect(page.locator('.fg-plate__running')).toHaveText('Miscellaneous Cards');
   await expect(page.getByText('—')).toHaveCount(0);

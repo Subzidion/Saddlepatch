@@ -1,11 +1,11 @@
-// Punch-hole abundance meter: ● ○ ○ ○ common → ● ● ● ● accidental.
-const LEVELS = ['common', 'uncommon', 'rare', 'accidental'] as const;
+import { ABUNDANCE, type Abundance } from '../../guide/validate';
 
-export function Punch({ level }: { level: 1 | 2 | 3 | 4 }) {
+// Punch-hole abundance meter: ● ○ ○ ○ ○ ○ abundant → ● ● ● ● ● ● unobtanium.
+export function Punch({ level }: { level: Abundance }) {
   return (
-    <span className="fg-punch" role="img" aria-label={`Abundance: ${LEVELS[level - 1]}`}>
-      {[1, 2, 3, 4].map((n) => (
-        <i key={n} className={n <= level ? 'on' : undefined} />
+    <span className="fg-punch" role="img" aria-label={`Abundance: ${ABUNDANCE[level - 1].toLowerCase()}`}>
+      {ABUNDANCE.map((_, i) => (
+        <i key={i} className={i < level ? 'on' : undefined} />
       ))}
     </span>
   );

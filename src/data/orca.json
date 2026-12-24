@@ -56,6 +56,7 @@
       "plate": 1,
       "name": "Original ORCA card",
       "series": "standard",
+      "abundance": 1,
       "released": "2009-04-20",
       "description": "The first ORCA card design, issued when the system launched in April 2009.",
       "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card",
@@ -67,6 +68,7 @@
       "plate": 9,
       "name": "Current ORCA card",
       "series": "standard",
+      "abundance": 1,
       "released": "2022-10-05",
       "description": "The black card introduced with the next-generation ORCA system in 2022.",
       "sourceUrl": "https://en.wikipedia.org/wiki/ORCA_card",
@@ -78,6 +80,7 @@
       "plate": 2,
       "name": "U-Link",
       "series": "link-extension",
+      "abundance": 5,
       "released": "2016-03-19",
       "description": "Issued for the opening of the University Link Extension.",
       "photo": "/u-link.webp",
@@ -88,6 +91,7 @@
       "plate": 17,
       "name": "2 Line",
       "series": "link-extension",
+      "abundance": 3,
       "released": "2024-04-27",
       "photo": "/2-line.webp",
       "photoAlt": "The 2 Line card: a strip of colourful flat illustrations across the top (city towers, a snowy mountain with shopping bags, tall striped sculptures, a park bench, a station canopy) beside an ORCA logo, and a navy lower half with “discover!” in white, its O a blue ring with a Link train bursting through, and “the new 2 Line”."
@@ -95,17 +99,19 @@
     {
       "slug": "2-line-amazon",
       "plate": 18,
-      "name": "2 Line (Amazon branded)",
+      "name": "2 Line (Amazon)",
       "series": "link-extension",
+      "abundance": 4,
       "released": "2024-04-27",
       "photo": "/2-line-amazon.webp",
-      "photoAlt": "The 2 Line (Amazon branded) card: a strip of colourful flat illustrations across the top (city towers, a snowy mountain with shopping bags, tall striped sculptures, a park bench, a station canopy) beside an ORCA logo, a navy lower half with “discover!” in white, its O a blue ring with a Link train bursting through, “the new 2 Line”, and “Enjoy your first ride, provided by amazon” at lower right."
+      "photoAlt": "The 2 Line (Amazon) card: a strip of colourful flat illustrations across the top (city towers, a snowy mountain with shopping bags, tall striped sculptures, a park bench, a station canopy) beside an ORCA logo, a navy lower half with “discover!” in white, its O a blue ring with a Link train bursting through, “the new 2 Line”, and “Enjoy your first ride, provided by amazon” at lower right."
     },
     {
       "slug": "federal-way",
       "plate": 28,
       "name": "Federal Way",
       "series": "link-extension",
+      "abundance": 3,
       "released": "2025-12-06",
       "photo": "/federal-way.webp",
       "photoAlt": "The Federal Way card: a strip of colourful flat illustrations across the top (a snowy mountain over evergreens, a waterslide, a salmon, a Link train, a plane and control tower, an elevated station) beside an ORCA logo, and a navy lower half with “discover!” in white, its O a green ring with a Link train bursting through, and “South King County 1 Line”."
@@ -113,35 +119,39 @@
     {
       "slug": "lynnwood",
       "plate": 21,
-      "name": "Lynnwood (Amazon branded)",
+      "name": "Lynnwood (Amazon)",
       "series": "link-extension",
+      "abundance": 3,
       "released": "2024-08-30",
       "photo": "/lynnwood.webp",
-      "photoAlt": "The Lynnwood (Amazon branded) card: a strip of colourful flat illustrations across the top (a Sounder train, a ferry, a bicycle, a bus, a snowy mountain, a Link train) beside an ORCA logo, a navy lower half with “choices!” in white, its O a green ring with a Link train bursting through, “1 Line offers more”, and “Enjoy your first ride, provided by amazon” at lower right."
+      "photoAlt": "The Lynnwood (Amazon) card: a strip of colourful flat illustrations across the top (a Sounder train, a ferry, a bicycle, a bus, a snowy mountain, a Link train) beside an ORCA logo, a navy lower half with “choices!” in white, its O a green ring with a Link train bursting through, “1 Line offers more”, and “Enjoy your first ride, provided by amazon” at lower right."
     },
     {
       "slug": "redmond-microsoft",
       "plate": 23,
-      "name": "Downtown Redmond (Microsoft branded)",
+      "name": "Downtown Redmond (Microsoft)",
       "series": "link-extension",
+      "abundance": 3,
       "released": "2025-05-10",
       "photo": "/redmond-microsoft.webp",
-      "photoAlt": "The Downtown Redmond (Microsoft branded) card: a strip of colourful flat illustrations across the top (a patio umbrella, a streetcar, a salmon, a windmill, a bicycle with a dog, white tent roofs) beside an ORCA logo, a navy lower half with “hellooo!” in white, one O a blue ring with a Link train bursting through, “welcome 2 redmond!”, and “Enjoy your first ride, provided by Microsoft” with the Microsoft logo at lower right."
+      "photoAlt": "The Downtown Redmond (Microsoft) card: a strip of colourful flat illustrations across the top (a patio umbrella, a streetcar, a salmon, a windmill, a bicycle with a dog, white tent roofs) beside an ORCA logo, a navy lower half with “hellooo!” in white, one O a blue ring with a Link train bursting through, “welcome 2 redmond!”, and “Enjoy your first ride, provided by Microsoft” with the Microsoft logo at lower right."
     },
     {
       "slug": "redmond-rtc",
       "plate": 24,
-      "name": "Downtown Redmond (Redmond Town Center branded)",
+      "name": "Downtown Redmond (Redmond Town Center)",
       "series": "link-extension",
+      "abundance": 5,
       "released": "2025-05-10",
       "photo": "/redmond-rtc.webp",
-      "photoAlt": "The Downtown Redmond (Redmond Town Center branded) card: a strip of colourful flat illustrations across the top (a patio umbrella, a streetcar, a salmon, a windmill, a bicycle with a dog, white tent roofs) beside an ORCA logo, a navy lower half with “hellooo!” in white, one O a blue ring with a Link train bursting through, “welcome 2 redmond!”, and “Enjoy your first ride, provided by Redmond Town Center” with the RTC logo at lower right."
+      "photoAlt": "The Downtown Redmond (Redmond Town Center) card: a strip of colourful flat illustrations across the top (a patio umbrella, a streetcar, a salmon, a windmill, a bicycle with a dog, white tent roofs) beside an ORCA logo, a navy lower half with “hellooo!” in white, one O a blue ring with a Link train bursting through, “welcome 2 redmond!”, and “Enjoy your first ride, provided by Redmond Town Center” with the RTC logo at lower right."
     },
     {
       "slug": "crosslake-connect",
       "plate": 29,
-      "name": "Crosslake Connect (Microsoft branded)",
+      "name": "Crosslake Connect (Microsoft)",
       "series": "link-extension",
+      "abundance": 4,
       "released": "2026-03-28",
       "photo": "/crosslake-connect.webp",
       "photoAlt": "The Crosslake Connect card: a Link train crossing the water beneath a city skyline across the top, a navy lower half with “connect” in white with a green-and-blue N, “Two new stations. Two lines. One system.”, and “This connection provided by Microsoft” at lower right."
@@ -151,6 +161,7 @@
       "plate": 3,
       "name": "Special Olympics",
       "series": "special-events",
+      "abundance": 6,
       "released": "2018-06",
       "photo": "/special-olympics.webp",
       "photoAlt": "The Special Olympics card: deep blue-violet face, a teal and purple flame-shaped logo over “Special Olympics USA Games Seattle 2018” at left, “RISE WITH US.” in large faded letters, and “July 01-06 2018” at lower right."
@@ -160,6 +171,7 @@
       "plate": 6,
       "name": "Storm",
       "series": "special-events",
+      "abundance": 6,
       "released": "2019-05-25",
       "photo": "/storm.webp",
       "photoAlt": "The Storm card: navy face with a large yellow “S” in a yellow ring at center, yellow hash marks on either side, and a white ORCA logo at lower right."
@@ -169,6 +181,7 @@
       "plate": 4,
       "name": "Mariners",
       "series": "special-events",
+      "abundance": 2,
       "released": "2018-07-20",
       "photo": "/mariners.webp",
       "photoAlt": "The Mariners card: a white home jersey with “MARINERS” in navy and teal across the buttons and a compass-rose logo, above a navy band reading “Take me out to the ballgame!”."
@@ -178,6 +191,7 @@
       "plate": 30,
       "name": "SEA26 World Cup",
       "series": "special-events",
+      "abundance": 1,
       "released": "2026-05-28",
       "artist": "Alison Bremner",
       "editionSize": 27000,
@@ -191,6 +205,7 @@
       "plate": 7,
       "name": "Link 10 Years",
       "series": "anniversary",
+      "abundance": 4,
       "released": "2019-07-18",
       "photo": "/link-10-years.webp",
       "photoAlt": "The Link 10 Years card: a grid of bright blocks with the Space Needle, a coffee cup, a sailboat, Mount Rainier, a plane, a fare reader and an orca around “LINK LIGHT RAIL 10 years!”, a Link train along the bottom."
@@ -200,6 +215,7 @@
       "plate": 10,
       "name": "Sounder 20 Years",
       "series": "anniversary",
+      "abundance": 4,
       "released": "2023-01",
       "photo": "/sounder-20-years.webp",
       "photoAlt": "The Sounder 20 Years card: a grid of bright blocks with a clock tower, mountain, bridge, stadium, Ferris wheel and racehorse around “SOUNDER 20 years!”, a Sounder train along the bottom."
@@ -209,6 +225,7 @@
       "plate": 12,
       "name": "Kitsap Transit 40 Years",
       "series": "anniversary",
+      "abundance": 2,
       "released": "2023-10-25",
       "photo": "/kitsap-40-years.webp",
       "photoAlt": "The Kitsap Transit 40 Years card: a dark green panel at left with a white ORCA logo, a round white badge reading “Connecting Communities 40 Years 1983–2023 Kitsap Transit” with a bus and a fast ferry, and black-and-white photos at right of people shaking hands beside an old bus above a passenger ferry on the water."
@@ -218,6 +235,7 @@
       "plate": 31,
       "name": "Community Transit 50th Anniversary",
       "series": "anniversary",
+      "abundance": 2,
       "released": "2026-06-17",
       "photo": "/ct-50-years.webp",
       "photoAlt": "The Community Transit 50th Anniversary card: a blue-toned waterfront town with mountains behind, a train along the shore, a blue bus at a crosswalk, the white “50 ct” logo at upper right."
@@ -227,6 +245,7 @@
       "plate": 32,
       "name": "Community Transit 50th Anniversary – AquaSox",
       "series": "anniversary",
+      "abundance": 2,
       "released": "2026-08-16",
       "photo": "/ct-50-years-aquasox.webp",
       "photoAlt": "The Community Transit 50th Anniversary – AquaSox card: a ballpark at dusk under mountains and light towers, crowds and balloons outside, a “PLAY BALL!” sign and a blue bus at lower right, the white “50 ct” logo at upper left."
@@ -236,6 +255,7 @@
       "plate": 34,
       "name": "Sound Move 30th Anniversary",
       "series": "anniversary",
+      "abundance": 5,
       "released": "2026-11-20",
       "photo": "/sound-move-30-years.webp",
       "photoAlt": "The Sound Move 30th Anniversary card: pale green face, a large “30” filled with a regional transit map and archive photos of a train, a bus and a station, “Sound Move 1996–2026” at upper right."
@@ -245,6 +265,7 @@
       "plate": 13,
       "name": "RapidRide G Line",
       "series": "rapidride",
+      "abundance": 2,
       "released": "2023-12-06",
       "artist": "Yasiman Ahsani",
       "description": "Made for the G Line, which connects Madison Valley, First Hill, and downtown Seattle. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
@@ -257,6 +278,7 @@
       "plate": 11,
       "name": "RapidRide H Line",
       "series": "rapidride",
+      "abundance": 3,
       "released": "2023-03-20",
       "artist": "Jovita Mercado",
       "description": "Made for the H Line, which connects Delridge, White Center, and Burien. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
@@ -269,6 +291,7 @@
       "plate": 14,
       "name": "RapidRide I Line",
       "series": "rapidride",
+      "abundance": 2,
       "released": "2023-12-06",
       "artist": "Rey Daoed",
       "description": "Drawn from sketches and pictures of passengers made on the bus, in RapidRide's colors, with the image flipped vertically. One of three youth-artist designs; about 9,000 cards were distributed across all three.",
@@ -281,6 +304,7 @@
       "plate": 27,
       "name": "Washington State Ferries Boop",
       "series": "boop",
+      "abundance": 3,
       "released": "2025-10-04",
       "photo": "/wsf-boop.webp",
       "photoAlt": "The Washington State Ferries Boop card: a round, smiling black-and-white orca in front of a green-and-white ferry, with Mount Rainier under an orange sunset sky across the water."
@@ -290,6 +314,7 @@
       "plate": 33,
       "name": "Pierce Boop",
       "series": "boop",
+      "abundance": 3,
       "released": "2026-08-29",
       "photo": "/pierce-boop.webp",
       "photoAlt": "The Pierce Boop card: a round, winking black-and-white orca beside “Your Ride To Summer” in white script with a starburst, over a blue pattern of transit icons, “PierceTransit” at lower left."
@@ -299,6 +324,7 @@
       "plate": 5,
       "name": "Swift Green Line",
       "series": "swift",
+      "abundance": 4,
       "released": "2019-03-24",
       "photo": "/swift-green.webp",
       "photoAlt": "The Swift Green Line card: pale blue mountains behind a Swift Green Line station sign, a cyclist, a family and a commuter on the platform, and the front of a white Swift bus with a blue swoosh at right."
@@ -308,6 +334,7 @@
       "plate": 15,
       "name": "Swift Orange Line",
       "series": "swift",
+      "abundance": 4,
       "released": "2024-03-30",
       "photo": "/swift-orange.webp",
       "photoAlt": "The Swift Orange Line card: a pale blue patchwork of geometric tiles in blue, lime green and orange (arcs, stripes, leaves and triangles), with a white “OR” on an orange square at left and a blue ORCA logo at upper right."
@@ -317,6 +344,7 @@
       "plate": 16,
       "name": "Swift Orange Line (Staff Version)",
       "series": "swift",
+      "abundance": 5,
       "released": "2024-03-30",
       "photo": "/swift-orange-staff.webp",
       "photoAlt": "The Swift Orange Line (Staff Version) card: pale blue face with a smiling white Swift bus with a blue swoosh, a smiling umbrella in the rain, a sun, a rainbow, a cyclist, winding blue roads and a person on a bench at a stop, and a white ORCA logo at upper right."
@@ -326,6 +354,7 @@
       "plate": 19,
       "name": "Pierce Runner",
       "series": "transit-agencies",
+      "abundance": 3,
       "released": "2024-05",
       "photo": "/pierce-runner.webp",
       "photoAlt": "The Pierce Runner card: bright green face covered in pale green transit icons — vans, buses, bikes, trees, houses, whales and map pins — with the PierceTransit wordmark at center and a white ORCA logo at lower right."
@@ -335,6 +364,7 @@
       "plate": 20,
       "name": "King County Water Taxi",
       "series": "transit-agencies",
+      "abundance": 4,
       "released": "2024-06-10",
       "photo": "/water-taxi.webp",
       "photoAlt": "The King County Water Taxi card: a white catamaran water taxi glowing in low golden sunlight on dark water, with the Seattle skyline and Space Needle behind it, the King County Water Taxi logo at lower left and a white ORCA logo at lower right."
@@ -344,6 +374,7 @@
       "plate": 22,
       "name": "Zip Shuttle",
       "series": "transit-agencies",
+      "abundance": 5,
       "released": "2024-12",
       "photo": "/zip-shuttle.webp",
       "photoAlt": "The Zip Shuttle card: a small white “ZIP” van driving over striped green hills under a yellow sun, with stylized trees, purple and blue hills in the foreground and a dark ORCA logo at lower left."
@@ -353,6 +384,7 @@
       "plate": 26,
       "name": "Ride Everett Transit",
       "series": "transit-agencies",
+      "abundance": 2,
       "released": "2025-07-24",
       "photo": "/everett-transit.webp",
       "photoAlt": "The Ride Everett Transit card: the front of a red Everett Transit bus with “RIDE ET!” on its sign and a red bike on the rack, beside “Connecting people to life.” and the winged ET logo, on a pale teal skyline."
@@ -362,6 +394,7 @@
       "plate": 8,
       "name": "Olympic College",
       "series": "miscellaneous",
+      "abundance": 6,
       "released": "2019-09-23",
       "photo": "/olympic-college.webp",
       "photoAlt": "The Olympic College card: an orange “RIDE TRANSIT” banner over a teal Kitsap Transit bus at left and smiling students on a bus at right, with “READY. SET. RIDE!” and the Olympic College and Kitsap Transit logos."
@@ -371,6 +404,7 @@
       "plate": 25,
       "name": "Diversity",
       "series": "miscellaneous",
+      "abundance": 2,
       "released": "2025-06-18",
       "photo": "/diversity.webp",
       "photoAlt": "The Diversity card: a bright patchwork of quilt-like triangles and squares in many patterns and colors, with “orca better together” in white at upper left and the King County Metro logo at lower right."

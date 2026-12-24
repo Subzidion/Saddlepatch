@@ -81,7 +81,7 @@ describe('validateFieldGuide', () => {
     expect(errorsFor({ ...ok, latin: 'Orcinus transitus' })).toHaveLength(1);
     expect(errorsFor({ ...ok, description: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 0 })).toHaveLength(1);
-    expect(errorsFor({ ...ok, abundance: 5 })).toHaveLength(1);
+    expect(errorsFor({ ...ok, abundance: 7 })).toHaveLength(1);
     expect(errorsFor({ ...ok, released: '2022-10-05', retired: 2020 })).toHaveLength(1);
   });
 

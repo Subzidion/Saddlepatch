@@ -7,6 +7,10 @@
 // existing ones are never renumbered. Every other field can be added or
 // edited at any time.
 
+// Abundance levels, 1 = abundant … 6 = unobtanium.
+export const ABUNDANCE = ['Abundant', 'Common', 'Uncommon', 'Scarce', 'Rare', 'Unobtanium'] as const;
+export type Abundance = 1 | 2 | 3 | 4 | 5 | 6;
+
 export interface Series {
   id: string;
   name: string;
@@ -18,7 +22,7 @@ export interface GuideEntry {
   plate: number;
   name: string;
   series?: string; // a Series id
-  abundance?: 1 | 2 | 3 | 4; // 1 = common … 4 = accidental
+  abundance?: Abundance; // 1 = abundant … 6 = unobtanium
   // First public release: "2024-04-27", or "2024-05" / "2026" when only the
   // month or year is known. Plates are numbered in this order.
   released?: string;
@@ -203,8 +207,8 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
     if (e.series !== undefined && (typeof e.series !== 'string' || !seriesIds.has(e.series))) {
       at('series must be the id of an entry in "series".');
     }
-    if (e.abundance !== undefined && ![1, 2, 3, 4].includes(e.abundance as number)) {
-      at('abundance must be 1 (common), 2, 3, or 4 (accidental).');
+    if (e.abundance !== undefined && ![1, 2, 3, 4, 5, 6].includes(e.abundance as number)) {
+      at('abundance must be 1 (abundant) to 6 (unobtanium).');
     }
     if (e.released !== undefined && !isReleased(e.released, maxYear)) {
       at(`released must be a real date written YYYY-MM-DD, YYYY-MM or YYYY, from ${FIRST_YEAR} to ${maxYear}.`);
