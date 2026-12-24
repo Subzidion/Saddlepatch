@@ -15,6 +15,7 @@ Where the facts in `src/data/orca.json` come from, and what is still unknown.
 - **transitcards.xyz** (compiled by eli fessler; last updated May 14, 2025) is the source of agencies, print runs and most artists, unless a card says otherwise. The site is a published Google Sheet; a snapshot is in [`research/transitcards-orca-2025-05-14.csv`](research/transitcards-orca-2025-05-14.csv).
   - <https://transitcards.xyz/orca/> · [archived](https://web.archive.org/web/20260506234221/https://transitcards.xyz/orca/)
   - <https://docs.google.com/spreadsheets/d/e/2PACX-1vS7-fUTY2jYuIUSHoe29e7hcMcFOhDpQ_8HjoSah13iZ9MYs-VjgohMUQCv-E4rZP_rcH9Tbf5E9zFY/pubhtml?gid=0&single=true> · [archived](https://web.archive.org/web/20261224044826/https://docs.google.com/spreadsheets/d/e/2PACX-1vS7-fUTY2jYuIUSHoe29e7hcMcFOhDpQ_8HjoSah13iZ9MYs-VjgohMUQCv-E4rZP_rcH9Tbf5E9zFY/pubhtml?gid=0&single=true)
+- **Branded cards**: the print run is the number of cards the sponsor agreed to buy in the ORCA approval PDF ("<Brand> is prepared to purchase N promotional ORCA Cards…").
 - **Generation** follows Carl's rule: Gen 1 for everything released before the black standard card (Oct 5, 2022), Gen 2 for it and everything after. Exceptions are noted on the card (Sounder 20 Years).
 
 ## Cards
@@ -123,6 +124,9 @@ Sources:
 
 Notes:
 
+- From the Sound Transit news release (May 2, 2019): "To celebrate the 2018 WNBA Championship, a one-time Sounder game day train will run to the Storm’s home opener at Angel of the Winds Arena in Everett, Wash. on Saturday, May 25." "Fans who RSVP to the Sounder game day train will be eligible to receive a limited edition Storm-branded ORCA card as well as the Opening Day t-shirt. The first 250 passengers will receive a pre-loaded ORCA card with one round-trip Sounder fare."
+- "Due to construction of Climate Pledge Arena" is from Carl. The release mentions the Storm's "relocation process" and "temporary home arenas". In 2019 the arena was KeyArena, being rebuilt; it reopened as Climate Pledge Arena in 2021.
+- The release's 250 matches the sheet's "250 distributed". Availability: no longer distributed, since it was a one-time event.
 - Sheet note: Designed by Force 10 Hoops LLC (Seattle Storm ownership group).
 
 ### 007 Link 10 Years (`link-10-years`)
@@ -285,11 +289,15 @@ Sheet: available April 27, 2024; circulation 20,000; agency Sound Transit.
 
 Sources:
 
-- <https://info.myorca.com/wp-content/uploads/2024-03-12-Approve-promotional-ORCA-Card-design-with-Amazon-logo.pdf> · [archived](https://web.archive.org/web/20240523184018/https://info.myorca.com/wp-content/uploads/2024-03-12-Approve-promotional-ORCA-Card-design-with-Amazon-logo.pdf) · [saved copy](research/sources/pdfs/2024-03-12-Approve-promotional-ORCA-Card-design-with-Amazon-logo.pdf)
 - <https://www.soundtransit.org/discover2line/events> · [archived](https://web.archive.org/web/20260328230827/https://www.soundtransit.org/discover2line/events)
+
+Notes:
+
+- The sheet cites the March 12, 2024 approval PDF for this card, but that PDF approves the design with the Amazon logo. It's now listed under 2 Line (Amazon).
 
 Open questions:
 
+- Print run: the sheet's 20,000 may belong to the Amazon card, since the PDF has Amazon buying 20,000 cards. If so, this card's print run is unknown.
 - Unknown: artist.
 
 ### 018 2 Line (Amazon) (`2-line-amazon`)
@@ -298,10 +306,20 @@ Sheet: available Summer 2024; (not publicly available); circulation 5,000; agenc
 
 Sources:
 
-- <https://www.instagram.com/p/C8FYfD2v5-F/>
+- <https://www.instagram.com/p/C8FYfD2v5-F/> — not archived yet. Text: "To date, Amazon has committed to donating up to 20K preloaded ORCA cards for both the 2 Line opening and the 1 Line extension to Lynnwood opening later this summer. Additionally, this batch of 5K ORCA cards are being distributed amongst a variety of nonprofit organizations and CBOs."
+- <https://info.myorca.com/wp-content/uploads/2024-03-12-Approve-promotional-ORCA-Card-design-with-Amazon-logo.pdf> · [archived](https://web.archive.org/web/20240523184018/https://info.myorca.com/wp-content/uploads/2024-03-12-Approve-promotional-ORCA-Card-design-with-Amazon-logo.pdf) · [saved copy](research/sources/pdfs/2024-03-12-Approve-promotional-ORCA-Card-design-with-Amazon-logo.pdf)
+- <https://www.aboutamazon.com/news/community/amazon-seattle-bellevue-puget-sound-news> — "As part of the 2 Line opening and Amazon’s hands-on approach to supporting mass transit, we will provide up to 15,000 pre-loaded ORCA cards to members of the community to promote ridership and support increased public transit access for the community." · [archived](https://web.archive.org/web/20261208193100/https://www.aboutamazon.com/news/community/amazon-seattle-bellevue-puget-sound-news)
+- Private source, via Carl (Dec 2026); quoted below.
+
+Notes:
+
+- Print run: 15,000, Amazon's "up to 15,000" commitment on aboutamazon.com. It fits the Instagram post's "up to 20K" for both Amazon cards, minus Lynnwood's 5,000. The March 2024 PDF's 20,000 was the original plan, before Lynnwood took 5,000.
+- The approval PDF's purchase, which is not this card's print run: "Amazon is prepared to purchase 20,000 promotional ORCA Cards that are pre-loaded with $6.50 (a $190,000 value)"
+- Private source: "[The cards] were given out to non-profits serving low income populations as part of the 2 Line opening. We did 2,500 with $5 loaded on each to make light rail accessible." The guide uses 2,500 as the number handed out. The $5 doesn't match the PDF's $6.50 per card.
 
 Open questions:
 
+- The post's "batch of 5K" handed out to non-profits disagrees with the private source's 2,500. The guide uses 2,500 handed out.
 - Unknown: artist.
 
 ### 019 Pierce Runner (`pierce-runner`)
@@ -327,6 +345,15 @@ Sources:
 
 - <https://kingcountymetro.blog/2024/06/10/orca-card-ahoy-limited-edition-cards-celebrating-king-county-water-taxi-available/> · [archived](https://web.archive.org/web/20250813051927/https://kingcountymetro.blog/2024/06/10/orca-card-ahoy-limited-edition-cards-celebrating-king-county-water-taxi-available/)
 - <https://twitter.com/KingCountyMetro/status/1800288648727867881> · [saved copy](research/sources/tweets/1800288648727867881.md)
+- <https://content.govdelivery.com/accounts/WAKING/bulletins/3e555fc> — King County bulletin: "The introduction of the first-ever midday Vashon Water Taxi sailings last year" · [archived](https://web.archive.org/web/20260420192035/https://content.govdelivery.com/accounts/WAKING/bulletins/3e555fc)
+
+Notes:
+
+- Print run: 700, confirmed by the King County Metro blog post (June 10, 2024).
+- Availability: no longer distributed. The sheet says it was available "June 10, 2024 – Late Sept. 2024".
+- Distribution from the blog post: "The cards are available at Metro’s Pass Sale Office, while supplies last."
+- Description, first sentence: "first-ever midday" from the King County bulletin above; "weekday" from Carl. The blog post says the cards were issued "in celebration of the arrival of summer and in preparation of midday service to Vashon starting July 1" and features the M/V Doc Maynard.
+- Description, second sentence, from the same post: "This ORCA card is the first to feature water transit and the first to have a QR code on the back. The QR code will allow riders to receive water taxi information and schedules."
 
 Open questions:
 
@@ -339,12 +366,16 @@ Sheet: available August 30, 2024; circulation 5,000 (Originally 20,000 planned?)
 Sources:
 
 - <https://twitter.com/AtomicTaco/status/1800446479926165651> · [saved copy](research/sources/tweets/1800446479926165651.md)
-- <https://www.instagram.com/p/C8FYfD2v5-F/>
+- <https://www.instagram.com/p/C8FYfD2v5-F/> — not archived yet. Text: "To date, Amazon has committed to donating up to 20K preloaded ORCA cards for both the 2 Line opening and the 1 Line extension to Lynnwood opening later this summer. Additionally, this batch of 5K ORCA cards are being distributed amongst a variety of nonprofit organizations and CBOs."
 - <https://info.myorca.com/wp-content/uploads/2024-06-11-Approve-ORCA-Promotional-Card-Art-with-Amazon-Logo-Lynnwood-Link.pdf> · [archived](https://web.archive.org/web/20261224045743/https://info.myorca.com/wp-content/uploads/2024-06-11-Approve-ORCA-Promotional-Card-Art-with-Amazon-Logo-Lynnwood-Link.pdf) · [saved copy](research/sources/pdfs/2024-06-11-Approve-ORCA-Promotional-Card-Art-with-Amazon-Logo-Lynnwood-Link.pdf)
+
+Notes:
+
+- Print run from the sponsor's purchase in the approval PDF: "Amazon is prepared to purchase 5,000 promotional ORCA Cards that are pre-loaded with $6.50 (a $47,500 value)"
 
 Open questions:
 
-- Print run: the sheet says "5,000 (Originally 20,000 planned?)". The guide uses 5,000.
+- The Instagram post's "up to 20K" for both Amazon cards suggests Lynnwood's 5,000 is part of the same commitment as 2 Line (Amazon).
 - Unknown: artist.
 
 ### 022 Zip Shuttle (`zip-shuttle`)
@@ -368,6 +399,10 @@ Sources:
 
 - <https://info.myorca.com/wp-content/uploads/2025-01-14-Approve-promotional-ORCA-Card-design-Microsoft.pdf> · [archived](https://web.archive.org/web/20250119092353/https://info.myorca.com/wp-content/uploads/2025-01-14-Approve-promotional-ORCA-Card-design-Microsoft.pdf) · [saved copy](research/sources/pdfs/2025-01-14-Approve-promotional-ORCA-Card-design-Microsoft.pdf)
 
+Notes:
+
+- Print run from the sponsor's purchase in the approval PDF: "Microsoft is prepared to purchase 1666 promotional ORCA Cards, at $3.00 each, that are pre-loaded with $6"
+
 Open questions:
 
 - Unknown: artist.
@@ -379,6 +414,10 @@ Sheet: available May 10, 2025; circulation 500; agency Sound Transit.
 Sources:
 
 - <https://info.myorca.com/wp-content/uploads/2025-01-14-Approve-promotional-ORCA-Card-design-Redmond-Town-Center.pdf> · [archived](https://web.archive.org/web/20250119092407/https://info.myorca.com/wp-content/uploads/2025-01-14-Approve-promotional-ORCA-Card-design-Redmond-Town-Center.pdf) · [saved copy](research/sources/pdfs/2025-01-14-Approve-promotional-ORCA-Card-design-Redmond-Town-Center.pdf)
+
+Notes:
+
+- Print run from the sponsor's purchase in the approval PDF: "Redmond Town Center is prepared to purchase 500 promotional ORCA Cards, at $3.00 each, that are pre-loaded with $6"
 
 Open questions:
 
@@ -436,6 +475,7 @@ Notes:
 
 Open questions:
 
+- Sponsor approval PDF: not found yet. Its purchase count would give the print run. Not on info.myorca.com as of Dec 24, 2026; it may be in a Joint Board meeting packet.
 - Unknown: artist, print run.
 
 ### 030 SEA26 World Cup (`world-cup-2026`)
@@ -443,6 +483,10 @@ Open questions:
 Sources:
 
 - <https://info.myorca.com/news/sea26-orca-card/> — linked from the card page · [archived](https://web.archive.org/web/20261104045914/https://info.myorca.com/news/sea26-orca-card/)
+
+Notes:
+
+- Description, first sentence, from Carl: "to celebrate Seattle’s status as a host city in the 2026 World Cup."
 
 Open questions:
 
