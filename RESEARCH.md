@@ -65,12 +65,12 @@ What the card pass left open, where the guide rests on inference or a single sou
 
 ### Inferred or thin
 
-- **Availability inferred from one-time events** (no source says they're gone): Special Olympics, Storm, Swift Green Line, Link 10 Years, Olympic College, Sounder 20 Years, Swift Orange Line, Federal Way, Crosslake Connect, SEA26 World Cup, Community Transit 50th – AquaSox and Sound Move 30. Kitsap Transit 40 Years is "assumed no longer available". Leftovers can turn up, as with U-Link and Mariners.
+- **Availability inferred from one-time events** (no source says they're gone): Special Olympics, Storm, Swift Green Line, Link 10 Years, Olympic College, Sounder 20 Years, Swift Orange Line, Federal Way, Crosslake Connect and Sound Move 30. Kitsap Transit 40 Years is "assumed no longer available". Leftovers can turn up, as with U-Link and Mariners.
 - **Descriptions taken from the card's artwork,** not a source: Ride Everett Transit, both Boop cards, and Diversity's "ORCA better together".
 - **General knowledge without a source:** Pierce Runner (Runner is Pierce Transit's on-demand service); Kitsap Transit's founding in 1983; Sound Move as the plan "voters approved" in 1996, which came from a search summary and isn't confirmed on the page.
 - **From Carl only:** Water Taxi "weekday"; Storm "construction of Climate Pledge Arena"; the Original ORCA card's distribution (TVMs only, though the card was also sold at other outlets later); the opening-day handouts for 2 Line, Lynnwood, both Downtown Redmond cards and Crosslake Connect; Sounder 20 as Gen 1.
-- **Fan or secondhand sources:** the Special Olympics pass dates (a fan tweet that says "presumably"); the Mariners July 2018 details (a fan tweet, kept off the card); Diversity's distribution and artist (a LinkedIn repost seen through a search summary).
-- **Small inferences in distribution text:** Swift Green Line "by mail" (from "we'll send you"); Swift Orange Line block party at Edmonds College (from the article's directions); Lynnwood and Downtown Redmond handout dates taken from the release dates; which Community Transit 50th design was handed out at which event.
+- **Fan or secondhand sources:** the discorders' reports on SEA26 World Cup and the Community Transit 50th cards (later handouts, the RideStore, the Regional Business Passport); the Special Olympics pass dates (a fan tweet that says "presumably"); the Mariners July 2018 details (a fan tweet, kept off the card); Diversity's distribution and artist (a LinkedIn repost seen through a search summary).
+- **Small inferences in distribution text:** Swift Green Line "by mail" (from "we'll send you"); Swift Orange Line block party at Edmonds College (from the article's directions); Lynnwood and Downtown Redmond handout dates taken from the release dates; where each Community Transit 50th design was handed out beyond the events discorders named.
 - **Single-source print runs from the transitcards.xyz sheet:** U-Link (1,500), Mariners (4,000), Swift Green Line (3,900), Swift Orange Line (5,000), Swift Orange Line Staff (1,000), Zip Shuttle (3,000), the three RapidRide cards (3,000 each) and Storm (500 printed). The branded cards' print runs are the sponsor's purchase, which may differ from what was printed.
 - **Generation:** set by release date, apart from Sounder 20. Mariners may have Gen 2 reprints from later giveaways.
 - **Swift Orange Line (Staff Version):** the Transit Trivia Night date is May 10, 2025 on the sheet and May 13 on the archived page, and the page doesn't say which card it gave out.
@@ -660,13 +660,14 @@ Sources:
 - <https://kingcountymetro.blog/2026/05/29/behind-the-scenes-of-the-limited-edition-sea26-orca-card/> — King County Metro blog, May 29, 2026 · [archived](https://web.archive.org/web/20261224072928/https://kingcountymetro.blog/2026/05/29/behind-the-scenes-of-the-limited-edition-sea26-orca-card/)
 - <https://www.soundtransit.org/blog/platform/world-cup-coming-to-your-commute> — Sound Transit blog: "The day before each match, Sound Transit will begin loading a limited amount of commemorative ORCA cards into ticket vending machines (TVMs) at select stations across the region." "ORCA cards purchased from TVMs have a $5 minimum fare purchase." · [archived](https://web.archive.org/web/20260712152129/https://www.soundtransit.org/blog/platform/world-cup-coming-to-your-commute)
 - <https://www.soundtransit.org/blog/lifestyle/win-big-pinehurst-opening-celebration> — Sound Transit blog: "a limited number of the coveted commemorative FIFA ORCA cards on hand for everyone who enters to win, while supplies last" · [archived](https://web.archive.org/web/20261224073532/https://www.soundtransit.org/blog/lifestyle/win-big-pinehurst-opening-celebration)
+- Transit collectors' Discord ("discorders"), Dec 23–24, 2026; quoted without usernames: "world cup cards are certainly still being distributed occasionally (most recently during st shop popup)"
 
 Notes:
 
 - Description, first sentence, from Carl: "to celebrate Seattle’s status as a host city in the 2026 World Cup."
 - Agency and distribution from the King County Metro blog: "Led by King County Metro in partnership with 4Culture, this ORCA card was designed by local artist Alison Bremner." "These cards will be available to transit riders throughout the games, primarily distributed by agencies during events and at customer service locations." The post lists Everett Transit, King County Metro, Kitsap Transit, Sound Transit, ORCA, City of Seattle and the World Cup Local Organizing Committee.
-- Availability: no longer distributed, inferred because the games are over (approved by Carl).
 - TVM and Pinehurst distribution from the two Sound Transit blog posts above. The symbol marking TVMs that had the cards is from Carl.
+- Availability corrected: still handed out occasionally after the games, per discorders (most recently a Sound Transit Shop pop-up). The earlier "no longer distributed" was an inference from the games ending.
 
 Open questions:
 
@@ -678,12 +679,14 @@ Sources:
 
 - <https://www.communitytransit.org/about/50th-anniversary> — Community Transit: "Visit us at one of the events below to tour our mobile museum, pick up a 50th Anniversary ORCA card"; events listed through Tulalip Lights and Ice, Dec 12, 2026; "Community Transit began service in 1976" · [archived](https://web.archive.org/web/20261015125023/https://www.communitytransit.org/about/50th-anniversary)
 - <https://mymltnews.com/celebrate-community-transits-50th-anniversary-at-evergreen-state-fair-on-aug-30/> — "Pick up a 50th Anniversary commemorative ORCA card (while supplies last)" at the Evergreen State Fair, Aug 30, 2026 · [archived](https://web.archive.org/web/20261224073958/https://mymltnews.com/celebrate-community-transits-50th-anniversary-at-evergreen-state-fair-on-aug-30/)
+- Transit collectors' Discord ("discorders"), Dec 23–24, 2026; quoted without usernames: "ct50 aquasox has also been distributed after the game as well, i think it was fair on 44th in lynnwood, and also some private ct events (i think there's a yard visit)"; "Both [CT50 cards] were distributed rather freely during the LCCS ridestore bluebell event"; "i've just asked ridestore once and they gave them"; "though by that point they no longer contain rbps (Regional business pass, preloaded pass good for transit on everything except WSF)"
 
 Notes:
 
 - Agency (Community Transit) inferred from the card's name.
-- Agency confirmed by the Community Transit page (no longer just inferred). No source says which design was handed out where; Carl approved the assumption that the AquaSox card was only at the Aug 16 game and the base card at the other events.
-- Availability: still handed out at 50th anniversary events as of Dec 2026.
+- Agency confirmed by the Community Transit page (no longer just inferred). No source says which design was handed out where; The earlier assumption that the AquaSox card was only at the Aug 16 game was wrong: per discorders, it was also handed out afterwards (the Fair on 44th in Lynnwood, the RideStore's Bluebell event at LCCS, and the RideStore on request). Private Community Transit events such as a yard visit were mentioned with "i think", so they're left off the card.
+- Availability: still handed out at 50th anniversary events as of Dec 2026, and from the RideStore on request (discorders).
+- Early cards were preloaded with a Regional Business Passport (good on everything except WSF); later ones weren't (discorders). When that changed is unknown, so it's not on the card.
 
 Open questions:
 
@@ -695,11 +698,13 @@ Sources:
 
 - <https://lynnwoodtimes.com/2026/07/14/community-50/> — Lynnwood Times, July 14, 2026: AquaSox game on Aug 16, 1,000 free tickets, "Take home a commemorative ORCA card." · [archived](https://web.archive.org/web/20261224074106/https://lynnwoodtimes.com/2026/07/14/community-50/)
 - <https://www.communitytransit.org/about/50th-anniversary> — Community Transit: "Visit us at one of the events below to tour our mobile museum, pick up a 50th Anniversary ORCA card"; events listed through Tulalip Lights and Ice, Dec 12, 2026; "Community Transit began service in 1976" · [archived](https://web.archive.org/web/20261015125023/https://www.communitytransit.org/about/50th-anniversary)
+- Transit collectors' Discord ("discorders"), Dec 23–24, 2026; quoted without usernames: "ct50 aquasox has also been distributed after the game as well, i think it was fair on 44th in lynnwood, and also some private ct events (i think there's a yard visit)"; "Both [CT50 cards] were distributed rather freely during the LCCS ridestore bluebell event"; "i've just asked ridestore once and they gave them"; "though by that point they no longer contain rbps (Regional business pass, preloaded pass good for transit on everything except WSF)"
 
 Notes:
 
 - Agency (Community Transit) inferred from the card's name.
-- Agency confirmed by the Community Transit page (no longer just inferred). No source says which design was handed out where; Carl approved the assumption that the AquaSox card was only at the Aug 16 game and the base card at the other events.
+- Agency confirmed by the Community Transit page (no longer just inferred). No source says which design was handed out where; The earlier assumption that the AquaSox card was only at the Aug 16 game was wrong: per discorders, it was also handed out afterwards (the Fair on 44th in Lynnwood, the RideStore's Bluebell event at LCCS, and the RideStore on request). Private Community Transit events such as a yard visit were mentioned with "i think", so they're left off the card.
+- Early cards were preloaded with a Regional Business Passport (good on everything except WSF); later ones weren't (discorders). When that changed is unknown, so it's not on the card.
 
 Open questions:
 
