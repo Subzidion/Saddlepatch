@@ -73,6 +73,18 @@ test('the index can be arranged by rarity, rarest first', async ({ page }) => {
   await expect(unobtanium.locator('.plate-grid > li')).toHaveCount(guide.filter((e) => e.abundance === 6).length);
 });
 
+test('the index can be arranged by availability, still distributed first', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('group', { name: 'Arrange by' }).getByRole('button', { name: 'Availability' }).click();
+  await expect(page).toHaveURL(/\?by=availability$/);
+  await expect(plates(page)).toHaveCount(TOTAL);
+  await expect(page.locator('section.family h2').first()).toHaveText('Still distributed');
+  const still = page.getByRole('region', { name: 'Still distributed' });
+  await expect(still.locator('.plate-grid > li')).toHaveCount(guide.filter((e) => e.available === true).length);
+  const sometimes = page.getByRole('region', { name: 'Sometimes available' });
+  await expect(sometimes.locator('.plate-grid > li')).toHaveCount(guide.filter((e) => typeof e.available === 'string').length);
+});
+
 test('plates show only the data they have', async ({ page }) => {
   await page.goto('/');
   const original = page.locator('.fg-plate', { hasText: 'Original ORCA card' });

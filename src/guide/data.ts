@@ -95,11 +95,29 @@ export function rarities(): Family[] {
   return [...sections, unrated].filter((f) => f.plates.length);
 }
 
+// Still distributed first, then cards handed out now and then (their
+// availability is a phrase), then retired ones. Unknown cards go last.
+export function availabilities(): Family[] {
+  const sections: Family[] = [
+    { id: 'available', name: 'Still distributed', plates: guide.filter((e) => e.available === true) },
+    {
+      id: 'sometimes',
+      name: 'Sometimes available',
+      description: 'Handed out now and then; see each card for where.',
+      plates: guide.filter((e) => typeof e.available === 'string'),
+    },
+    { id: 'unavailable', name: 'No longer distributed', plates: guide.filter((e) => e.available === false) },
+    { id: 'availability-unknown', name: 'Availability not yet known', plates: guide.filter((e) => e.available === undefined) },
+  ];
+  return sections.filter((f) => f.plates.length);
+}
+
 // The first is the default.
 export const arrangements: Arrangement[] = [
   { id: 'series', label: 'Series', families },
   { id: 'date', label: 'Date', families: years },
   { id: 'rarity', label: 'Rarity', families: rarities },
+  { id: 'availability', label: 'Availability', families: availabilities },
 ];
 
 export const findArrangement = (id: string | null) => arrangements.find((a) => a.id === id) ?? arrangements[0];
