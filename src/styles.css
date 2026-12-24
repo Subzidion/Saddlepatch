@@ -145,8 +145,7 @@ main {
   margin-left: auto;
 }
 
-/* The home page's "Arrange by" toggle, and the collector page's "Show"
-   toggle: text buttons like the account links; the chosen one is set in ink
+/* The home page's "Arrange by" toggle: text buttons like the account links; the chosen one is set in ink
    without the underline. */
 .arrange {
   display: flex;
@@ -556,8 +555,63 @@ main {
   margin-bottom: var(--space-5);
 }
 
-.collector__show {
+/* The collector page's Filter menu: a quiet button that opens a panel of
+   checkboxes over the list. Flat, like every panel: an ink border, no shadow. */
+.filter-menu {
+  position: relative;
+  display: inline-block;
   margin-bottom: var(--space-4);
+}
+
+.filter-menu__button {
+  list-style: none;
+  font-size: 15px;
+  padding: 10px var(--space-4);
+}
+
+.filter-menu__button::-webkit-details-marker {
+  display: none;
+}
+
+.filter-menu__button::after {
+  content: '▾';
+  margin-left: var(--space-2);
+}
+
+.filter-menu[open] .filter-menu__button {
+  background: var(--paper-stub);
+}
+
+.filter-menu__panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  min-width: 14rem;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  border: var(--stroke-ink) solid var(--ink);
+  background: var(--paper-plate);
+}
+
+.filter-menu__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.filter-menu__option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--harbor);
 }
 
 /* The life list: one compact row per card, in plate order (README §8). */

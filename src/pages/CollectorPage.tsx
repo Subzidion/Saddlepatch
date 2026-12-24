@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { Client } from '@atproto/lex';
 import { IdentityError, normalizeHandle, resolveIdentity, type Identity } from '../atproto/identity';
@@ -12,6 +12,7 @@ import { RemoveButton } from '../components/RemoveButton';
 import { usePageTitle } from '../components/usePageTitle';
 import { cardPath, findEntry, guide } from '../guide/data';
 import { useBackToHere } from './backTo';
+import { applyFilters, filterLabel, offeredFilters, readFilters, type Filter } from './filters';
 
 type Loaded = { identity: Identity; collection: Collection };
 
@@ -50,8 +51,6 @@ export function CollectorPage() {
   const handle = normalizeHandle(useParams().handle ?? '');
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'wishlist' ? 'wishlist' : 'inventory';
-  // Inventory only: ?show=extras keeps just the cards with spare copies.
-  const extras = tab === 'inventory' && params.get('show') === 'extras';
   usePageTitle(`@${handle}`);
 
   const { me } = useSession();
@@ -59,6 +58,14 @@ export function CollectorPage() {
   // The owner sees their own live lists, which update after each change.
   const isOwner = !!me && !!pub.loaded && me.did === pub.loaded.identity.did;
   const collection = isOwner && me.collection ? me.collection : pub.loaded?.collection;
+  // Filters. "On my wishlist" and "In my inventory" are for a signed-in
+  // visitor reading someone else's lists, once their own lists have loaded.
+  const mine = !isOwner && pub.loaded ? me?.collection : undefined;
+  const offered = offeredFilters(tab, mine);
+  const show = readFilters(params.getAll('show'), offered);
+  const extras = show.has('extras');
+  const setShow = (next: Set<Filter>) =>
+    setParams({ ...(tab === 'wishlist' && { tab }), show: offered.filter((f) => next.has(f)) }, { replace: true });
 
   if (pub.error) {
     return (
@@ -126,31 +133,18 @@ export function CollectorPage() {
           <p className="body muted">Loading.</p>
         ) : tab === 'inventory' ? (
           <>
-            {owned.length > 0 && (
-              <div className="arrange collector__show" role="group" aria-labelledby="show-label">
-                <span className="data-small" id="show-label">
-                  Show
-                </span>
-                {([false, true] as const).map((x) => (
-                  <button
-                    key={String(x)}
-                    type="button"
-                    aria-pressed={x === extras}
-                    className="fg-btn fg-btn--text label"
-                    onClick={() => setParams(x ? { show: 'extras' } : {}, { replace: true })}
-                  >
-                    {x ? 'Extras' : 'All'}
-                  </button>
-                ))}
-              </div>
-            )}
+            {owned.length > 0 && <FilterMenu offered={offered} show={show} onChange={setShow} />}
             <LifeList
-              entries={extras ? owned.filter((e) => e.quantity > 1) : owned}
+              entries={applyFilters(owned, show, mine)}
               empty={
                 owned.length > 0
-                  ? isOwner
-                    ? 'You have no spare copies. Cards you own more than one of appear here.'
-                    : 'No spare copies recorded.'
+                  ? show.has('wanted')
+                    ? extras
+                      ? 'No spare copies of cards on your wishlist.'
+                      : 'None of the cards on your wishlist.'
+                    : isOwner
+                      ? 'You have no spare copies. Cards you own more than one of appear here.'
+                      : 'No spare copies recorded.'
                   : isOwner
                     ? 'Nothing in your inventory yet. Add cards from their pages.'
                     : 'No cards recorded.'
@@ -159,14 +153,78 @@ export function CollectorPage() {
             />
           </>
         ) : (
-          <LifeList
-            entries={wanted}
-            empty={isOwner ? 'Your wishlist is empty.' : 'No cards wanted.'}
-            render={(e) => <WantedRow key={e.slug} entry={e} isOwner={isOwner} />}
-          />
+          <>
+            {wanted.length > 0 && <FilterMenu offered={offered} show={show} onChange={setShow} />}
+            <LifeList
+              entries={applyFilters(wanted, show, mine)}
+              empty={
+                wanted.length > 0
+                  ? show.has('spare')
+                    ? 'You have no spare copies of these cards.'
+                    : 'You have none of these cards.'
+                  : isOwner
+                    ? 'Your wishlist is empty.'
+                    : 'No cards wanted.'
+              }
+              render={(e) => <WantedRow key={e.slug} entry={e} isOwner={isOwner} />}
+            />
+          </>
         )}
       </div>
     </section>
+  );
+}
+
+// A "Filter" button that opens a list of checkboxes, one per filter; each
+// narrows the list. Closes on Escape or a click elsewhere. Hidden when the
+// tab offers no filters.
+function FilterMenu({ offered, show, onChange }: { offered: Filter[]; show: Set<Filter>; onChange: (next: Set<Filter>) => void }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (e: Event) => {
+      const menu = ref.current;
+      if (!menu?.open) return;
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== 'Escape') return;
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      } else if (!menu.contains(e.target as Node)) {
+        menu.open = false;
+      }
+    };
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('click', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, []);
+  if (offered.length === 0) return null;
+  const toggle = (f: Filter) => {
+    const next = new Set(show);
+    if (!next.delete(f)) next.add(f);
+    onChange(next);
+  };
+  return (
+    <details className="filter-menu" ref={ref}>
+      <summary className="fg-btn fg-btn--quiet filter-menu__button">
+        Filter{show.size > 0 && ` · ${show.size}`}
+      </summary>
+      <fieldset className="filter-menu__panel">
+        <legend className="visually-hidden">Show only</legend>
+        {offered.map((f) => (
+          <label key={f} className="label-large filter-menu__option">
+            <input type="checkbox" checked={show.has(f)} onChange={() => toggle(f)} />
+            {filterLabel[f]}
+          </label>
+        ))}
+        {show.size > 0 && (
+          <button type="button" className="fg-btn fg-btn--text label" onClick={() => onChange(new Set())}>
+            Clear
+          </button>
+        )}
+      </fieldset>
+    </details>
   );
 }
 

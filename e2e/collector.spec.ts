@@ -76,18 +76,28 @@ test('a signed-out visitor can open a collector page by handle', async ({ page }
   await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(0);
 
   // Extras drops the cards held only once.
-  await page.getByRole('button', { name: 'Extras' }).click();
+  await page.getByText('Filter', { exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Extras' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Extras' })).toBeChecked();
   await expect(page).toHaveURL(/show=extras/);
-  await expect(page.getByRole('button', { name: 'Extras' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('Filter · 1')).toBeVisible();
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText('× 9 spare');
-  await page.getByRole('button', { name: 'All' }).click();
+  // Escape closes the menu; Clear turns the filters off.
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('checkbox', { name: 'Extras' })).toBeHidden();
+  await page.getByText('Filter · 1').click();
+  await page.getByRole('button', { name: 'Clear' }).click();
   await expect(rows).toHaveCount(2);
+  await expect(page).not.toHaveURL(/show=/);
+  // Signed out, the wishlist has nothing to filter by.
+  await page.keyboard.press('Escape');
 
   await page.getByRole('tab', { name: /Wishlist/ }).click();
   await expect(page).toHaveURL(/tab=wishlist/);
   await expect(page.locator('.life-list__row')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Got it' })).toHaveCount(0);
+  await expect(page.getByText('Filter', { exact: true })).toHaveCount(0);
 });
 
 test('going Back to a collector page shows the list at once', async ({ page }) => {
