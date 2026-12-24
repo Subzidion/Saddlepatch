@@ -80,7 +80,7 @@ test('a signed-out visitor can open a collector page by handle', async ({ page }
   await expect(page).toHaveURL(/show=extras/);
   await expect(page.getByRole('button', { name: 'Extras' })).toHaveAttribute('aria-pressed', 'true');
   await expect(rows).toHaveCount(1);
-  await expect(rows.first()).toContainText('× 10');
+  await expect(rows.first()).toContainText('× 9 spare');
   await page.getByRole('button', { name: 'All' }).click();
   await expect(rows).toHaveCount(2);
 

@@ -155,7 +155,7 @@ export function CollectorPage() {
                     ? 'Nothing in your inventory yet. Add cards from their pages.'
                     : 'No cards recorded.'
               }
-              render={(e) => <OwnedRow key={e.slug} entry={e} isOwner={isOwner} />}
+              render={(e) => <OwnedRow key={e.slug} entry={e} isOwner={isOwner} spares={extras} />}
             />
           </>
         ) : (
@@ -219,16 +219,23 @@ function useRowAction() {
   return { busy, error, run };
 }
 
-function OwnedRow({ entry, isOwner }: { entry: Owned; isOwner: boolean }) {
+// In the Extras view the count is the spares: every copy after the first.
+function OwnedRow({ entry, isOwner, spares }: { entry: Owned; isOwner: boolean; spares: boolean }) {
   const back = useBackToHere();
   const { busy, error, run } = useRowAction();
   const name = findEntry(entry.slug)?.name ?? 'this unknown card';
   return (
     <li className="life-list__row">
       <CardName slug={entry.slug} />
-      <span className="serial life-list__count" aria-label={`${entry.quantity} ${entry.quantity === 1 ? 'copy' : 'copies'}`}>
-        × {entry.quantity}
-      </span>
+      {spares ? (
+        <span className="serial life-list__count" aria-label={`${entry.quantity - 1} spare`}>
+          × {entry.quantity - 1} spare
+        </span>
+      ) : (
+        <span className="serial life-list__count" aria-label={`${entry.quantity} ${entry.quantity === 1 ? 'copy' : 'copies'}`}>
+          × {entry.quantity}
+        </span>
+      )}
       {entry.note && <p className="body-small life-list__note">{entry.note}</p>}
       {isOwner && (
         <div className="life-list__actions">
