@@ -143,7 +143,7 @@ test('card URLs open directly, and unknown slugs say so', async ({ page }) => {
   // Cards without a description get a generic one from their series.
   await expect(page.getByRole('region', { name: 'Card details' })).toContainText('One of the Miscellaneous Cards.');
   // Empty data fields are hidden, not shown as "—".
-  await expect(page.locator('.fg-plate__data .fg-label')).toHaveText(['Series', 'Released', 'Abundance']);
+  await expect(page.locator('.fg-plate__data .fg-label')).toHaveText(['Series', 'Released', 'Rarity']);
   await expect(page.locator('.fg-plate__data')).toContainText('Sep 23, 2019');
   await expect(page.locator('.fg-plate__running')).toHaveText('Miscellaneous Cards');
   await expect(page.getByText('—')).toHaveCount(0);

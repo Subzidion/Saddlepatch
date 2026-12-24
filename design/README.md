@@ -1,6 +1,6 @@
 # Saddlepatch design system
 
-A collector's site for Puget Sound ORCA transit cards, designed as **an old printed collector's catalogue of transit cards.** Every card gets a numbered plate on a teal mat, a name, a short description and an abundance rating. The data is set like an old printed form (condensed labels over typed values), and collecting a card earns a round stamp, like an entry in a passport.
+A collector's site for Puget Sound ORCA transit cards, designed as **an old printed collector's catalogue of transit cards.** Every card gets a numbered plate on a teal mat, a name, a short description and a rarity rating. The data is set like an old printed form (condensed labels over typed values), and collecting a card earns a round stamp, like an entry in a passport.
 
 If a design decision is unclear, ask: *would this look right printed in a 1960s guidebook?* If not, it doesn't belong.
 
@@ -12,7 +12,7 @@ If a design decision is unclear, ask: *would this look right printed in a 1960s 
 
 | Source | What we take | What we leave |
 | --- | --- | --- |
-| **Printed catalogues and guidebooks** | Numbered plates on a coloured mat; a name over a short description; fixed entry headings; abundance ratings; series as sections; the confident teal cover ground | Painted illustrations of the items (we use real photos of cards); dense small print |
+| **Printed catalogues and guidebooks** | Numbered plates on a coloured mat; a name over a short description; fixed entry headings; rarity ratings; series as sections; the confident teal cover ground | Painted illustrations of the items (we use real photos of cards); dense small print |
 | **Old tickets and passports** | Only the typography of a printed form: condensed uppercase labels over mono values; numbers like `012 / 140`; round entry stamps | Ticket shapes: stubs, tear lines, notches, barcodes, big airport-style codes |
 | **Collectible tracker** | Status per card (collected / wanted / for trade) shown as round stamps like passport entries, progress counts, the small reward of marking one collected | Gamified badges, streaks, confetti, points |
 
@@ -61,7 +61,7 @@ The typical pairing, used everywhere: a small `label` (SERIES) with a `serial` v
 - **No shadows on panels or buttons.** Depth comes from the 2px ink border and the inner hairline frame. Photos get only `shadow-card`, a 2px hairline beneath like a card lying on paper. Hover states change a line or a fill, never lift.
 - **Corners:** square everywhere except card photos (true card corners, `radius-card`).
 - **Printed-form details:** a small uppercase `label` over a mono value, everywhere data appears; position numbers like `012 / 034`. Numbers are printed with at least three digits (`003`; `1234` stays `1234`).
-- **Catalogue devices:** plate numbers; teal mats behind photos; notched ribbons; double rules above and below entries; punch-hole abundance meters (● ○ ○ ○ ○ ○ abundant → ● ● ● ● ● ● unobtanium; the six levels are abundant, common, uncommon, scarce, rare, unobtanium).
+- **Catalogue devices:** plate numbers; teal mats behind photos; notched ribbons; double rules above and below entries; punch-hole rarity meters, labelled Rarity, with more holes filled for rarer cards (● ○ ○ ○ ○ ○ abundant → ● ● ● ● ● ● unobtanium; the six levels are abundant, common, uncommon, scarce, rare, unobtanium).
 - **Stamps:** round collection stamps, like a passport entry: a 2.5px ring, a hairline inner ring, status text running around the edge in the label face, the plate number (and copy count) in mono in the middle. Upright, on a `paper-plate` disc so they stay legible over any photo.
 - **Texture:** the `fg-grain` noise over paper surfaces at about 6% strength. Nothing else, with one exception:
 - **Saddle-patch pattern (home cover only):** the grey markings behind an orca's dorsal fin, as scattered flat shapes in `fog` and `paper-plate` on the `sound` ground. Generated from a fixed seed, so it is identical on every visit. Flat fills only: no gradients, outlines, opacity or animation. The crest sits on a clear `sound` panel so the pattern never runs behind text. This is geometry, not illustration (§7), and it appears nowhere else.
@@ -117,7 +117,7 @@ You are building an unofficial collector's site for Puget Sound ORCA transit car
 Follow the design system in README.md and tokens.json exactly.
 
 Concept: an old printed collector's catalogue of transit cards. Each card gets
-a numbered plate on a teal mat, a name, a short description and an abundance
+a numbered plate on a teal mat, a name, a short description and a rarity
 rating. Data is set like a printed form (condensed uppercase labels over mono
 values). Collecting a card earns a round collection stamp.
 

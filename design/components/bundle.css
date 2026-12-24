@@ -70,7 +70,7 @@ a.fg-plate:focus-visible { outline: 3px solid var(--harbor); outline-offset: 4px
 .fg-plate__foot { display: flex; justify-content: space-between; align-items: center; border-top: var(--stroke-hair) solid var(--rule); padding-top: var(--space-3); }
 .fg-plate .fg-stamp { position: absolute; right: 8px; top: 128px; width: 84px; height: 84px; }
 
-/* abundance: punch holes, filled = rarer */
+/* rarity: punch holes, filled = rarer */
 .fg-punch { display: inline-flex; gap: 5px; align-items: center; }
 .fg-punch i { width: 9px; height: 9px; border-radius: var(--radius-punch); border: 1.5px solid var(--ink); box-sizing: border-box; }
 .fg-punch i.on { background: var(--ink); }

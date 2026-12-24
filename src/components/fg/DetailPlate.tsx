@@ -8,7 +8,7 @@ import type { Status } from './Stamp';
 import { Stamps } from './Stamps';
 
 // design/components/DetailPlate. Data-row columns keep their fixed order
-// (Series, Fare, Released, Retired, Abundance); empty ones are left out.
+// (Series, Fare, Released, Retired, Rarity); empty ones are left out.
 // There's no fare field: the guide only lists standard-fare cards.
 export function DetailPlate({
   entry,
@@ -24,7 +24,7 @@ export function DetailPlate({
   if (family) data.push(['Series', <span className="fg-value">{family.name}</span>]);
   if (entry.released) data.push(['Released', <span className="fg-value">{formatReleased(entry.released)}</span>]);
   if (entry.retired) data.push(['Retired', <span className="fg-value">{entry.retired}</span>]);
-  if (entry.abundance) data.push(['Abundance', <Punch level={entry.abundance} />]);
+  if (entry.abundance) data.push(['Rarity', <Punch level={entry.abundance} />]);
 
   return (
     <article className="fg-plate fg-plate--large" aria-labelledby="plate-title">

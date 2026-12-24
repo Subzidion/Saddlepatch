@@ -8,7 +8,7 @@ The top of every card's page: the same plate as the grid, opened up to full widt
 - The card photo (its front) on a `sound` mat, with no caption. Photo straight, unfiltered, ID-1 ratio with real-card corners.
 - The round status `Stamp`s at 104px, overlapping the lower-right corner of the photo: one per record (wanted beside collected), with a stack behind the collected stamp for several copies.
 - The card's name in `page-title` (44px slab).
-- A data row under a `rule` hairline: five `label` / `serial` pairs, always in this order: Series, Fare, Issued, Retired, Abundance (punch holes). Leave a value as "—" rather than dropping the column.
+- A data row under a `rule` hairline: five `label` / `serial` pairs, always in this order: Series, Fare, Issued, Retired, Rarity (punch holes). Leave a value as "—" rather than dropping the column.
 
 **Rules**
 - One per page, always first. `FieldNotes` follows directly below, then a "Similar cards" row of small `SpecimenPlate`s.

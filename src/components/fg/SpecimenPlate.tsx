@@ -7,7 +7,7 @@ import { Punch } from './Punch';
 import type { Status } from './Stamp';
 import { Stamps } from './Stamps';
 
-// design/components/SpecimenPlate. Abundance, years and
+// design/components/SpecimenPlate. Rarity, years and
 // stamp each appear only when there's data for them: never invent facts.
 export function SpecimenPlate({ entry, statuses = [] }: { entry: GuideEntry; statuses?: Status[] }) {
   const years = yearsInCirculation(entry);
