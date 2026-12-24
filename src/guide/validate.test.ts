@@ -88,7 +88,9 @@ describe('validateFieldGuide', () => {
     expect(errorsFor({ ...ok, editionSize: 100, distributed: 101 })).toHaveLength(1);
     expect(errorsFor({ ...ok, generation: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, distribution: '' })).toHaveLength(1);
-    expect(errorsFor({ ...ok, available: 'yes' })).toHaveLength(1);
+    expect(errorsFor({ ...ok, available: '' })).toHaveLength(1);
+    expect(errorsFor({ ...ok, available: 1 })).toHaveLength(1);
+    expect(errorsFor({ ...ok, available: 'Occasionally available at select ORCA events' })).toEqual([]);
     expect(errorsFor({ ...ok, latin: 'Orcinus transitus' })).toHaveLength(1);
     expect(errorsFor({ ...ok, description: 3 })).toHaveLength(1);
     expect(errorsFor({ ...ok, abundance: 0 })).toHaveLength(1);

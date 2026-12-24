@@ -52,7 +52,9 @@ export function CardPage() {
   }
   if (entry.generation) notes.push(['Generation', `Gen ${entry.generation}`]);
   if (entry.available !== undefined) {
-    notes.push(['Availability', entry.available ? 'Still distributed' : 'No longer distributed']);
+    const availability =
+      typeof entry.available === 'string' ? entry.available : entry.available ? 'Still distributed' : 'No longer distributed';
+    notes.push(['Availability', availability]);
   }
   if (entry.distribution) notes.push(['Distribution', entry.distribution]);
   // Cards without their own description get a generic one from their series.

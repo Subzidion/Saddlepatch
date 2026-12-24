@@ -34,7 +34,11 @@ export interface GuideEntry {
   distributed?: number; // cards handed out, when fewer than were printed
   // ORCA card generation: 1 up to the black standard card (Oct 2022), 2 from it on.
   generation?: Generation;
-  available?: boolean; // still being distributed? Omit if unknown.
+  // Still distributed: can you go and get one without trying too hard?
+  // An agency occasionally finding a pile of old cards doesn't count.
+  // Or a phrase for anything in between, e.g. "Occasionally available at
+  // select ORCA events". Omit if unknown.
+  available?: boolean | string;
   distribution?: string; // where or how you could get it, e.g. "In person at Metro's Pass Sales Office"
   description?: string;
   sourceUrl?: string;
@@ -250,8 +254,8 @@ export function validateFieldGuide(data: unknown, options: ValidateOptions = {})
     if (e.generation !== undefined && e.generation !== 1 && e.generation !== 2) {
       at('generation must be 1 or 2.');
     }
-    if (e.available !== undefined && typeof e.available !== 'boolean') {
-      at('available must be true or false if present.');
+    if (e.available !== undefined && typeof e.available !== 'boolean' && !nonEmptyString(e.available)) {
+      at('available must be true, false or a non-empty phrase if present.');
     }
     if (e.photo !== undefined) {
       if (typeof e.photo !== 'string' || !PHOTO_PATTERN.test(e.photo) || e.photo.includes('..')) {
